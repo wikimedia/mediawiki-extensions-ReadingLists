@@ -12,7 +12,8 @@ use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\ResourceLoader\Hook\ResourceLoaderGetConfigVarsHook;
 use MediaWiki\Skin\Hook\SkinTemplateNavigation__UniversalHook;
 use MediaWiki\Skin\SkinTemplate;
-use MediaWiki\SpecialPage\SpecialPage;
+use MediaWiki\SpecialPage\SpecialPageFactory;
+use MediaWiki\Title\TitleFactory;
 use MediaWiki\User\CentralId\CentralIdLookupFactory;
 use MediaWiki\User\UserIdentity;
 use MediaWiki\User\UserIdentityUtils;
@@ -36,7 +37,9 @@ class HookHandler implements
 		private readonly Config $config,
 		private readonly BookmarkEntryLookupService $bookmarkEntryLookupService,
 		private readonly CentralIdLookupFactory $centralIdLookupFactory,
-		private readonly UserIdentityUtils $userIdentityUtils
+		private readonly UserIdentityUtils $userIdentityUtils,
+		private readonly SpecialPageFactory $specialPageFactory,
+		private readonly TitleFactory $titleFactory
 	) {
 	}
 
@@ -161,7 +164,8 @@ class HookHandler implements
 			$insertAfter = 'sandbox';
 		}
 
-		$specialPageUrl = SpecialPage::getTitleFor( 'Saved' )->getLinkURL();
+		$specialPageName = $this->specialPageFactory->getLocalNameFor( 'Saved' );
+		$specialPageUrl = $this->titleFactory->makeTitle( NS_SPECIAL, $specialPageName )->getLinkURL();
 
 		$readingListsArray = [
 			'readinglists' => [

@@ -164,7 +164,9 @@
 				"MainConfig",
 				"ReadingLists.BookmarkEntryLookupService",
 				"CentralIdLookupFactory",
-				"UserIdentityUtils"
+				"UserIdentityUtils",
+				"SpecialPageFactory",
+				"TitleFactory"
 			]
 		},
 		"centralauth": {

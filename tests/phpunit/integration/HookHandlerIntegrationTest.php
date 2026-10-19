@@ -90,7 +90,9 @@ class HookHandlerIntegrationTest extends MediaWikiIntegrationTestCase {
 			$services->getMainConfig(),
 			$this->createBookmarkEntryLookupService( $mockFactory, $mockCentralIdLookupFactory ),
 			$mockCentralIdLookupFactory,
-			$services->getUserIdentityUtils()
+			$services->getUserIdentityUtils(),
+			$services->getSpecialPageFactory(),
+			$services->getTitleFactory()
 		);
 	}
 
