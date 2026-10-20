@@ -132,6 +132,7 @@ module.exports = exports = {
 
 		const store = useReadingListsStore();
 		const {
+			listId,
 			title,
 			description,
 			loadingInfo,
@@ -145,7 +146,7 @@ module.exports = exports = {
 			fetchListInfo
 		} = store;
 
-		resetState( props.isCollections );
+		resetState( props.isCollections, props.listId );
 
 		const loadingEntries = ref( true );
 		const ready = ref( false );
@@ -239,7 +240,7 @@ module.exports = exports = {
 					) );
 				} else if ( props.imported === null ) {
 					const query = await api.getEntries(
-						props.listId,
+						listId.value,
 						sort.value,
 						direction.value,
 						getPageSize(),
@@ -357,7 +358,7 @@ module.exports = exports = {
 			deleteError.value = '';
 			try {
 				actionSettingsDeleteConfirmClick();
-				await api.deleteList( props.listId );
+				await api.deleteList( listId.value );
 				await onCollectionDeleted( collectionName );
 			} catch ( err ) {
 				mw.errorLogger.logError(
@@ -377,7 +378,7 @@ module.exports = exports = {
 			// metadata round-trip before the entries request starts. Both methods handle their
 			// own errors, so Promise.all does not reject.
 			await Promise.all( [
-				fetchListInfo( props.imported, props.listId ),
+				fetchListInfo( props.imported ),
 				initializePage()
 			] );
 		} );

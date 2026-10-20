@@ -17,6 +17,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	// State. ------------------------------------------------------------------
 
 	// Current-list metadata.
+	const listId = ref( null );
 	const title = ref( '' );
 	const description = ref( '' );
 	const loadingInfo = ref( true );
@@ -33,8 +34,10 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	 * Reset all view-specific state before loading a new route.
 	 *
 	 * @param {boolean} isCollectionsParam Whether this is the list of all collections
+	 * @param {number|null} listIdParam The ID of the list being viewed
 	 */
-	function resetState( isCollectionsParam ) {
+	function resetState( isCollectionsParam, listIdParam ) {
+		listId.value = listIdParam || null;
 		title.value = '';
 		description.value = '';
 		loadingInfo.value = true;
@@ -65,14 +68,13 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	 * Fetch metadata for the currently viewed list.
 	 *
 	 * @param {Object|null} imported Imported list data, if any
-	 * @param {number|null} listId List ID, or null if this is all items
 	 */
-	async function fetchListInfo( imported, listId ) {
+	async function fetchListInfo( imported ) {
 		loadingInfo.value = true;
 
 		try {
-			if ( imported || listId ) {
-				const list = imported || await api.getList( listId );
+			if ( imported || listId.value ) {
+				const list = imported || await api.getList( listId.value );
 
 				if ( list.error !== undefined ) {
 					throw list.error;
@@ -97,6 +99,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 
 	return {
 		// State.
+		listId,
 		title,
 		description,
 		loadingInfo,

@@ -15,8 +15,7 @@ const routes = [
 		props: ( route ) => ( {
 			listId: Number( route.params.listId ),
 			isCustomListsEnabled
-		} )
-	},
+		} ) },
 	// The collections view: /collections.
 	{
 		path: '/collections',
