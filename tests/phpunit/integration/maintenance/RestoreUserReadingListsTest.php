@@ -4,6 +4,7 @@ namespace MediaWiki\Extension\ReadingLists\Tests\Integration\Maintenance;
 
 use MediaWiki\Extension\ReadingLists\Maintenance\RestoreUserReadingLists;
 use MediaWiki\Extension\ReadingLists\ReadingListRepository;
+use MediaWiki\Extension\ReadingLists\Service\BookmarkBloomFilterCache;
 use MediaWiki\Extension\ReadingLists\Tests\ReadingListsTestHelperTrait;
 use MediaWiki\Tests\Maintenance\MaintenanceBaseTestCase;
 use Wikimedia\Timestamp\ConvertibleTimestamp;
@@ -71,6 +72,27 @@ class RestoreUserReadingListsTest extends MaintenanceBaseTestCase {
 		$this->assertSame( 'default', $newDefault->rl_name );
 		$this->assertSame( '0', $newDefault->rl_deleted );
 		$this->assertStringContainsString( 'Created a new empty default list.', $output );
+	}
+
+	public function testRestoreInvalidatesBloomFilter(): void {
+		[ $defaultListId, $customListId ] = $this->createTornDownLists();
+		$bloomFilterCache = $this->createMock( BookmarkBloomFilterCache::class );
+		$bloomFilterCache->expects( $this->once() )
+			->method( 'invalidateBloomFilter' )
+			->with( self::CENTRAL_ID );
+		$this->setService( 'ReadingLists.BookmarkBloomFilterCache', $bloomFilterCache );
+
+		$this->runScript( [ $defaultListId, $customListId ] );
+	}
+
+	public function testDryRunDoesNotInvalidateBloomFilter(): void {
+		[ $defaultListId, $customListId ] = $this->createTornDownLists();
+		$bloomFilterCache = $this->createMock( BookmarkBloomFilterCache::class );
+		$bloomFilterCache->expects( $this->never() )
+			->method( 'invalidateBloomFilter' );
+		$this->setService( 'ReadingLists.BookmarkBloomFilterCache', $bloomFilterCache );
+
+		$this->runScript( [ $defaultListId, $customListId ], true );
 	}
 
 	public function testRestoresOnlySpecifiedListsAfterRepeatedTeardown(): void {

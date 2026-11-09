@@ -20,7 +20,9 @@ class ApiReadingListsTeardown extends ApiBase {
 	 * @inheritDoc
 	 */
 	public function execute() {
-		$this->getReadingListRepository( $this->getUser() )->teardownForUser();
+		$user = $this->getUser();
+		$this->getReadingListRepository( $user )->teardownForUser();
+		$this->invalidateBookmarkBloomFilter( $user );
 	}
 
 	/**

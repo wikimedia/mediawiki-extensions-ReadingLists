@@ -400,7 +400,7 @@ class BookmarkEntryLookupServiceTest extends MediaWikiUnitTestCase {
 
 		$service = $this->createService( $repository, $jobQueueGroup );
 
-		$checkKey = $this->cache->makeKey( 'readinglists', 'bloom-check', self::CENTRAL_ID );
+		$checkKey = $this->cache->makeGlobalKey( 'readinglists', 'bloom-check', self::CENTRAL_ID );
 		$timeBefore = $this->cache->getCheckKeyTime( $checkKey );
 
 		$user = $this->createMock( UserIdentity::class );

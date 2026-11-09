@@ -67,6 +67,7 @@ class TeardownHandler extends Handler {
 		} catch ( ReadingListRepositoryException $e ) {
 			$this->die( $e->getMessageObject() );
 		}
+		$this->invalidateBookmarkBloomFilter( $this->getAuthority()->getUser() );
 
 		// For historical compatibility, response must be an empty object.
 		return $this->getResponseFactory()->createJson( new stdClass() );

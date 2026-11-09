@@ -320,11 +320,13 @@ class BookmarkBloomFilterCache {
 	 * Touch this key when a bookmark change should make the cached bloom filter
 	 * stale. Reads use it to decide whether the cached value key is still fresh.
 	 *
+	 * The key is global because a write on one wiki can save a page of another wiki.
+	 *
 	 * @param int $centralId
 	 * @return string
 	 */
 	private function getInvalidationCheckKey( int $centralId ): string {
-		return $this->cache->makeKey( 'readinglists', 'bloom-check', $centralId );
+		return $this->cache->makeGlobalKey( 'readinglists', 'bloom-check', $centralId );
 	}
 
 	/**

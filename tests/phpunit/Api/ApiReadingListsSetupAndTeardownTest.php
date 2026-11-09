@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Extension\ReadingLists\Tests\Api;
 
+use MediaWiki\Extension\ReadingLists\Service\BookmarkEntryLookupService;
 use MediaWiki\Tests\Api\ApiTestCase;
 use MediaWiki\User\User;
 
@@ -49,6 +50,11 @@ class ApiReadingListsSetupAndTeardownTest extends ApiTestCase {
 	 * @depends testSetup
 	 */
 	public function testTeardown() {
+		$bookmarkEntryLookupService = $this->createMock( BookmarkEntryLookupService::class );
+		$bookmarkEntryLookupService->expects( $this->once() )
+			->method( 'invalidateBookmarkBloomFilter' );
+		$this->setService( 'ReadingLists.BookmarkEntryLookupService', $bookmarkEntryLookupService );
+
 		$this->readingListsSetup( $this->user );
 		$this->apiParams['command'] = 'teardown';
 		$result = $this->doApiRequestWithToken( $this->apiParams, null, $this->user );

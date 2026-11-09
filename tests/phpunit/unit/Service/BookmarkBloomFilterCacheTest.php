@@ -11,6 +11,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Log\NullLogger;
 use Wikimedia\LightweightObjectStore\ExpirationAwareness;
 use Wikimedia\ObjectCache\HashBagOStuff;
+use Wikimedia\ObjectCache\MultiWriteBagOStuff;
 use Wikimedia\ObjectCache\WANObjectCache;
 use Wikimedia\Rdbms\DBError;
 use Wikimedia\Rdbms\IDBAccessObject;
@@ -303,6 +304,35 @@ class BookmarkBloomFilterCacheTest extends MediaWikiUnitTestCase {
 		$this->assertSame( 1, $this->statsHelper->count(
 			'bloom_cache_miss_total{reason="stale"}'
 		) );
+	}
+
+	public function testInvalidateBloomFilter_marksCachedFilterStaleOnOtherWiki(): void {
+		$sharedBag = new HashBagOStuff();
+		$wikiABag = new MultiWriteBagOStuff( [ 'keyspace' => 'wikia', 'caches' => [ $sharedBag ] ] );
+		$wikiBBag = new MultiWriteBagOStuff( [ 'keyspace' => 'wikib', 'caches' => [ $sharedBag ] ] );
+		$wikiACache = new WANObjectCache( [ 'cache' => $wikiABag ] );
+		$wikiBCache = new WANObjectCache( [ 'cache' => $wikiBBag ] );
+		$wikiACache->setMockTime( $this->mockTime );
+		$wikiBCache->setMockTime( $this->mockTime );
+
+		$repository = $this->createMockRepository( [ 'Cat' ] );
+		$wikiAFilterCache = $this->createBloomFilterCache( $repository, $wikiACache );
+		$wikiBFilterCache = $this->createBloomFilterCache( $repository, $wikiBCache );
+
+		// A cache miss creates the check key.
+		$this->assertFalse( $wikiAFilterCache->getCachedBloomFilterStatus( self::CENTRAL_ID ) );
+
+		// Advance the clock so the stored value is newer than the check key.
+		$this->mockTime++;
+		$wikiAFilterCache->rebuildBloomFilter( self::CENTRAL_ID );
+		$this->assertInstanceOf(
+			\StatusValue::class,
+			$wikiAFilterCache->getCachedBloomFilterStatus( self::CENTRAL_ID )
+		);
+
+		$wikiBFilterCache->invalidateBloomFilter( self::CENTRAL_ID );
+
+		$this->assertFalse( $wikiAFilterCache->getCachedBloomFilterStatus( self::CENTRAL_ID ) );
 	}
 
 	public function testInvalidateBloomFilter_marksCachedEmptyStateStale(): void {

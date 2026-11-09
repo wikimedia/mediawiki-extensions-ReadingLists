@@ -128,6 +128,10 @@ class RestoreUserReadingLists extends Maintenance {
 				throw $e;
 			}
 			$this->commitTransactionRound( __METHOD__ );
+			if ( $this->plan ) {
+				$this->getServiceContainer()->get( 'ReadingLists.BookmarkBloomFilterCache' )
+					->invalidateBloomFilter( $this->centralId );
+			}
 		}
 
 		$this->showPlan( $dryRun, $rows );
