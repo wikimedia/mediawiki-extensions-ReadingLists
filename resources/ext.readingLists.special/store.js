@@ -1,6 +1,7 @@
 const { defineStore } = require( 'pinia' );
 const { ref } = require( 'vue' );
 const api = require( 'ext.readingLists.api' );
+const { useIsMobileResolution } = require( 'ext.readingLists.common' );
 
 const LIST_NOT_FOUND_ERRORS = [
 	'badinteger',
@@ -24,6 +25,10 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	const isDefaultList = ref( true );
 	const isAllListItems = ref( false );
 	const isCollections = ref( false );
+
+	// Page-wide state.
+	// Whether items are shown in a list view (as opposed to a grid view).
+	const isListView = useIsMobileResolution();
 
 	// Page-wide error message.
 	const error = ref( '' );
@@ -106,6 +111,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 		isDefaultList,
 		isAllListItems,
 		isCollections,
+		isListView,
 		error,
 
 		// Actions.

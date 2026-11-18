@@ -1,3 +1,4 @@
+import { nextTick } from 'vue';
 import { mount, flushPromises } from '@vue/test-utils';
 import { createTestingPinia } from '@pinia/testing';
 
@@ -12,13 +13,12 @@ const NAVIGATION_BAR_PATH = '../../../resources/ext.readingLists.special/compone
  *
  * @param {boolean} isCustomList
  * @param {Object} [initialState] Initial state of the readingLists store
- * @param {boolean} [isListView]
  * @return {Promise<Object>}
  */
-async function mountNavigationBar( isCustomList = true, initialState = {}, isListView = false ) {
+async function mountNavigationBar( isCustomList = true, initialState = {} ) {
 	const NavigationBar = ( await import( NAVIGATION_BAR_PATH ) ).default;
 	return mount( NavigationBar, {
-		props: { isCustomList, isListView },
+		props: { isCustomList },
 		global: {
 			plugins: [
 				createTestingPinia( {
@@ -83,24 +83,46 @@ describe( 'NavigationBar', () => {
 	describe( 'create collection button', () => {
 		const CREATE_BUTTON = '.reading-lists-nav-create-button';
 
+		function setWindowWidth( width ) {
+			vi.spyOn( window, 'innerWidth', 'get' ).mockReturnValue( width );
+		}
+
 		// The button shows only on the collections view in grid view (desktop). In list view
 		// (mobile), the collections list shows its own create button.
 		it.each( [
-			[ 'shows on the collections view in grid view', false, true, false ],
-			[ 'does not show on the collections view in list view', false, true, true ],
-			[ 'does not show on all items in grid view', false, false, false ],
-			[ 'does not show on a custom collection in grid view', true, false, false ]
-		] )( '%s', async ( _, isCustomList, isCollections, isListView ) => {
-			const wrapper = await mountNavigationBar( isCustomList, { isCollections }, isListView );
+			[ 'shows on the collections view in grid view', false, true, 1024 ],
+			[ 'does not show on the collections view in list view', false, true, 375 ],
+			[ 'does not show on all items in grid view', false, false, 1024 ],
+			[ 'does not show on a custom collection in grid view', true, false, 1024 ]
+		] )( '%s', async ( _, isCustomList, isCollections, width ) => {
+			setWindowWidth( width );
+			const wrapper = await mountNavigationBar( isCustomList, { isCollections } );
 			expect( wrapper.element ).toMatchSnapshot();
 		} );
 
 		it( 'emits create-collection when clicked', async () => {
+			setWindowWidth( 1024 );
 			const wrapper = await mountNavigationBar( false, { isCollections: true } );
 
 			await wrapper.get( CREATE_BUTTON ).trigger( 'click' );
 
 			expect( wrapper.emitted( 'create-collection' ) ).toHaveLength( 1 );
+		} );
+
+		it( 'shows and hides when the window is resized', async () => {
+			setWindowWidth( 375 );
+			const wrapper = await mountNavigationBar( false, { isCollections: true } );
+			expect( wrapper.find( CREATE_BUTTON ).exists() ).toBe( false );
+
+			setWindowWidth( 1024 );
+			window.dispatchEvent( new Event( 'resize' ) );
+			await nextTick();
+			expect( wrapper.find( CREATE_BUTTON ).exists() ).toBe( true );
+
+			setWindowWidth( 375 );
+			window.dispatchEvent( new Event( 'resize' ) );
+			await nextTick();
+			expect( wrapper.find( CREATE_BUTTON ).exists() ).toBe( false );
 		} );
 	} );
 } );

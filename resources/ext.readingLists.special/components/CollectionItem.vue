@@ -29,6 +29,8 @@
 
 <script>
 const { computed } = require( 'vue' );
+const { storeToRefs } = require( 'pinia' );
+const { useReadingListsStore } = require( '../store.js' );
 const { cdxIconInfo } = require( '../../../icons.json' );
 const { CdxCard, CdxIcon } = require( '../../../codex.js' );
 
@@ -48,21 +50,18 @@ module.exports = exports = {
 				title: 'Example',
 				description: 'Lorem ipsum dolor sit amet'
 			} )
-		},
-		/**
-		 * Whether to display the cards as a list with simple dividers (as opposed to a grid).
-		 */
-		isListView: {
-			type: Boolean,
-			default: false
 		}
 	},
 	setup( props ) {
+		const store = useReadingListsStore();
+		const { isListView } = storeToRefs( store );
+
 		const rootClasses = computed( () => ( {
 			'reading-lists-item--has-thumbnail': !!props.collectionData.thumbnail
 		} ) );
 
 		return {
+			isListView,
 			rootClasses,
 			cdxIconInfo
 		};

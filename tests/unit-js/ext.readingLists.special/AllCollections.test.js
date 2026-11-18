@@ -1,3 +1,4 @@
+import { nextTick } from 'vue';
 import { mount } from '@vue/test-utils';
 import { createTestingPinia } from '@pinia/testing';
 import AllCollections from '../../../resources/ext.readingLists.special/components/AllCollections.vue';
@@ -73,25 +74,44 @@ describe( 'AllCollections', () => {
 	} );
 
 	describe( 'in list view (mobile)', () => {
-		const listViewProps = { ...defaultProps, isListView: true };
+		beforeEach( () => {
+			vi.spyOn( window, 'innerWidth', 'get' ).mockReturnValue( 375 );
+		} );
 
 		it( 'emits create-collection when the create button is clicked', async () => {
-			const wrapper = mountAllCollections( listViewProps );
+			const wrapper = mountAllCollections();
 			await wrapper.get( '.readinglists-create-collection-button' ).trigger( 'click' );
 			expect( wrapper.emitted( 'create-collection' ) ).toHaveLength( 1 );
 		} );
 
 		it( 'renders the create button and a list of cards with dividers', () => {
-			const wrapper = mountAllCollections( listViewProps );
+			const wrapper = mountAllCollections();
 			expect( wrapper.element ).toMatchSnapshot();
 		} );
 	} );
 
 	describe( 'in grid view (desktop)', () => {
+		beforeEach( () => {
+			vi.spyOn( window, 'innerWidth', 'get' ).mockReturnValue( 1024 );
+		} );
+
 		it( 'renders a grid of outlined cards without the create button', () => {
 			// The navigation bar shows the create button in grid view.
-			const wrapper = mountAllCollections( { ...defaultProps, isListView: false } );
+			const wrapper = mountAllCollections();
 			expect( wrapper.element ).toMatchSnapshot();
+		} );
+
+		it( 'switches to list view when the window is resized to mobile width', async () => {
+			const wrapper = mountAllCollections();
+			expect( wrapper.find( '.readinglists-create-collection-button' ).exists() ).toBe( false );
+
+			vi.spyOn( window, 'innerWidth', 'get' ).mockReturnValue( 375 );
+			window.dispatchEvent( new Event( 'resize' ) );
+			await nextTick();
+
+			expect( wrapper.find( '.readinglists-create-collection-button' ).exists() ).toBe( true );
+			expect( wrapper.get( 'ul' ).classes() )
+				.toContain( 'reading-lists-all-collections__list--list-view' );
 		} );
 	} );
 

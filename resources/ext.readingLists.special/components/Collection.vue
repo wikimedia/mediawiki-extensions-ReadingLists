@@ -21,7 +21,6 @@
 					v-for="item in collectionItems"
 					:key="item.id"
 					:collection-data="item"
-					:is-list-view="isListView"
 				></collection-item>
 			</ul>
 		</div>
@@ -70,10 +69,6 @@ module.exports = exports = {
 			type: Boolean,
 			required: true
 		},
-		isListView: {
-			type: Boolean,
-			default: false
-		},
 		isCustomList: {
 			type: Boolean,
 			default: false
@@ -86,16 +81,16 @@ module.exports = exports = {
 	emits: [ 'show-more' ],
 	setup( props ) {
 		const store = useReadingListsStore();
-		const { title, loadingInfo } = storeToRefs( store );
+		const { title, loadingInfo, isListView } = storeToRefs( store );
 
 		const listWrapperRef = ref();
 		const listWrapperClasses = computed( () => (
-			{ 'reading-lists-items-wrapper--grid-view': !props.isListView }
+			{ 'reading-lists-items-wrapper--grid-view': !isListView.value }
 		) );
 
 		const listRef = ref();
 		const listClasses = computed( () => (
-			{ 'reading-lists-items--grid-view': !props.isListView }
+			{ 'reading-lists-items--grid-view': !isListView.value }
 		) );
 
 		const msgShowMore = computed( () => mw.msg( 'readinglists-show-more' ) );

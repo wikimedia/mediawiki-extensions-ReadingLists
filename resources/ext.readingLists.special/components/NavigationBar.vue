@@ -76,13 +76,6 @@ module.exports = exports = {
 		isCustomList: {
 			type: Boolean,
 			required: true
-		},
-		/**
-		 * Whether the page shows a list view (as opposed to a grid view).
-		 */
-		isListView: {
-			type: Boolean,
-			default: false
 		}
 	},
 	emits: [
@@ -92,7 +85,7 @@ module.exports = exports = {
 	],
 	setup: ( props, { emit } ) => {
 		const store = useReadingListsStore();
-		const { isCollections } = storeToRefs( store );
+		const { isCollections, isListView } = storeToRefs( store );
 
 		// Router target (relative to the special page base) for the all-items view.
 		const allItemsTo = '/';
@@ -130,6 +123,7 @@ module.exports = exports = {
 
 		return {
 			isCollections,
+			isListView,
 			cdxIconAdd,
 			allItemsTo,
 			allItemsText,

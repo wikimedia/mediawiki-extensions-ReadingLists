@@ -21,7 +21,6 @@
 	<navigation-bar
 		v-if="showNavBar"
 		:is-custom-list="isCustomList"
-		:is-list-view="isListView"
 		@create-collection="openCollectionNameDialog"
 		@rename-collection="openCollectionNameDialog( true )"
 		@delete-collection="showDeleteCollection = true"
@@ -54,7 +53,6 @@
 			v-if="isCollections"
 			:collections="entries"
 			:loading-entries="loadingEntries"
-			:is-list-view="isListView"
 			@create-collection="openCollectionNameDialog"
 		></all-collections>
 
@@ -63,7 +61,6 @@
 			ref="collectionRef"
 			:collection-items="entries"
 			:loading-entries="loadingEntries"
-			:is-list-view="isListView"
 			:is-custom-list="isCustomList"
 			:has-more-entries="next !== null"
 			@show-more="onShowMore"
@@ -82,7 +79,7 @@ const { useRouter } = require( 'vue-router' );
 const { storeToRefs } = require( 'pinia' );
 const { useReadingListsStore } = require( '../store.js' );
 
-const { useIsMobileResolution, CollectionNameDialog, actions } = require( 'ext.readingLists.common' );
+const { CollectionNameDialog, actions } = require( 'ext.readingLists.common' );
 const api = require( 'ext.readingLists.api' );
 const { getCollectionUrl } = api;
 
@@ -138,6 +135,7 @@ module.exports = exports = {
 			loadingInfo,
 			isDefaultList,
 			isAllListItems,
+			isListView,
 			error
 		} = storeToRefs( store );
 		const {
@@ -156,7 +154,6 @@ module.exports = exports = {
 		const next = ref( null );
 		const msgLoading = mw.msg( 'readinglists-loading' );
 		const showSurvey = ref( false );
-		const isListView = useIsMobileResolution();
 		const collectionRef = ref();
 		const showCollectionNameDialog = ref( false );
 		const isRename = ref( false );
@@ -393,7 +390,6 @@ module.exports = exports = {
 			next,
 			msgLoading,
 			showSurvey,
-			isListView,
 			collectionRef,
 			showInPageTitle,
 			isCustomList,

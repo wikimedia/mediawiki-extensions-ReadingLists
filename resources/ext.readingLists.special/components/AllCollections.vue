@@ -87,13 +87,6 @@ module.exports = exports = {
 		loadingEntries: {
 			type: Boolean,
 			required: true
-		},
-		/**
-		 * Whether to display the cards as a list with simple dividers (as opposed to a grid).
-		 */
-		isListView: {
-			type: Boolean,
-			default: false
 		}
 	},
 	emits: [
@@ -102,10 +95,10 @@ module.exports = exports = {
 	setup( props, { emit } ) {
 		const router = useRouter();
 		const store = useReadingListsStore();
-		const { title, loadingInfo } = storeToRefs( store );
+		const { title, loadingInfo, isListView } = storeToRefs( store );
 
 		const listClasses = computed( () => ( {
-			[ `reading-lists-all-collections__list--${ props.isListView ? 'list' : 'grid' }-view` ]: true
+			[ `reading-lists-all-collections__list--${ isListView.value ? 'list' : 'grid' }-view` ]: true
 		} ) );
 
 		const ariaLabel = computed( () => mw.msg( 'readinglists-customlists-collections' ) );
@@ -145,6 +138,7 @@ module.exports = exports = {
 
 		return {
 			loadingInfo,
+			isListView,
 			listClasses,
 			ariaLabel,
 			msgEmptyListHeading,

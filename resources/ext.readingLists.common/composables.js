@@ -1,11 +1,12 @@
-const { ref, onMounted, onUnmounted } = require( 'vue' );
+const { ref, onScopeDispose } = require( 'vue' );
 
 // Must match codex's mobile breakpoint.
 const MAX_WIDTH_MOBILE = 639;
 
 /**
  * Track a boolean that depends on the viewport width, recalculating on (debounced) window
- * resize for the lifetime of the component. Returns true if the viewport is mobile.
+ * resize for the lifetime of the current effect scope (a component or a Pinia store).
+ * Returns true if the viewport is mobile.
  *
  * @param {Function} predicate function that takes the current window width and returns a boolean.
  * @param {number} [debounceMs] Debounce delay in ms for the resize listener.
@@ -20,11 +21,9 @@ function isResolution( predicate, debounceMs = 100 ) {
 
 	const debouncedOnResize = mw.util.debounce( onResize, debounceMs );
 
-	onMounted( () => {
-		window.addEventListener( 'resize', debouncedOnResize );
-	} );
+	window.addEventListener( 'resize', debouncedOnResize );
 
-	onUnmounted( () => {
+	onScopeDispose( () => {
 		window.removeEventListener( 'resize', debouncedOnResize );
 	} );
 
