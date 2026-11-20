@@ -18,7 +18,7 @@ exports[`NavigationBar > create collection button > does not show on a custom co
     </li>
     <li>
       <a
-        class="reading-lists-special-nav-link reading-lists-collections-link"
+        class="reading-lists-special-nav-link"
       >
         
         Collections
@@ -173,7 +173,7 @@ exports[`NavigationBar > create collection button > does not show on all items i
     </li>
     <li>
       <a
-        class="reading-lists-special-nav-link reading-lists-collections-link"
+        class="reading-lists-special-nav-link"
       >
         
         Collections
@@ -204,7 +204,7 @@ exports[`NavigationBar > create collection button > does not show on the collect
     </li>
     <li>
       <a
-        class="reading-lists-special-nav-link reading-lists-collections-link"
+        class="reading-lists-special-nav-link"
       >
         
         Collections
@@ -235,7 +235,7 @@ exports[`NavigationBar > create collection button > shows on the collections vie
     </li>
     <li>
       <a
-        class="reading-lists-special-nav-link reading-lists-collections-link"
+        class="reading-lists-special-nav-link"
       >
         
         Collections
@@ -290,7 +290,7 @@ exports[`NavigationBar > renders All items view on desktop 1`] = `
     </li>
     <li>
       <a
-        class="reading-lists-special-nav-link reading-lists-collections-link"
+        class="reading-lists-special-nav-link"
       >
         
         Collections
@@ -321,7 +321,7 @@ exports[`NavigationBar > renders All items view on mobile 1`] = `
     </li>
     <li>
       <a
-        class="reading-lists-special-nav-link reading-lists-collections-link"
+        class="reading-lists-special-nav-link"
       >
         
         Collections
@@ -352,7 +352,7 @@ exports[`NavigationBar > renders Collection view on desktop 1`] = `
     </li>
     <li>
       <a
-        class="reading-lists-special-nav-link reading-lists-collections-link"
+        class="reading-lists-special-nav-link"
       >
         
         Collections
@@ -507,7 +507,7 @@ exports[`NavigationBar > renders Collection view on mobile 1`] = `
     </li>
     <li>
       <a
-        class="reading-lists-special-nav-link reading-lists-collections-link"
+        class="reading-lists-special-nav-link"
       >
         
         Collections
@@ -662,7 +662,7 @@ exports[`NavigationBar > renders Collections view on desktop 1`] = `
     </li>
     <li>
       <a
-        class="reading-lists-special-nav-link reading-lists-collections-link"
+        class="reading-lists-special-nav-link"
       >
         
         Collections
@@ -817,7 +817,7 @@ exports[`NavigationBar > renders Collections view on mobile 1`] = `
     </li>
     <li>
       <a
-        class="reading-lists-special-nav-link reading-lists-collections-link"
+        class="reading-lists-special-nav-link"
       >
         
         Collections

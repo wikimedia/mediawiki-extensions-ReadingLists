@@ -143,7 +143,6 @@
 	"readinglists-customlists-allitems": "Label for the link to view all saved items",
 	"readinglists-customlists-collections": "Label for the link (or button) to view collections (custom lists)",
 	"readinglists-customlists-no-collections": "Message that is displayed when the user has no collections",
-	"readinglists-customlists-create-collection": "Label for the link to create a new collection (custom list)",
 	"readinglists-customlists-create-collection-short": "Label for the short version of the link to create a new collection (custom list)",
 	"readinglists-customlists-collection-name-dialog-title": "Dialog heading for creating a collection or updating its name.",
 	"readinglists-customlists-collection-name-dialog-placeholder": "Placeholder for creating a collection or updating its name.",
