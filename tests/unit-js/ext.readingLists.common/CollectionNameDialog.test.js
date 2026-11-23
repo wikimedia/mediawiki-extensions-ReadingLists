@@ -41,38 +41,22 @@ describe.each( [
 	} );
 
 	it.each( [
-		[
-			'readinglists-db-error-empty-name', 'Dogs',
-			'readinglists-customlists-collection-name-dialog-required', true
-		],
-		[
-			'readinglists-db-error-duplicate-list', 'Cats',
-			'readinglists-customlists-collection-name-dialog-duplicate', true
-		],
-		[ 'http', 'Dogs', 'readinglists-browser-error', false ],
-		[ undefined, 'Dogs', 'readinglists-browser-error', false ],
-		[ 'unknown-error', 'Dogs', 'readinglists-browser-error', false ]
-	] )( 'shows an error for %s and retains the input', async ( code, name, messageKey, isNameError ) => {
+		[ 'readinglists-db-error-empty-name', 'Dogs', 'readinglists-customlists-collection-name-dialog-required' ],
+		[ 'readinglists-db-error-duplicate-list', 'Cats', 'readinglists-customlists-collection-name-dialog-duplicate' ],
+		[ 'http', 'Dogs', 'readinglists-browser-error' ],
+		[ undefined, 'Dogs', 'readinglists-browser-error' ],
+		[ 'unknown-error', 'Dogs', 'readinglists-browser-error' ]
+	] )( 'shows an error for %s in the field and retains the input', async ( code, name, messageKey ) => {
 		postWithEditToken.mockRejectedValueOnce( code );
 		await wrapper.get( 'input' ).setValue( name );
 
 		await wrapper.vm.saveCollection();
 
-		const message = wrapper.get( '[role="alert"]' );
-		expect( message.text() ).toBe( i18n[ messageKey ] );
+		expect( wrapper.findAll( '[role="alert"]' ) ).toHaveLength( 1 );
+		expect( wrapper.get( '.cdx-field [role="alert"]' ).text() ).toBe( i18n[ messageKey ] );
 		expect( wrapper.get( 'input' ).element.value ).toBe( name );
 		expect( wrapper.get( 'input' ).element.disabled ).toBe( false );
-		expect( wrapper.get( 'input' ).attributes( 'aria-invalid' ) )
-			.toBe( isNameError ? 'true' : undefined );
-		expect( wrapper.find( '.cdx-text-input--status-error' ).exists() ).toBe( isNameError );
-		expect( wrapper.find( '.cdx-field [role="alert"]' ).exists() ).toBe( isNameError );
-		const errorId = wrapper.get( 'input' ).attributes( 'aria-errormessage' );
-		if ( isNameError ) {
-			expect( errorId ).toBeTruthy();
-			expect( wrapper.get( `[id="${ errorId }"]` ).text() ).toBe( i18n[ messageKey ] );
-		} else {
-			expect( errorId ).toBeUndefined();
-		}
+		expect( wrapper.find( '.cdx-text-input--status-error' ).exists() ).toBe( true );
 		expect( wrapper.getComponent( dialogPopoverStub ).props( 'primaryAction' ).disabled )
 			.toBe( false );
 		expect( wrapper.emitted( 'success' ) ).toBeUndefined();
@@ -95,7 +79,7 @@ describe.each( [
 
 		expect( wrapper.get( '[role="alert"]' ).text() )
 			.toBe( i18n[ 'readinglists-customlists-collection-name-dialog-required' ] );
-		expect( wrapper.get( 'input' ).attributes( 'aria-invalid' ) ).toBe( 'true' );
+		expect( wrapper.find( '.cdx-text-input--status-error' ).exists() ).toBe( true );
 		expect( postWithEditToken ).not.toHaveBeenCalled();
 
 		await wrapper.vm.saveCollection();
@@ -139,8 +123,7 @@ describe.each( [
 		await wrapper.vm.$nextTick();
 
 		expect( wrapper.find( '[role="alert"]' ).exists() ).toBe( false );
-		expect( wrapper.get( 'input' ).attributes( 'aria-invalid' ) ).toBeUndefined();
-		expect( wrapper.get( 'input' ).attributes( 'aria-errormessage' ) ).toBeUndefined();
+		expect( wrapper.find( '.cdx-text-input--status-error' ).exists() ).toBe( false );
 		expect( wrapper.getComponent( dialogPopoverStub ).props( 'open' ) ).toBe( true );
 		expect( wrapper.emitted( 'success' ) ).toBeUndefined();
 
@@ -187,7 +170,7 @@ describe.each( [
 			expect( postWithEditToken ).not.toHaveBeenCalled();
 			expect( wrapper.get( '[role="alert"]' ).text() )
 				.toBe( i18n[ 'readinglists-customlists-collection-name-dialog-required' ] );
-			expect( wrapper.get( 'input' ).attributes( 'aria-invalid' ) ).toBe( 'true' );
+			expect( wrapper.find( '.cdx-text-input--status-error' ).exists() ).toBe( true );
 			expect( wrapper.get( 'input' ).element.value ).toBe( '' );
 			expect( wrapper.get( 'input' ).element.disabled ).toBe( false );
 			expect( wrapper.getComponent( dialogPopoverStub ).props( 'primaryAction' ).disabled )
@@ -206,7 +189,7 @@ describe.each( [
 			await wrapper.get( 'input' ).trigger( 'blur' );
 
 			expect( wrapper.find( '[role="alert"]' ).exists() ).toBe( false );
-			expect( wrapper.get( 'input' ).attributes( 'aria-invalid' ) ).toBeUndefined();
+			expect( wrapper.find( '.cdx-text-input--status-error' ).exists() ).toBe( false );
 			expect( wrapper.get( 'input' ).element.value ).toBe( name );
 			expect( postWithEditToken ).not.toHaveBeenCalled();
 		}
@@ -234,10 +217,8 @@ describe.each( [
 			expect( message.text() )
 				.toBe( i18n[ 'readinglists-customlists-collection-name-dialog-duplicate' ] );
 			expect( wrapper.get( 'input' ).element.value ).toBe( 'Cats' );
-			expect( wrapper.get( 'input' ).attributes( 'aria-invalid' ) ).toBe( 'true' );
-			const errorId = wrapper.get( 'input' ).attributes( 'aria-errormessage' );
-			expect( errorId ).toBeTruthy();
-			expect( wrapper.get( `[id="${ errorId }"]` ).text() ).toBe( message.text() );
+			expect( wrapper.find( '.cdx-text-input--status-error' ).exists() ).toBe( true );
+			expect( wrapper.get( '.cdx-field [role="alert"]' ).text() ).toBe( message.text() );
 			expect( wrapper.getComponent( dialogPopoverStub ).props( 'open' ) ).toBe( true );
 			expect( wrapper.getComponent( dialogPopoverStub ).props( 'primaryAction' ).disabled )
 				.toBe( false );
@@ -254,7 +235,7 @@ describe.each( [
 			await wrapper.get( 'input' ).trigger( 'blur' );
 			expect( wrapper.get( '[role="alert"]' ).text() )
 				.toBe( i18n[ 'readinglists-customlists-collection-name-dialog-duplicate' ] );
-			expect( wrapper.get( 'input' ).attributes( 'aria-invalid' ) ).toBe( 'true' );
+			expect( wrapper.find( '.cdx-text-input--status-error' ).exists() ).toBe( true );
 			await wrapper.vm.saveCollection();
 
 			expect( postWithEditToken ).toHaveBeenCalledTimes( 2 );

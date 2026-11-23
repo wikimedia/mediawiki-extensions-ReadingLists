@@ -515,7 +515,6 @@
 				"CdxButton",
 				"CdxField",
 				"CdxTextInput",
-				"CdxMessage",
 				"useModelWrapper",
 				"useResizeObserver"
 			],

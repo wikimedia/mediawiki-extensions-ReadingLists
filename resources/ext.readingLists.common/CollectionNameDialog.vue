@@ -17,33 +17,22 @@
 		>
 			<cdx-text-input
 				v-model="collectionName"
-				:aria-invalid="status === 'error' || undefined"
-				:aria-errormessage="status === 'error' ? errorId : undefined"
 				:placeholder="placeholder"
 			></cdx-text-input>
 			<template #label>
 				{{ $i18n( 'readinglists-customlists-collection-name-dialog-title' ).text() }}
 			</template>
-			<!-- Give the error text an ID so the input's aria-errormessage can point to it. -->
 			<template #error>
-				<span :id="errorId">{{ messages.error }}</span>
+				{{ messages.error }}
 			</template>
 		</cdx-field>
-		<cdx-message
-			v-if="saveError"
-			class="readinglists-collection-name-dialog__error"
-			type="error"
-			:inline="true"
-		>
-			{{ saveError }}
-		</cdx-message>
 	</dialog-popover>
 </template>
 
 <script>
 const { ref, computed } = require( 'vue' );
 const { createList, updateList } = require( 'ext.readingLists.api' );
-const { CdxField, CdxTextInput, CdxMessage } = require( '../../codex.js' );
+const { CdxField, CdxTextInput } = require( '../../codex.js' );
 const DialogPopover = require( './DialogPopover.vue' );
 
 const nameErrors = {
@@ -60,8 +49,7 @@ module.exports = exports = {
 	components: {
 		DialogPopover,
 		CdxField,
-		CdxTextInput,
-		CdxMessage
+		CdxTextInput
 	},
 	props: {
 		title: {
@@ -82,18 +70,12 @@ module.exports = exports = {
 		const isOpen = ref( true );
 		const collectionName = ref( props.isRename ? props.title : '' );
 		const isSaving = ref( false );
-		const errorId = 'readinglists-collection-name-error';
 		const messages = ref( {} );
-		const saveError = ref( '' );
 		const status = computed( () => messages.value.error ? 'error' : 'default' );
 
 		const showError = ( code ) => {
-			const messageKey = nameErrors[ code ];
-			if ( messageKey ) {
-				messages.value = { error: mw.msg( messageKey ) };
-			} else {
-				saveError.value = mw.msg( 'readinglists-browser-error' );
-			}
+			const messageKey = nameErrors[ code ] || 'readinglists-browser-error';
+			messages.value = { error: mw.msg( messageKey ) };
 		};
 
 		/**
@@ -112,7 +94,6 @@ module.exports = exports = {
 			}
 
 			messages.value = {};
-			saveError.value = '';
 			collectionName.value = collectionName.value.trim();
 			const name = collectionName.value;
 			if ( name === '' ) {
@@ -153,8 +134,6 @@ module.exports = exports = {
 			isSaving,
 			status,
 			messages,
-			saveError,
-			errorId,
 			handleClose,
 			collectionName,
 			saveCollection,
@@ -169,9 +148,5 @@ module.exports = exports = {
 
 .readinglists-collection-name-dialog .cdx-dialog__footer {
 	text-align: end;
-}
-
-.readinglists-collection-name-dialog__error {
-	margin-top: @spacing-100;
 }
 </style>
