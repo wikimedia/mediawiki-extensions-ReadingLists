@@ -21,7 +21,7 @@
 
 <script>
 const { useIsAboveMobileResolution } = require( './composables.js' );
-const { toRef, ref, computed, watch, onMounted, onUnmounted } = require( 'vue' );
+const { toRef, ref, computed, watch, nextTick, onMounted, onUnmounted } = require( 'vue' );
 const { CdxPopover, useModelWrapper, useResizeObserver } = require( '../../codex.js' );
 
 /**
@@ -186,10 +186,19 @@ module.exports = exports = {
 			}
 		} );
 
-		onMounted( () => {
+		onMounted( async () => {
 			popoverEl.value = popover.value.panel;
 			// Handle case of the popover mounting when notifications are visible.
 			setNotificationsStyles();
+
+			// Safari shows focus styles when CdxPopover focuses the first button on open (T443978).
+			await nextTick();
+			if (
+				popoverEl.value.classList.contains( 'cdx-popover--bottom-sheet' ) &&
+				popoverEl.value.contains( document.activeElement )
+			) {
+				popover.value.focusHolder.focus( { preventScroll: true } );
+			}
 		} );
 
 		onUnmounted( () => {

@@ -1,4 +1,5 @@
-const { mount } = require( '@vue/test-utils' );
+const { mount, flushPromises } = require( '@vue/test-utils' );
+const { nextTick, onMounted } = require( 'vue' );
 
 // Mock useResizeObserver since native ResizeObserver never fires.
 // `ref` is imported inside the factory, which `vi.mock` hoists above all imports.
@@ -175,6 +176,62 @@ describe( 'ConfigPopover', () => {
 			expect( notificationArea.style.top ).toBe( '164px' );
 
 			document.body.removeChild( notificationArea );
+		} );
+	} );
+
+	describe( 'initial focus', () => {
+		let panel;
+
+		// Mimics CdxPopover, which focuses the first button in the body a tick after mount.
+		function mountWithFocusingPopover( panelClassName ) {
+			panel = document.createElement( 'div' );
+			panel.className = panelClassName;
+			const focusHolder = document.createElement( 'div' );
+			focusHolder.tabIndex = -1;
+			const firstButton = document.createElement( 'button' );
+			panel.append( focusHolder, firstButton );
+			document.body.appendChild( panel );
+
+			wrapper = mount( ConfigPopover, {
+				props: { open: true },
+				global: {
+					stubs: {
+						teleport: true,
+						CdxPopover: {
+							name: 'CdxPopover',
+							template: '<div></div>',
+							props: [ 'open', 'useBottomSheet', 'hideArrow', 'doNotPosition' ],
+							setup() {
+								onMounted( async () => {
+									await nextTick();
+									firstButton.focus();
+								} );
+								return { panel, focusHolder };
+							}
+						}
+					}
+				}
+			} );
+			return { focusHolder, firstButton };
+		}
+
+		afterEach( () => {
+			panel.remove();
+		} );
+
+		test( 'moves focus from the first button to the focus holder in the bottom sheet', async () => {
+			mw.config.get.mockReturnValue( 'minerva' );
+			const { focusHolder } = mountWithFocusingPopover( 'cdx-popover cdx-popover--bottom-sheet' );
+			await flushPromises();
+
+			expect( document.activeElement ).toBe( focusHolder );
+		} );
+
+		test( 'keeps focus on the first button in the floating popover', async () => {
+			const { firstButton } = mountWithFocusingPopover( 'cdx-popover' );
+			await flushPromises();
+
+			expect( document.activeElement ).toBe( firstButton );
 		} );
 	} );
 
