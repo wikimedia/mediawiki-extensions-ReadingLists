@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 
 // Imported rather than required so the test and the component under test share
 // the same module instance, which is what makes `api.stubApi()` take effect.
@@ -20,6 +20,7 @@ describe( 'BookmarkPopover', () => {
 		onDismiss = vi.fn();
 		mw.errorLogger = { logError: vi.fn() };
 		mw.message.mockReturnValue( { parse: vi.fn( () => 'Save success title' ) } );
+		vi.spyOn( apiModule, 'getListsAll' ).mockResolvedValue( [] );
 	} );
 
 	afterEach( () => {
@@ -197,6 +198,9 @@ describe( 'BookmarkPopover', () => {
 
 			mountPopoverWithCollectionPickerStub();
 			const addToCollectionPromise = wrapper.vm.addToCollection( 42, 'My List' );
+			// createEntry now awaits shouldClearAllListCache (a getListsAll() hop)
+			// before calling the API, so wait for that to settle first.
+			await flushPromises();
 
 			expect( postWithEditToken ).toHaveBeenCalledWith( expect.objectContaining( { command: 'createentry' } ) );
 			expect( wrapper.vm.isConfigPopoverOpen ).toBe( true );
@@ -230,6 +234,9 @@ describe( 'BookmarkPopover', () => {
 				collections: [ { id: 42, name: 'My List', withTitle: true } ]
 			} );
 			const removePromise = wrapper.vm.removeFromCollection( 42, 'My List' );
+			// deleteEntryByPageTitle now awaits shouldClearAllListCache (a getListsAll()
+			// hop) before calling the API, so wait for that to settle first.
+			await flushPromises();
 
 			expect( postWithEditToken ).toHaveBeenCalledTimes( 1 );
 			expect( postWithEditToken ).toHaveBeenCalledWith( expect.objectContaining( {

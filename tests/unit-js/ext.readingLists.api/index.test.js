@@ -558,6 +558,7 @@ describe( 'createEntry', () => {
 		const entry = CREATEENTRY.createentry.entry;
 
 		api.stubApi( {
+			get: vi.fn( () => ( { query: { readinglists: [] } } ) ),
 			postWithEditToken: vi.fn( ( { action, command, list, project, title } ) => {
 				if (
 					action === 'readinglists' &&
@@ -566,7 +567,7 @@ describe( 'createEntry', () => {
 					project === '@local' &&
 					title === entry.title
 				) {
-					return CREATEENTRY;
+					return Promise.resolve( CREATEENTRY );
 				}
 			} )
 		} );
@@ -598,6 +599,7 @@ describe( 'deleteEntryByPageTitle', () => {
 		const title = CREATEENTRY.createentry.entry.title;
 
 		api.stubApi( {
+			get: vi.fn( () => ( { query: { readinglists: [] } } ) ),
 			postWithEditToken: vi.fn( ( { action, command, project, title: pageTitle } ) => {
 				if (
 					action === 'readinglists' &&
@@ -605,7 +607,7 @@ describe( 'deleteEntryByPageTitle', () => {
 					project === '@local' &&
 					pageTitle === title
 				) {
-					return DELETEENTRY;
+					return Promise.resolve( DELETEENTRY );
 				}
 			} )
 		} );
@@ -619,6 +621,7 @@ describe( 'deleteEntryByPageTitle', () => {
 		const listId = 42;
 
 		api.stubApi( {
+			get: vi.fn( () => ( { query: { readinglists: [] } } ) ),
 			postWithEditToken: vi.fn( ( { action, command, project, title: pageTitle, list } ) => {
 				if (
 					action === 'readinglists' &&
@@ -627,7 +630,7 @@ describe( 'deleteEntryByPageTitle', () => {
 					pageTitle === title &&
 					list === listId
 				) {
-					return DELETEENTRY;
+					return Promise.resolve( DELETEENTRY );
 				}
 			} )
 		} );

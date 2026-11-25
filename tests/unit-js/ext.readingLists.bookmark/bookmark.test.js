@@ -208,6 +208,7 @@ beforeEach( async () => {
 	vi.doMock( 'ext.readingLists.onboarding', () => ( { default: mountOnboarding } ) );
 
 	api = ( await import( '../../../resources/ext.readingLists.api/index.js' ) ).default;
+	vi.spyOn( api, 'getListsAll' ).mockResolvedValue( [] );
 	( { initBookmark, initOnboardingPopover } =
 		await import( '../../../resources/ext.readingLists.bookmark/bookmark.js' ) );
 } );
@@ -577,7 +578,7 @@ describe( 'initBookmark', () => {
 			const changeHookCallback = vi.fn();
 			mw.hook( 'readingLists.bookmark.edit' ).add( hookCallback );
 			mw.hook( 'readingLists.bookmark.change' ).add( changeHookCallback );
-			const postWithEditToken = vi.fn( () => DELETEENTRY );
+			const postWithEditToken = vi.fn( () => Promise.resolve( DELETEENTRY ) );
 
 			const bookmark = createBookmarkElement( {
 				saved: '1'
@@ -589,6 +590,10 @@ describe( 'initBookmark', () => {
 
 			initBookmark( bookmark, IS_NOT_MINERVA, 'toolbar' );
 			bookmark.click();
+			// Extra flushes: deleteEntryByPageTitle now awaits shouldClearAllListCache
+			// (an extra getListsAll() hop) before calling the API.
+			await flushPromises();
+			await flushPromises();
 			await flushPromises();
 
 			const icon = bookmark.querySelector( '.vector-icon' );
@@ -618,7 +623,7 @@ describe( 'initBookmark', () => {
 			const changeHookCallback = vi.fn();
 			mw.hook( 'readingLists.bookmark.edit' ).add( hookCallback );
 			mw.hook( 'readingLists.bookmark.change' ).add( changeHookCallback );
-			const postWithEditToken = vi.fn( () => DELETEENTRY );
+			const postWithEditToken = vi.fn( () => Promise.resolve( DELETEENTRY ) );
 
 			const bookmark = createBookmarkElement( {
 				iconClass: 'minerva-icon',
@@ -631,6 +636,10 @@ describe( 'initBookmark', () => {
 
 			initBookmark( bookmark, IS_MINERVA, MINERVA_EVENT_SOURCE );
 			bookmark.click();
+			// Extra flushes: deleteEntryByPageTitle now awaits shouldClearAllListCache
+			// (an extra getListsAll() hop) before calling the API.
+			await flushPromises();
+			await flushPromises();
 			await flushPromises();
 
 			const icon = bookmark.querySelector( '.minerva-icon' );
@@ -656,7 +665,7 @@ describe( 'initBookmark', () => {
 		} );
 
 		test( 'loads confirm popover before removing page from a custom list', async () => {
-			const postWithEditToken = vi.fn( () => DELETEENTRY );
+			const postWithEditToken = vi.fn( () => Promise.resolve( DELETEENTRY ) );
 			const bookmark = createBookmarkElement( {
 				saved: '1',
 				inCustomList: '1'
@@ -669,9 +678,11 @@ describe( 'initBookmark', () => {
 			initBookmark( bookmark, IS_NOT_MINERVA, VECTOR_EVENT_SOURCE );
 			bookmark.click();
 
-			// Two flushes needed:
+			// Flushes needed:
 			// - one for the confirm popover promise,
-			// - one for the deleteEntry call that follows confirmation.
+			// - two for the deleteEntryByPageTitle call that follows confirmation
+			//   (shouldClearAllListCache's getListsAll() hop, then the API call).
+			await flushPromises();
 			await flushPromises();
 			await flushPromises();
 
@@ -682,7 +693,7 @@ describe( 'initBookmark', () => {
 		} );
 
 		test( 'does not remove page when custom list confirmation is cancelled', async () => {
-			const postWithEditToken = vi.fn( () => DELETEENTRY );
+			const postWithEditToken = vi.fn( () => Promise.resolve( DELETEENTRY ) );
 			const bookmark = createBookmarkElement( {
 				saved: '1',
 				inCustomList: '1'
@@ -1381,6 +1392,10 @@ describe( 'initBookmark', () => {
 
 			initBookmark( bookmark, IS_NOT_MINERVA, VECTOR_EVENT_SOURCE );
 			bookmark.click();
+			// Extra flushes: deleteEntryByPageTitle now awaits shouldClearAllListCache
+			// (an extra getListsAll() hop) before calling the API.
+			await flushPromises();
+			await flushPromises();
 			await flushPromises();
 
 			expect( postWithEditToken ).toHaveBeenCalledWith( expect.objectContaining( {

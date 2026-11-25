@@ -388,13 +388,32 @@ async function getPagesFromManifest( project, entries ) {
 }
 
 /**
+ * Determine whether adding a title to a given listId should
+ * clear the local user cache. If the cache is not populated it will
+ * be popopulated as a side-effect of this change. Given side effects please
+ * only use it after any transactions you are making have completed.
+ *
+ * @param {number} listId
+ * @return {boolean}
+ */
+const shouldClearAllListCache = async ( listId ) => {
+	// NOTE: This will load from cache if already cached, if not it will load from API.
+	const allLists = await exports.getListsAll();
+	// NOTE: there is no need to update the list order if the first list is the same
+	// as the one being added to. This optimizes the caching so that commonly used lists
+	// don't force a cache clear on every click.
+	const clearCache = !allLists.length || allLists[ 0 ].id !== listId;
+	return clearCache;
+};
+
+/**
  * Create a new entry in a reading list.
  *
  * @param {number} listId
  * @param {string} title
  * @return {Promise<any>}
  */
-function createEntry( listId, title ) {
+async function createEntry( listId, title ) {
 	return api.postWithEditToken( {
 		action: 'readinglists',
 		command: 'createentry',
@@ -402,6 +421,13 @@ function createEntry( listId, title ) {
 		project: '@local',
 		title,
 		formatversion: 2
+	} ).then( async ( r ) => {
+		const clearCache = await shouldClearAllListCache( listId );
+		// creating an entry changes modified date.
+		if ( clearCache ) {
+			invalidateSessionCache( 'all' );
+		}
+		return r;
 	} );
 }
 
@@ -440,11 +466,11 @@ function deleteEntry( entryId ) {
  * Delete all entries for a given page title on the local project.
  *
  * @param {string} title
- * @param {string|undefined} [listId] Optional list ID to limit the
+ * @param {number|undefined} [listId] Optional list ID to limit the
  *  deletion to a specific list. If not passed item is deleted from all lists.
  * @return {Promise<any>}
  */
-function deleteEntryByPageTitle( title, listId ) {
+async function deleteEntryByPageTitle( title, listId ) {
 	const args = {
 		action: 'readinglists',
 		command: 'deleteentry',
@@ -455,7 +481,14 @@ function deleteEntryByPageTitle( title, listId ) {
 	if ( listId ) {
 		args.list = listId;
 	}
-	return api.postWithEditToken( args );
+	return api.postWithEditToken( args ).then( async ( r ) => {
+		const clearCache = await shouldClearAllListCache( listId );
+		// creating an entry changes modified date.
+		if ( clearCache ) {
+			invalidateSessionCache( 'all' );
+		}
+		return r;
+	} );
 }
 
 /**

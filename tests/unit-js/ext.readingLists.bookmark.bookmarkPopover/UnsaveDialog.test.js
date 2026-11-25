@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 
 // Imported rather than required so the test and the component under test share
 // the same module instance, which is what makes `api.stubApi()` take effect.
@@ -75,13 +75,17 @@ describe( 'UnsaveDialog', () => {
 	} );
 
 	describe( 'unsavePage', () => {
+		beforeEach( () => {
+			vi.spyOn( apiModule, 'getListsAll' ).mockResolvedValue( [] );
+		} );
+
 		test( 'calls deleteEntryByPageTitle with the page title', async () => {
 			const postWithEditToken = vi.fn( () => Promise.resolve( {} ) );
 			apiModule.stubApi( { postWithEditToken } );
 
 			mountDialog( { title: 'Test_Page' } );
 			wrapper.vm.unsavePage();
-			await Promise.resolve();
+			await flushPromises();
 
 			expect( postWithEditToken ).toHaveBeenCalledWith( expect.objectContaining( {
 				command: 'deleteentry',
@@ -94,12 +98,12 @@ describe( 'UnsaveDialog', () => {
 
 			mountDialog();
 			wrapper.vm.unsavePage();
-			await Promise.resolve();
+			await flushPromises();
 
 			expect( wrapper.emitted( 'page-unsaved' ) ).toBeTruthy();
 		} );
 
-		test( 'does not emit page-unsaved before the API call resolves', () => {
+		test( 'does not emit page-unsaved before the API call resolves', async () => {
 			let resolveDelete;
 			apiModule.stubApi( {
 				postWithEditToken: vi.fn( () => new Promise( ( resolve ) => {
@@ -109,6 +113,7 @@ describe( 'UnsaveDialog', () => {
 
 			mountDialog();
 			wrapper.vm.unsavePage();
+			await flushPromises();
 
 			expect( wrapper.emitted( 'page-unsaved' ) ).toBeFalsy();
 
