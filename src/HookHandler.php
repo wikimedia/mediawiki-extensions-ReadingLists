@@ -111,6 +111,10 @@ class HookHandler implements
 			}
 		}
 
+		// Exclude the bookmark icon if the page hadn't previously been saved.
+		if ( !$isSaved && $title->isMainPage() ) {
+			return;
+		}
 		$bookmarkAction = $isSaved ? 'remove' : 'add';
 		if ( $isSaved && $this->config->get( 'ReadingListsCustomLists' ) ) {
 			$bookmarkAction = 'manage';
