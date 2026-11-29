@@ -54,7 +54,7 @@ function onBookmarkClick( event ) {
 function init() {
 	const bookmark = document.querySelector( BOOKMARK_SELECTOR );
 	if ( !bookmark ) {
-		throw new Error( 'Bookmark not found' );
+		return;
 	}
 
 	initializePulsatingDot();

@@ -51,10 +51,6 @@ describe( 'Anonymous bookmark button', () => {
 		vi.clearAllMocks();
 	} );
 
-	it( 'throws error when bookmark element is not found', () => {
-		expect( () => init() ).toThrow( 'Bookmark not found' );
-	} );
-
 	it( 'does not load ext.readingLists.common on page load', () => {
 		addBookmark( HTML_VECTOR_BOOKMARK );
 		init();
