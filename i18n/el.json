@@ -11,6 +11,7 @@
 		]
 	},
 	"readinglists-db-error-not-set-up": "Δεν έχουν δημιουργηθεί λίστες ανάγνωσης για τον χρήστη.",
+	"readinglists-db-error-no-projects": "Δεν έχουν εγγραφεί έργα για χρήση με το ReadingLists. Χρησιμοποιήστε το script populateProjectsFromSiteMatrix για την καταγραφή έργων.",
 	"readinglists-db-error-cannot-update-default-list": "Η προεπιλεγμένη λίστα δεν μπορεί να ανανεωθεί.",
 	"readinglists-db-error-list-limit": "Οι χρήστες δεν μπορούν να έχουν περισσότερο από $1 {{PLURAL:$1|list|lists}}.",
 	"readinglists-db-error-entry-limit": "Η λίστα $1 δεν μπορεί να περιέχει περισσότερες από $2 {{PLURAL:$2|καταχώρηση|καταχωρήσεις}}.",
@@ -26,5 +27,19 @@
 	"readinglists-special-title-imported": "Λίστες ανάγνωσης: εισαγωγή από άλλον χρήστη",
 	"readinglists-description": "Όλες οι αποθηκευμένες λίστες σας σε ένα μέρος.",
 	"reading-list-purpose": "Παρακαλούμε να συνδεθείτε για να δείτε τις ιδιωτικές σας λίστες ανάγνωσης.",
-	"reading-list-purpose-for-temp-user": "Παρακαλούμε δημιουργήστε ένα λογαριασμό για να δημιουργήσετε ιδιωτικές λίστες ανάγνωσης."
+	"reading-list-purpose-for-temp-user": "Παρακαλούμε δημιουργήστε ένα λογαριασμό για να δημιουργήσετε ιδιωτικές λίστες ανάγνωσης.",
+	"readinglists-error": "Το πρόγραμμα περιήγησης σας δεν μπορεί να χρησιμοποιήσει τη λειτουργία λίστων ανάγνωσης. Ενεργοποιήστε τη JavaScript ή δοκιμάστε σε άλλο πρόγραμμα περιήγησης.",
+	"readinglists-import-error": "Δεν μπορεί να εμφανιστεί η λίστα από τα δεδομένα που παρέχονται.",
+	"readinglists-import-size-error": "Η λίστα είναι πολύ μεγάλη για να εμφανιστεί.",
+	"special-tab-readinglists-short": "Οι λίστες σας",
+	"action-action-readinglist-private": "διαβάσετε τις λίστες ανάγνωσης άλλων χρηστών",
+	"readinglists-empty-message": "Δεν έχετε λίστες, γιατί να μην φτιάξετε μία;",
+	"readinglists-import-empty-message": "Δεν μπορείτε να εισαγάγετε λίστες λίστων.",
+	"readinglists-list-empty-message": "Αυτή η λίστα δεν έχει σελίδες. Κατεβάστε και χρησιμοποιήστε την εφαρμογή για να προσθέσετε στοιχεία στη λίστα ανάγνωσης.",
+	"readinglists-no-title": "Άτιτλη λίστα",
+	"readinglists-export": "Διαμοιρασμός λίστας",
+	"readinglists-watchlist": "Λίστα παρακολούθησης",
+	"readinglists-watchlist-description": "Σελίδες που ακολουθείτε για νέες επεξεργασίες.",
+	"readinglists-import-button-hint": "Κάντε κλικ:",
+	"readinglists-import-app-launch-hint": "Παρακαλούμε βεβαιωθείτε ότι η τελευταία έκδοση της εφαρμογής είναι εγκατεστημένη."
 }
