@@ -227,7 +227,7 @@ export default defineConfig( {
 		reporters: [ 'verbose' ],
 
 		// Keeps Wikimedia's Jest convention of ambient `describe`, `test`, `expect`, `vi`.
-		// Declare any newly used global in tests/unit-js/.eslintrc.json.
+		// Declare any newly used global in 'eslint.config.js'.
 		globals: true,
 
 		// Jest: `clearMocks: true`.
