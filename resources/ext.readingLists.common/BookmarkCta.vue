@@ -50,7 +50,8 @@ const AUTOSAVE_STORAGE_KEY = 'readinglists-cta-autosave';
 const AUTOSAVE_EXPIRY_SECONDS = 3600;
 
 /**
- * Bookmark call to action shown to anonymous users when they click the bookmark button, prompting sign-in.
+ * Bookmark call to action shown to anonymous users when they click the bookmark button,
+ * prompting sign-in.
  * Mobile viewports use the bottom sheet variant, which includes the illustration.
  */
 // @vue/component

@@ -116,6 +116,14 @@ module.exports = defineConfig( [
 			'vue/multi-word-component-names': 'off'
 		}
 	},
+	{
+		// After the Vue blocks, because `vue3/common` sets the mode to 'jsdoc'.
+		// The JSDoc types use TypeScript syntax: `import()` and intersections.
+		files: rootDirs.resources,
+		settings: {
+			jsdoc: { mode: 'typescript' }
+		}
+	},
 
 	// API tests.
 	{

@@ -7,7 +7,8 @@
 		</div>
 		<button
 			v-if="!isNewSave"
-			class="readinglists-collection-picker-button-link readinglists-collection-picker__unsave-button"
+			class="readinglists-collection-picker-button-link
+				readinglists-collection-picker__unsave-button"
 			@click="onUnsaveButtonClick"
 		>
 			{{ unsaveMessage }}
@@ -64,6 +65,7 @@ module.exports = exports = {
 		},
 		/**
 		 * Collections.
+		 *
 		 * @type {Collection[]}
 		 */
 		collections: {
@@ -165,8 +167,10 @@ module.exports = exports = {
 @import '../ext.readingLists.common/button-link.less';
 
 // Each collection's height is min button height + list item padding + top border width.
-@height-popover-collection: @min-size-interactive-pointer + ( @spacing-25 * 2 ) + @border-width-base;
-@height-bottom-sheet-collection: @min-size-interactive-pointer + ( @spacing-35 * 2 ) + @border-width-base;
+@height-popover-collection: @min-size-interactive-pointer + ( @spacing-25 * 2 ) +
+	@border-width-base;
+@height-bottom-sheet-collection: @min-size-interactive-pointer + ( @spacing-35 * 2 ) +
+	@border-width-base;
 @max-collections: 6;
 
 .readinglists-collection-picker {

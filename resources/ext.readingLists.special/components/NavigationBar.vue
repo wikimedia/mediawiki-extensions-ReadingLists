@@ -52,7 +52,11 @@ const { RouterLink } = require( 'vue-router' );
 const { actions } = require( 'ext.readingLists.common' );
 const { CdxButton, CdxIcon, CdxMenuButton } = require( '../../../codex.js' );
 const { cdxIconAdd, cdxIconSettings } = require( '../../../icons.json' );
-const { actionSettingsDeleteClick, actionSettingsRenameClick, actionCreateCollectionButtonClick } = actions;
+const {
+	actionSettingsDeleteClick,
+	actionSettingsRenameClick,
+	actionCreateCollectionButtonClick
+} = actions;
 
 // string to be appended to URL on the mobile collections view - same for all languages
 const collectionsPath = '/collections';
