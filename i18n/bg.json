@@ -116,6 +116,5 @@
 	"readinglists-customlists-allitems": "Всички обекти",
 	"readinglists-customlists-collections": "Колекции",
 	"readinglists-customlists-no-collections": "Нямате никакви колекции",
-	"readinglists-customlists-create-collection": "създаване на нова колекция",
 	"readinglists-customlists-add-entry-success": "$1 е добавен към [[$2|$3]]."
 }
