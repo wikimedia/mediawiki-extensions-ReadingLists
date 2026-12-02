@@ -42,6 +42,7 @@
 	"readinglists-empty-title": "কোনও সংরক্ষিত নিবন্ধ নেই",
 	"readinglists-empty-cta": "পরে পড়ার জন্য যেকোনো নিবন্ধ এখানে সংরক্ষণ করতে সেই নিবন্ধের বুকমার্ক আইকনে ক্লিক করুন।",
 	"readinglists-empty-collection-title": "এই সংগ্রহে কোনও নিবন্ধ যোগ করা হয়নি",
+	"readinglists-empty-collection-cta": "একটি সংগ্রহে যেকোনো নিবন্ধ যুক্ত করতে সেই নিবন্ধের বুকমার্ক আইকনটি ব্যবহার করুন।",
 	"readinglists-display-menu": "মেনু প্রদর্শন করুন",
 	"readinglists-display-sort": "এই অনুসারে সাজান",
 	"readinglists-display-sort-name": "নাম",
