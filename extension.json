@@ -216,7 +216,8 @@
 			],
 			"messages": [
 				"readinglists-default-title",
-				"readinglists-default-description"
+				"readinglists-default-description",
+				"readinglists-no-title"
 			],
 			"packageFiles": [
 				"resources/ext.readingLists.api/index.js",
@@ -253,7 +254,6 @@
 				"readinglists-empty-collection-cta",
 				"readinglists-empty-collection-title",
 				"readinglists-loading",
-				"readinglists-no-title",
 				"readinglists-show-more",
 				"readinglists-sorted-by-recent",
 				"readinglists-total-articles",
