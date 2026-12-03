@@ -310,13 +310,7 @@
 					"callbackParam": [
 						"cdxIconAdd",
 						"cdxIconInfo",
-						"cdxIconDie",
-						"cdxIconEdit",
-						"cdxIconError",
-						"cdxIconExpand",
-						"cdxIconSettings",
-						"cdxIconViewCompact",
-						"cdxIconViewDetails"
+						"cdxIconSettings"
 					]
 				}
 			]
