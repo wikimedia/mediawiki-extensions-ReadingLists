@@ -4,5 +4,6 @@
 			"Srf123"
 		]
 	},
-	"readinglists-browser-extension-info-link-text": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+	"readinglists-browser-extension-info-link-text": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
+	"readinglists-browser-list-entry-limit-exceeded": "ಪುಟವನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಪ್ರತಿ ಪಟ್ಟಿಯ ವಸ್ತುಗಳ ಮಿತಿ $1 ಅನ್ನು ನೀವು ತಲುಪಿದ್ದೀರಿ."
 }

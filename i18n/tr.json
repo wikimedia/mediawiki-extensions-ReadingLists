@@ -56,6 +56,7 @@
 	"tooltip-pt-readinglists": "Kaydedilen ögeleriniz",
 	"tooltip-ca-bookmark-add": "Bu sayfayı kaydedilen ögelerinize ekleyin",
 	"tooltip-ca-bookmark-remove": "Bu sayfayı kaydedilen ögelerinizden kaldırın",
+	"readinglists-customlists-collection-name-dialog-save": "Kaydet",
 	"readinglists-add-bookmark": "Kaydet",
 	"readinglists-remove-bookmark": "Kaydetmeyi geri al",
 	"readinglists-unsave-from-custom-list-confirm": "Kaldır",
@@ -75,5 +76,13 @@
 	"readinglists-cta-dialog-call-to-action": "Kaydetmeye başlamak için lütfen giriş yapın veya bir hesap oluşturun.",
 	"readinglists-cta-dialog-create-account": "Hesap oluştur",
 	"readinglists-cta-dialog-log-in": "Oturum aç",
-	"readinglists-cta-dialog-close": "Kapat"
+	"readinglists-cta-dialog-close": "Kapat",
+	"readinglists-customlists-allitems": "Tüm ögeler",
+	"readinglists-customlists-collections": "Koleksiyonlar",
+	"readinglists-customlists-no-collections": "Herhangi bir koleksiyonunuz yok",
+	"readinglists-customlists-create-collection-short": "Koleksiyon oluştur",
+	"readinglists-customlists-collection-name-dialog-title": "Koleksiyon adı",
+	"readinglists-customlists-collection-name-dialog-placeholder": "Ad girin",
+	"readinglists-customlists-collection-picker-create-prompt": "Kaydedilen ögenizi bir koleksiyona yerleştirin",
+	"readinglists-customlists-collection-settings": "Koleksiyon ayarları"
 }
