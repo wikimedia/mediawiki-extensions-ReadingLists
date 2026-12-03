@@ -72,7 +72,7 @@ module.exports = exports = {
 			margin: 0;
 			padding: 0;
 			border: 0;
-			font-family: @font-family-sans;
+			font-family: @font-family-base;
 			font-size: @font-size-medium;
 			font-weight: @font-weight-bold;
 		}
