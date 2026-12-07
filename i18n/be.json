@@ -1,8 +1,11 @@
 {
 	"@metadata": {
 		"authors": [
+			"Artsiom91",
 			"Kareyac"
 		]
 	},
-	"special-tab-readinglists-short": "Вашы спісы"
+	"special-tab-readinglists-short": "Вашы спісы",
+	"tooltip-pt-readinglists": "Вашыя захаваныя старонкі",
+	"readinglists-onboarding-saved-pages-title": "Захаванае"
 }
