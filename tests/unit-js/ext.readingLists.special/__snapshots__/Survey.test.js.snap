@@ -8,7 +8,7 @@ exports[`Survey > matches the snapshot 1`] = `
   <div
     class="reading-lists-survey__question"
   >
-    Are you enjoying this feature?
+    Is the Collections feature working well for you?
   </div>
   <div
     class="reading-lists-survey__options"
@@ -57,6 +57,490 @@ exports[`Survey > matches the snapshot 1`] = `
     persisted="false"
   >
     <!--v-if-->
+  </transition-stub>
+  <!--teleport end-->
+  
+</div>
+`;
+
+exports[`Survey > when the dialog is closed > via the close button > closes the dialog and shows the thank you message 1`] = `
+<div
+  class="reading-lists-survey"
+>
+  <transition-stub
+    appear="false"
+    css="true"
+    leaveactiveclass=""
+    name="cdx-message"
+    persisted="false"
+  >
+    <div
+      aria-live="polite"
+      class="cdx-message cdx-message--block cdx-message--user-dismissable cdx-message--success"
+    >
+      <span
+        class="cdx-icon cdx-icon--medium cdx-message__icon--vue"
+      >
+        <svg
+          aria-hidden="true"
+          height="20"
+          viewBox="0 0 20 20"
+          width="20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!--v-if-->
+          <g>
+            <path
+              d="M10 1a9 9 0 110 18 9 9 0 010-18M8.823 11.118 6.8 9.6l-1.2 1.6 2.8 2.1h1.1l4.905-5.956-1.561-1.25z"
+            />
+          </g>
+        </svg>
+      </span>
+      <div
+        class="cdx-message__content"
+      >
+        
+        Thanks for your feedback
+        
+      </div>
+      <!--v-if-->
+      <button
+        aria-label="Close"
+        class="cdx-button cdx-button--action-default cdx-button--weight-quiet cdx-button--size-medium cdx-button--icon-only cdx-message__dismiss-button"
+        type="button"
+      >
+        
+        <span
+          class="cdx-icon cdx-icon--medium"
+        >
+          <svg
+            aria-hidden="true"
+            height="20"
+            viewBox="0 0 20 20"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!--v-if-->
+            <g>
+              <path
+                d="M16.707 4.707 11.414 10l5.293 5.293-1.414 1.414L10 11.414l-5.293 5.293-1.414-1.414L8.586 10 3.293 4.707l1.414-1.414L10 8.586l5.293-5.293z"
+              />
+            </g>
+          </svg>
+        </span>
+        
+      </button>
+    </div>
+  </transition-stub>
+</div>
+`;
+
+exports[`Survey > when the dialog is closed > via the primary action button > closes the dialog and shows the thank you message 1`] = `
+<div
+  class="reading-lists-survey"
+>
+  <transition-stub
+    appear="false"
+    css="true"
+    leaveactiveclass=""
+    name="cdx-message"
+    persisted="false"
+  >
+    <div
+      aria-live="polite"
+      class="cdx-message cdx-message--block cdx-message--user-dismissable cdx-message--success"
+    >
+      <span
+        class="cdx-icon cdx-icon--medium cdx-message__icon--vue"
+      >
+        <svg
+          aria-hidden="true"
+          height="20"
+          viewBox="0 0 20 20"
+          width="20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!--v-if-->
+          <g>
+            <path
+              d="M10 1a9 9 0 110 18 9 9 0 010-18M8.823 11.118 6.8 9.6l-1.2 1.6 2.8 2.1h1.1l4.905-5.956-1.561-1.25z"
+            />
+          </g>
+        </svg>
+      </span>
+      <div
+        class="cdx-message__content"
+      >
+        
+        Thanks for your feedback
+        
+      </div>
+      <!--v-if-->
+      <button
+        aria-label="Close"
+        class="cdx-button cdx-button--action-default cdx-button--weight-quiet cdx-button--size-medium cdx-button--icon-only cdx-message__dismiss-button"
+        type="button"
+      >
+        
+        <span
+          class="cdx-icon cdx-icon--medium"
+        >
+          <svg
+            aria-hidden="true"
+            height="20"
+            viewBox="0 0 20 20"
+            width="20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!--v-if-->
+            <g>
+              <path
+                d="M16.707 4.707 11.414 10l5.293 5.293-1.414 1.414L10 11.414l-5.293 5.293-1.414-1.414L8.586 10 3.293 4.707l1.414-1.414L10 8.586l5.293-5.293z"
+              />
+            </g>
+          </svg>
+        </span>
+        
+      </button>
+    </div>
+  </transition-stub>
+</div>
+`;
+
+exports[`Survey > when the negative button is clicked > matches the snapshot 1`] = `
+<div
+  class="reading-lists-survey"
+>
+  
+  <div
+    aria-hidden="true"
+    class="reading-lists-survey__question"
+    inert=""
+  >
+    Is the Collections feature working well for you?
+  </div>
+  <div
+    aria-hidden="true"
+    class="reading-lists-survey__options"
+    inert=""
+  >
+    
+    <button
+      class="cdx-button cdx-button--action-default cdx-button--weight-normal cdx-button--size-medium cdx-button--framed reading-lists-survey__option-button"
+    >
+      
+      <!-- eslint-disable-next-line max-len -->
+      <span
+        aria-hidden="true"
+        class="reading-lists-survey__option-button__cue"
+      >
+        👍
+      </span>
+       Yes
+      
+    </button>
+    <button
+      class="cdx-button cdx-button--action-default cdx-button--weight-normal cdx-button--size-medium cdx-button--framed reading-lists-survey__option-button"
+    >
+      
+      <!-- eslint-disable-next-line max-len -->
+      <span
+        aria-hidden="true"
+        class="reading-lists-survey__option-button__cue"
+      >
+        👎
+      </span>
+       No
+      
+    </button>
+    
+  </div>
+  <div
+    aria-hidden="true"
+    class="reading-lists-survey__privacy-policy"
+    inert=""
+  >
+    [https://foundation.wikimedia.org/wiki/Legal:Reading_List_Feature_Survey_Privacy_Statement Privacy policy]
+  </div>
+  <!--teleport start-->
+  <transition-stub
+    appear="true"
+    css="true"
+    name="cdx-dialog-fade"
+    persisted="false"
+  >
+    <div
+      class="cdx-dialog-backdrop"
+    >
+      <div
+        tabindex="0"
+      />
+      <div
+        aria-labelledby="v-0"
+        aria-modal="true"
+        class="cdx-dialog reading-lists-survey__dialog"
+        id="reading-lists-survey-dialog"
+        role="dialog"
+      >
+        <header
+          class="cdx-dialog__header cdx-dialog__header--default"
+        >
+          
+          <div
+            class="cdx-dialog__header__title-group"
+          >
+            <h2
+              class="cdx-dialog__header__title"
+              id="v-0"
+            >
+              What would make this more useful for you?
+            </h2>
+            <!--v-if-->
+          </div>
+          <button
+            aria-label="Close"
+            class="cdx-button cdx-button--action-default cdx-button--weight-quiet cdx-button--size-medium cdx-button--icon-only cdx-dialog__header__close-button"
+            type="button"
+          >
+            
+            <span
+              class="cdx-icon cdx-icon--medium"
+            >
+              <svg
+                aria-hidden="true"
+                height="20"
+                viewBox="0 0 20 20"
+                width="20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <!--v-if-->
+                <g>
+                  <path
+                    d="M16.707 4.707 11.414 10l5.293 5.293-1.414 1.414L10 11.414l-5.293 5.293-1.414-1.414L8.586 10 3.293 4.707l1.414-1.414L10 8.586l5.293-5.293z"
+                  />
+                </g>
+              </svg>
+            </span>
+            
+          </button>
+          
+        </header>
+        <div
+          class="cdx-dialog-focus-trap"
+          tabindex="-1"
+        />
+        <div
+          class="cdx-dialog__body cdx-scrollable-container"
+        >
+          
+          <div
+            class="cdx-text-area cdx-text-area--status-default"
+          >
+            <textarea
+              aria-labelledby="#reading-lists-survey-dialog .cdx-dialog__header__title"
+              class="cdx-text-area__textarea"
+              placeholder="Type your feedback here"
+            />
+            <!--v-if-->
+            <!--v-if-->
+          </div>
+          
+        </div>
+        <footer
+          class="cdx-dialog__footer cdx-dialog__footer--default"
+        >
+          
+          <!--v-if-->
+          <div
+            class="cdx-dialog__footer__actions"
+          >
+            <button
+              class="cdx-button cdx-button--action-progressive cdx-button--weight-primary cdx-button--size-medium cdx-button--framed cdx-dialog__footer__primary-action"
+            >
+              
+              Submit
+              
+            </button>
+            <!--v-if-->
+          </div>
+          
+        </footer>
+      </div>
+      <div
+        tabindex="0"
+      />
+      <div />
+    </div>
+  </transition-stub>
+  <!--teleport end-->
+  
+</div>
+`;
+
+exports[`Survey > when the positive button is clicked > matches the snapshot 1`] = `
+<div
+  class="reading-lists-survey"
+>
+  
+  <div
+    aria-hidden="true"
+    class="reading-lists-survey__question"
+    inert=""
+  >
+    Is the Collections feature working well for you?
+  </div>
+  <div
+    aria-hidden="true"
+    class="reading-lists-survey__options"
+    inert=""
+  >
+    
+    <button
+      class="cdx-button cdx-button--action-default cdx-button--weight-normal cdx-button--size-medium cdx-button--framed reading-lists-survey__option-button"
+    >
+      
+      <!-- eslint-disable-next-line max-len -->
+      <span
+        aria-hidden="true"
+        class="reading-lists-survey__option-button__cue"
+      >
+        👍
+      </span>
+       Yes
+      
+    </button>
+    <button
+      class="cdx-button cdx-button--action-default cdx-button--weight-normal cdx-button--size-medium cdx-button--framed reading-lists-survey__option-button"
+    >
+      
+      <!-- eslint-disable-next-line max-len -->
+      <span
+        aria-hidden="true"
+        class="reading-lists-survey__option-button__cue"
+      >
+        👎
+      </span>
+       No
+      
+    </button>
+    
+  </div>
+  <div
+    aria-hidden="true"
+    class="reading-lists-survey__privacy-policy"
+    inert=""
+  >
+    [https://foundation.wikimedia.org/wiki/Legal:Reading_List_Feature_Survey_Privacy_Statement Privacy policy]
+  </div>
+  <!--teleport start-->
+  <transition-stub
+    appear="true"
+    css="true"
+    name="cdx-dialog-fade"
+    persisted="false"
+  >
+    <div
+      class="cdx-dialog-backdrop"
+    >
+      <div
+        tabindex="0"
+      />
+      <div
+        aria-labelledby="v-0"
+        aria-modal="true"
+        class="cdx-dialog reading-lists-survey__dialog"
+        id="reading-lists-survey-dialog"
+        role="dialog"
+      >
+        <header
+          class="cdx-dialog__header cdx-dialog__header--default"
+        >
+          
+          <div
+            class="cdx-dialog__header__title-group"
+          >
+            <h2
+              class="cdx-dialog__header__title"
+              id="v-0"
+            >
+              What would make this more useful for you?
+            </h2>
+            <!--v-if-->
+          </div>
+          <button
+            aria-label="Close"
+            class="cdx-button cdx-button--action-default cdx-button--weight-quiet cdx-button--size-medium cdx-button--icon-only cdx-dialog__header__close-button"
+            type="button"
+          >
+            
+            <span
+              class="cdx-icon cdx-icon--medium"
+            >
+              <svg
+                aria-hidden="true"
+                height="20"
+                viewBox="0 0 20 20"
+                width="20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <!--v-if-->
+                <g>
+                  <path
+                    d="M16.707 4.707 11.414 10l5.293 5.293-1.414 1.414L10 11.414l-5.293 5.293-1.414-1.414L8.586 10 3.293 4.707l1.414-1.414L10 8.586l5.293-5.293z"
+                  />
+                </g>
+              </svg>
+            </span>
+            
+          </button>
+          
+        </header>
+        <div
+          class="cdx-dialog-focus-trap"
+          tabindex="-1"
+        />
+        <div
+          class="cdx-dialog__body cdx-scrollable-container"
+        >
+          
+          <div
+            class="cdx-text-area cdx-text-area--status-default"
+          >
+            <textarea
+              aria-labelledby="#reading-lists-survey-dialog .cdx-dialog__header__title"
+              class="cdx-text-area__textarea"
+              placeholder="Type your feedback here"
+            />
+            <!--v-if-->
+            <!--v-if-->
+          </div>
+          
+        </div>
+        <footer
+          class="cdx-dialog__footer cdx-dialog__footer--default"
+        >
+          
+          <!--v-if-->
+          <div
+            class="cdx-dialog__footer__actions"
+          >
+            <button
+              class="cdx-button cdx-button--action-progressive cdx-button--weight-primary cdx-button--size-medium cdx-button--framed cdx-dialog__footer__primary-action"
+            >
+              
+              Submit
+              
+            </button>
+            <!--v-if-->
+          </div>
+          
+        </footer>
+      </div>
+      <div
+        tabindex="0"
+      />
+      <div />
+    </div>
   </transition-stub>
   <!--teleport end-->
   

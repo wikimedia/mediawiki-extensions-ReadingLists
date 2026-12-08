@@ -294,7 +294,7 @@ module.exports = exports = {
 		function maybeShowSurvey() {
 			// Don't show if the survey is not enabled or there are no saved pages.
 			const enabled = mw.config.get( 'wgReadingListsEnableBetaQuickSurvey' );
-			if ( !enabled || entries.value.length < 1 ) {
+			if ( !enabled || entries.value.length < 2 ) {
 				return;
 			}
 
@@ -311,13 +311,16 @@ module.exports = exports = {
 				return;
 			}
 
-			// Store key for ~4 months, slightly longer than the beta feature period.
-			mw.storage.set( surveyStorageKey, betaSurveyTokenAsNumber + 1, 60 * 60 * 24 * 120 );
-			showSurvey.value = true;
+			// For this iteration, only show the survey on custom list (collection) pages
+			if ( isCustomList.value ) {
+				// Store key for ~8 months, slightly longer than twice how long we intend to keep it
+				mw.storage.set( surveyStorageKey, betaSurveyTokenAsNumber + 1, 60 * 60 * 24 * 240 );
+				showSurvey.value = true;
+			}
 		}
 
 		function onSurveyCompleted() {
-			mw.storage.set( surveyStorageKey, '~', 60 * 60 * 24 * 120 );
+			mw.storage.set( surveyStorageKey, '~', 60 * 60 * 24 * 240 );
 		}
 
 		function routeToNewCollection( id, name ) {

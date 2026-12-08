@@ -24,14 +24,18 @@ describe( 'Survey', () => {
 		expect( wrapper.element ).toMatchSnapshot();
 	} );
 
-	describe( 'when the positive button is clicked', () => {
+	describe( 'when the positive button is clicked', async () => {
+		const wrapper = mount( Survey );
+
+		const positiveButton = wrapper.find( '.reading-lists-survey__option-button' );
+		await positiveButton.trigger( 'click' );
+		await nextTick();
+
+		it( 'matches the snapshot', async () => {
+			expect( wrapper.element ).toMatchSnapshot();
+		} );
+
 		it( 'opens the dialog and renders dialog content', async () => {
-			const wrapper = mount( Survey );
-
-			const positiveButton = wrapper.find( '.reading-lists-survey__option-button' );
-			await positiveButton.trigger( 'click' );
-			await nextTick();
-
 			expect( wrapper.vm.dialogOpen ).toBe( true );
 			expect( wrapper.find( '.cdx-dialog' ).exists() ).toBe( true );
 			expect( wrapper.find( '.cdx-dialog__header__title' ).exists() ).toBe( true );
@@ -39,14 +43,18 @@ describe( 'Survey', () => {
 		} );
 	} );
 
-	describe( 'when the negative button is clicked', () => {
+	describe( 'when the negative button is clicked', async () => {
+		const wrapper = mount( Survey );
+
+		const negativeButton = wrapper.findAll( '.reading-lists-survey__option-button' )[ 1 ];
+		await negativeButton.trigger( 'click' );
+		await nextTick();
+
+		it( 'matches the snapshot', async () => {
+			expect( wrapper.element ).toMatchSnapshot();
+		} );
+
 		it( 'opens the dialog', async () => {
-			const wrapper = mount( Survey );
-
-			const negativeButton = wrapper.findAll( '.reading-lists-survey__option-button' )[ 1 ];
-			await negativeButton.trigger( 'click' );
-			await nextTick();
-
 			expect( wrapper.vm.dialogOpen ).toBe( true );
 		} );
 	} );
@@ -63,6 +71,8 @@ describe( 'Survey', () => {
 				const primaryButton = wrapper.find( '.cdx-dialog__footer__primary-action' );
 				await primaryButton.trigger( 'click' );
 
+				expect( wrapper.element ).toMatchSnapshot();
+
 				expect( wrapper.vm.dialogOpen ).toBe( false );
 				expect( wrapper.find( '.cdx-message' ).exists() ).toBe( true );
 			} );
@@ -78,6 +88,8 @@ describe( 'Survey', () => {
 
 				const closeButton = wrapper.find( '.cdx-dialog__header__close-button' );
 				await closeButton.trigger( 'click' );
+
+				expect( wrapper.element ).toMatchSnapshot();
 
 				expect( wrapper.vm.dialogOpen ).toBe( false );
 				expect( wrapper.find( '.cdx-message' ).exists() ).toBe( true );
