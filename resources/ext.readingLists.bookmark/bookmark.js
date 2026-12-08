@@ -329,16 +329,22 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 		// A successful new save already establishes default-list membership.
 		const isInDefaultList = isNewSave || listsWithPage.some( ( list ) => list.default );
 
-		const collectionsWithPageStatus = allLists.map( ( list ) => Object.assign( {}, list, {
+		const listsWithPageStatus = allLists.map( ( list ) => Object.assign( {}, list, {
 			withTitle: listsWithPage.some( ( listWithTitle ) => listWithTitle.id === list.id )
 		} ) );
+		// Include lists with the page first, then lists without. Within those groups, items remain
+		// sorted by updated date as returned by the API.
+		const listsWithPageStatusSorted = [
+			...listsWithPageStatus.filter( ( list ) => list.withTitle ),
+			...listsWithPageStatus.filter( ( list ) => !list.withTitle )
+		];
 
 		return await mw.loader.using( [ 'ext.readingLists.bookmark.bookmarkPopover' ] )
 			.then( () => {
 				const bookmarkPopoverModule = require( 'ext.readingLists.bookmark.bookmarkPopover' );
 				return bookmarkPopoverModule.initBookmarkPopover(
 					isNewSave,
-					collectionsWithPageStatus,
+					listsWithPageStatusSorted,
 					isInDefaultList
 				);
 			} )

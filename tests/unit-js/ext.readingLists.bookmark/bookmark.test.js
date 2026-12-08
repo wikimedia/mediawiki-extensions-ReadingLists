@@ -1114,6 +1114,34 @@ describe( 'initBookmark', () => {
 				], false );
 			} );
 
+			test( 'lists the collections that contain the page first and maintains order from API', async () => {
+				api.getListsAll.mockResolvedValue( [
+					{ id: 1, name: 'A' },
+					{ id: 2, name: 'B' },
+					{ id: 3, name: 'C' },
+					{ id: 4, name: 'D' }
+				] );
+				api.getListsWithTitle.mockResolvedValue( [
+					{ id: 2, name: 'B' },
+					{ id: 4, name: 'D' }
+				] );
+				const bookmark = createBookmarkElement( { saved: '1' } );
+				mw.storage.get.mockReturnValue( ONBOARDING_ALREADY_SEEN );
+
+				initBookmark( bookmark, IS_NOT_MINERVA, VECTOR_EVENT_SOURCE );
+				bookmark.click();
+				await flushPromises();
+				await flushPromises();
+				await flushPromises();
+
+				expect( initBookmarkPopover ).toHaveBeenCalledWith( false, [
+					{ id: 2, name: 'B', withTitle: true },
+					{ id: 4, name: 'D', withTitle: true },
+					{ id: 1, name: 'A', withTitle: false },
+					{ id: 3, name: 'C', withTitle: false }
+				], false );
+			} );
+
 			test( 'clears the bookmark after removing its sole membership and still names the collection', async () => {
 				initBookmarkPopover = vi.fn( () => ( {
 					isSaved: false,
