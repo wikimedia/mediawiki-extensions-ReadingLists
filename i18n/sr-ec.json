@@ -6,6 +6,7 @@
 		]
 	},
 	"readinglists-db-error-no-such-list": "Листа $1 не постоји.",
+	"readinglists-browser-error-intro": "Дошло је до грешке: $1",
 	"readinglists-browser-extension-info-link-text": "Сазнајте више",
 	"readinglists-special-title": "Сачувано",
 	"readinglists-default-title": "Сачуване странице",
