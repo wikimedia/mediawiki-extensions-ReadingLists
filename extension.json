@@ -316,8 +316,10 @@
 			"messages": [
 				"cancel",
 				"readinglists-import-app",
+				"readinglists-import-app-store-label",
 				"readinglists-import-button-label",
 				"readinglists-import-disclaimer",
+				"readinglists-import-play-store-label",
 				"readinglists-special-title-imported"
 			],
 			"packageFiles": [

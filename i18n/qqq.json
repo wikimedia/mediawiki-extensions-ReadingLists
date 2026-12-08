@@ -100,6 +100,8 @@
 	"readinglists-share-url-text-incomplete": "Text that will be shared to clipboard. Description is missing. Parameters:\n* $1 list title\n* $2 URL of list (optional)",
 	"readinglists-share-url-notify": "Notifies user that something has been copied to clipboard.",
 	"readinglists-import-app-launch-hint": "Hint shown when attempting to import a list without the app installed.",
+	"readinglists-import-play-store-label": "Accessible name of the Google Play badge link in the import dialog. Use the localized text of the official Google Play badge.",
+	"readinglists-import-app-store-label": "Accessible name of the App Store badge link in the import dialog. Use the localized text of the official App Store badge.",
 	"readinglists-beta-feature-name": "Name of beta feature. Shown on preferences beta section when the reading list feature is enabled on beta.",
 	"readinglists-beta-feature-description": "Description of beta feature. Shown on preferences beta section when the reading list feature is enabled on beta.",
 	"readinglists-menu-item": "Menu item added to both mobile and desktop site. Describes saved pages. May appear next to \"Watchlist\" in the user menu.",

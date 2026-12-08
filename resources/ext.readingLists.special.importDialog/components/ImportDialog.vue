@@ -16,12 +16,14 @@
 			v-if="androidDownloadLink"
 			class="reading-lists-play-store"
 			:href="androidDownloadLink"
+			:aria-label="msgPlayStoreLabel"
 			target="_blank"></a>
 
 		<a
 			v-if="iosDownloadLink"
 			class="reading-lists-app-store"
 			:href="iosDownloadLink"
+			:aria-label="msgAppStoreLabel"
 			target="_blank"></a>
 	</cdx-dialog>
 </template>
@@ -45,6 +47,8 @@ module.exports = exports = {
 			msgImportDisclaimer: mw.msg( 'readinglists-import-disclaimer' ),
 			msgImportApp: mw.msg( 'readinglists-import-app' ),
 			msgImportButton: mw.msg( 'readinglists-import-button-label' ),
+			msgPlayStoreLabel: mw.msg( 'readinglists-import-play-store-label' ),
+			msgAppStoreLabel: mw.msg( 'readinglists-import-app-store-label' ),
 			msgCancel: mw.msg( 'cancel' )
 		};
 	},

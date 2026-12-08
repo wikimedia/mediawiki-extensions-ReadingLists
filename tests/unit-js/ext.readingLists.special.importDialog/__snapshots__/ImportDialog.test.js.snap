@@ -1,0 +1,107 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ImportDialog > matches the snapshot 1`] = `
+<div
+  aria-labelledby="v-0"
+  aria-modal="true"
+  class="cdx-dialog"
+  role="dialog"
+>
+  <header
+    class="cdx-dialog__header cdx-dialog__header--default"
+  >
+    
+    <div
+      class="cdx-dialog__header__title-group"
+    >
+      <h2
+        class="cdx-dialog__header__title"
+        id="v-0"
+      >
+        Reading lists: Import from other user
+      </h2>
+      <!--v-if-->
+    </div>
+    <button
+      aria-label="Close"
+      class="cdx-button cdx-button--action-default cdx-button--weight-quiet cdx-button--size-medium cdx-button--icon-only cdx-dialog__header__close-button"
+      type="button"
+    >
+      
+      <span
+        class="cdx-icon cdx-icon--medium"
+      >
+        <svg
+          aria-hidden="true"
+          height="20"
+          viewBox="0 0 20 20"
+          width="20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!--v-if-->
+          <g>
+            <path
+              d="M16.707 4.707 11.414 10l5.293 5.293-1.414 1.414L10 11.414l-5.293 5.293-1.414-1.414L8.586 10 3.293 4.707l1.414-1.414L10 8.586l5.293-5.293z"
+            />
+          </g>
+        </svg>
+      </span>
+      
+    </button>
+    
+  </header>
+  <div
+    class="cdx-dialog-focus-trap"
+    tabindex="-1"
+  />
+  <div
+    class="cdx-dialog__body cdx-scrollable-container"
+  >
+    
+    <p>
+      A user on this site has created a reading list to share with others (probably you). It is not moderated, and its contents do not reflect the site's editors.
+    </p>
+    <p>
+      -
+    </p>
+    <a
+      aria-label="Get it on Google Play"
+      class="reading-lists-play-store"
+      href="https://play.google.com/store/apps/details?id=org.wikipedia"
+      target="_blank"
+    />
+    <a
+      aria-label="Download on the App Store"
+      class="reading-lists-app-store"
+      href="https://apps.apple.com/app/wikipedia/id324715238"
+      target="_blank"
+    />
+    
+  </div>
+  <footer
+    class="cdx-dialog__footer cdx-dialog__footer--default"
+  >
+    
+    <!--v-if-->
+    <div
+      class="cdx-dialog__footer__actions"
+    >
+      <button
+        class="cdx-button cdx-button--action-progressive cdx-button--weight-primary cdx-button--size-medium cdx-button--framed cdx-dialog__footer__primary-action"
+      >
+        
+        Open in app
+        
+      </button>
+      <button
+        class="cdx-button cdx-button--action-default cdx-button--weight-normal cdx-button--size-medium cdx-button--framed cdx-dialog__footer__default-action"
+      >
+        
+        cancel
+        
+      </button>
+    </div>
+    
+  </footer>
+</div>
+`;
