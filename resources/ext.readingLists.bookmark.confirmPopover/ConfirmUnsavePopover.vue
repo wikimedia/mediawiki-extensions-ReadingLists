@@ -94,6 +94,6 @@ module.exports = exports = {
 
 .cdx-popover.readinglists-confirm-unsave-popover {
 	width: @size-2400;
-	max-width: 100vw;
+	max-width: @size-viewport-width-full;
 }
 </style>

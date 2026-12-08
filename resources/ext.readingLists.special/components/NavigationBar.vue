@@ -164,7 +164,7 @@ module.exports = exports = {
 	}
 
 	a.reading-lists-special-nav-link {
-		font-weight: bold;
+		font-weight: @font-weight-bold;
 
 		// needed to explicitly specify no visited styles - I welcome a better way to do this
 		&:visited,
@@ -201,7 +201,7 @@ module.exports = exports = {
 }
 
 .reading-lists-collection-settings-actions .cdx-button {
-	width: 100%;
+	width: @size-full;
 	justify-content: flex-start;
 	padding: @spacing-50 @spacing-75;
 	font-weight: @font-weight-normal;
