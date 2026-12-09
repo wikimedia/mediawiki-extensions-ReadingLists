@@ -77,5 +77,10 @@
 	"readinglists-cta-dialog-call-to-action": "Kaydetmeye başlamak için lütfen giriş yapın veya bir hesap oluşturun.",
 	"readinglists-cta-dialog-create-account": "Hesap oluştur",
 	"readinglists-cta-dialog-log-in": "Oturum aç",
-	"readinglists-cta-dialog-close": "Kapat"
+	"readinglists-cta-dialog-close": "Kapat",
+	"readinglists-customlists-allitems": "Tüm ögeler",
+	"readinglists-customlists-collections": "Koleksiyonlar",
+	"readinglists-customlists-create-collection-short": "Koleksiyon oluştur",
+	"readinglists-customlists-collection-picker-create-prompt": "Kaydedilen ögenizi bir koleksiyona yerleştirin",
+	"readinglists-customlists-collection-settings": "Koleksiyon ayarları"
 }
