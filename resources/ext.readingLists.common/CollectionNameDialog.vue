@@ -52,7 +52,7 @@ const nameErrors = {
 };
 
 /**
- * Dialog shown to anonymous users when they click the bookmark button, prompting sign-in.
+ * Dialog to name a new collection or to rename an existing collection.
  */
 // @vue/component
 module.exports = exports = {
