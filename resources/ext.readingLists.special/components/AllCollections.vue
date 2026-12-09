@@ -1,11 +1,16 @@
 <template>
 	<div v-if="!loadingInfo && !loadingEntries" class="reading-lists-all-collections">
 		<template v-if="collections.length !== 0">
+			<p class="reading-lists-sorting">
+				{{ $i18n( 'readinglists-sorted-by-recent' ) }}
+			</p>
+
 			<create-collection-button
 				v-if="isListView"
 				class="reading-lists-all-collections__create-button"
 				@create-collection="onCreateButtonClick"
 			></create-collection-button>
+
 			<!-- role="list" needed for Safari support, refer to T435864. -->
 			<ul
 				role="list"
@@ -217,6 +222,10 @@ module.exports = exports = {
 
 	&__empty-state__create-button.cdx-button {
 		margin-top: @spacing-200;
+	}
+
+	p.reading-lists-sorting {
+		font-size: @font-size-x-small;
 	}
 }
 

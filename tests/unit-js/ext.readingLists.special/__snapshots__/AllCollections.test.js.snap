@@ -5,6 +5,11 @@ exports[`AllCollections > in grid view (desktop) > renders a grid of outlined ca
   class="reading-lists-all-collections"
 >
   
+  <p
+    class="reading-lists-sorting"
+  >
+    {}
+  </p>
   <!--v-if-->
   <!-- role="list" needed for Safari support, refer to T435864. -->
   <ul
@@ -82,6 +87,11 @@ exports[`AllCollections > in list view (mobile) > renders the create button and 
   class="reading-lists-all-collections"
 >
   
+  <p
+    class="reading-lists-sorting"
+  >
+    {}
+  </p>
   <button
     class="readinglists-collection-picker-button-link readinglists-create-collection-button reading-lists-all-collections__create-button"
   >
@@ -163,6 +173,11 @@ exports[`AllCollections > renders finished loading with collections 1`] = `
   class="reading-lists-all-collections"
 >
   
+  <p
+    class="reading-lists-sorting"
+  >
+    {}
+  </p>
   <!--v-if-->
   <!-- role="list" needed for Safari support, refer to T435864. -->
   <ul
