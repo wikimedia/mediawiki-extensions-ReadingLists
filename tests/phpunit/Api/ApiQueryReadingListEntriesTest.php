@@ -562,6 +562,7 @@ class ApiQueryReadingListEntriesTest extends ApiTestCase {
 	public function testApiQueryProjectsFilterAcceptsWikiIds(): void {
 		$conf = new SiteConfiguration();
 		$conf->suffixes = [ 'wiki' ];
+		$conf->wikis = [ 'enwiki', 'dewiki' ];
 		$conf->settings = [
 			'wgServer' => [
 				'enwiki' => '//en.example.org',
