@@ -115,52 +115,12 @@ module.exports = exports = {
 		}
 
 		onMounted( async () => {
-			// The popover is not reachable by keyboard so move focus to it.
-			// We must move focus to the body and not a button bc codex buttons activate on keyup.
-			// So keydown opens the popover and keyup triggers the button it lands on.
+			// Codex keeps focus on the anchor when the popover opens.
+			// Keyboard users cannot get to the popover, so move focus into it.
 			await nextTick();
-			if ( !popover.value ) {
-				return;
+			if ( popover.value ) {
+				popover.value.focusFirst();
 			}
-			const popoverFocusHolder = popover.value.focusHolder;
-			// Focus on the CdxPopover's focus holder. The next tab keypress
-			// will go to the first focusable element.
-			if ( popoverFocusHolder ) {
-				popoverFocusHolder.focus( { preventScroll: true } );
-			}
-
-			const popoverPanel = popover.value.panel;
-			if ( !popoverPanel ) {
-				return;
-			}
-
-			const closeButton = popoverPanel.querySelector( '.cdx-popover__header__close-button' );
-			if ( !closeButton ) {
-				return;
-			}
-			// useFocusTrap in Codex calls scrollIntoView on the popover body when the focus wraps
-			// btw the last button and the close button.
-			// This is causing the screen to scroll in an unexpected way.
-			closeButton.scrollIntoView = () => {};
-			// Move focus ourselves to prevent undesired scrolling behavior.
-			const lastLink = popoverPanel.querySelector(
-				'.readinglists-bookmark-cta__actions a:last-child'
-			);
-			popoverPanel.addEventListener( 'keydown', ( event ) => {
-				if ( event.key !== 'Tab' ) {
-					return;
-				}
-				const active = document.activeElement;
-				if ( !event.shiftKey && active === lastLink ) {
-					event.preventDefault();
-					closeButton.focus( { preventScroll: true } );
-					return;
-				}
-				if ( event.shiftKey && active === closeButton && lastLink ) {
-					event.preventDefault();
-					lastLink.focus( { preventScroll: true } );
-				}
-			} );
 		} );
 
 		function onUpdateOpen( newOpenState ) {
