@@ -1,0 +1,29 @@
+{
+	"@metadata": {
+		"authors": [
+			"Simbu123"
+		]
+	},
+	"readinglists-display-sort": "সজাওক",
+	"readinglists-display-sort-name": "নাম",
+	"readinglists-display-sort-updated": "আপডেট কৃত",
+	"readinglists-import-button-label": "এপত খোলক",
+	"readinglists-import-button-hint": "বুটাম টিপক:",
+	"readinglists-beta-feature-name": "সংৰক্ষিত পৃষ্ঠাসমূহ",
+	"readinglists-bookmark": "বুকমাৰ্ক কৰক",
+	"readinglists-add-bookmark": "সংৰক্ষণ কৰক",
+	"readinglists-remove-bookmark": "সংৰক্ষণৰ পৰা আঁতৰ কৰক",
+	"readinglists-unsave-from-custom-list-title": "সকলো পঠন তালিকাৰ পৰা আঁতৰাই পেলাব বিছাৰে নেকি?",
+	"readinglists-unsave-from-custom-list-body": "এই পৃষ্ঠাখন ৱিকিপিডিয়া এপত আপোনাৰ এক বা ততোধিক পঠন তালিকাত আছে।",
+	"readinglists-unsave-from-custom-list-confirm": "আঁতৰাওক",
+	"readinglists-unsave-from-custom-list-cancel": "বাতিল কৰক",
+	"readinglists-onboarding-close-button": "বন্ধ কৰক",
+	"readinglists-onboarding-ok-button": "বাৰু",
+	"readinglists-onboarding-saved-pages-text": "আপোনাৰ সকলো সংৰক্ষিত পৃষ্ঠা ইয়াত চাওক।",
+	"readinglists-mobile-onboarding-saved-pages-text": "আপোনাৰ সকলো সংৰক্ষিত পৃষ্ঠা এই মেনুত চাওক।",
+	"readinglists-betafeature-quicksurvey-answer-positive": "হয়",
+	"readinglists-betafeature-quicksurvey-answer-negative": "নহয়",
+	"readinglists-betafeature-quicksurvey-question-feedback": "এয়া আপোনাৰ বাবে অধিক উপযোগী কেনেকৈ হ’ব পাৰে?",
+	"readinglists-betafeature-quicksurvey-privacy-policy": "[https://foundation.wikimedia.org/wiki/Legal:Reading_List_Feature_Survey_Privacy_Statement গোপনীয়তা নীতি]",
+	"readinglists-betafeature-quicksurvey-submit": "দাখিল কৰক"
+}
