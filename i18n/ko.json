@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Ellif",
+			"Jerrykim306",
 			"Suleiman the Magnificent Television",
 			"Tensama0415",
 			"YeBoy371",
@@ -104,11 +105,11 @@
 	"readinglists-onboarding-saved-pages-text": "저장된 모든 문서를 여기에서 접근하세요.",
 	"readinglists-mobile-onboarding-saved-pages-title": "저장됨",
 	"readinglists-mobile-onboarding-saved-pages-text": "저장된 모든 문서를 이 메뉴에서 접근하세요.",
-	"readinglists-betafeature-quicksurvey-question": "이 기능이 마음에 드시나요?",
+	"readinglists-betafeature-quicksurvey-question": "컬렉션 기능이 잘 작동하고 있나요?",
 	"readinglists-betafeature-quicksurvey-answer-positive": "예",
 	"readinglists-betafeature-quicksurvey-answer-negative": "아니요",
 	"readinglists-betafeature-quicksurvey-question-feedback": "어떻게 하면 이것이 당신에게 더 유용해질까요?",
-	"readinglists-betafeature-quicksurvey-feedback-placeholder": "내 의견 추가하기",
+	"readinglists-betafeature-quicksurvey-feedback-placeholder": "여기에 의견을 입력하세요",
 	"readinglists-betafeature-quicksurvey-privacy-policy": "[https://foundation.wikimedia.org/wiki/Legal:Reading_List_Feature_Survey_Privacy_Statement 개인정보처리방침]",
 	"readinglists-betafeature-quicksurvey-submit": "제출",
 	"readinglists-betafeature-quicksurvey-thank-you": "의견을 주셔서 감사합니다",
