@@ -40,7 +40,7 @@
 	"readinglists-loading": "Por favor, aguarde...",
 	"reading-list-purpose": "Entre para ver as suas listas de leitura privadas, por favor.",
 	"reading-list-purpose-for-temp-user": "Por favor, crie uma conta para criar listas privadas.",
-	"readinglists-error": "O seu navegador não tem a capacidade de usar o funcionalidade de listas de leitura. Ative o JavaScript ou tente em outro navegador.",
+	"readinglists-error": "O seu navegador não tem a capacidade de usar a funcionalidade de listas de leitura. Ative o JavaScript ou tente em outro navegador.",
 	"readinglists-import-error": "Não é possível apresentar a lista tendo por base os dados fornecidos.",
 	"readinglists-import-size-error": "A lista é muito grande para ser apresentada.",
 	"special-tab-readinglists-short": "Suas listas",

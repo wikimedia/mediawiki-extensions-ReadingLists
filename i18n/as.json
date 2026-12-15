@@ -1,0 +1,14 @@
+{
+	"@metadata": {
+		"authors": [
+			"Simbu123"
+		]
+	},
+	"special-tab-readinglists-short": "আপোনাৰ তালিকা",
+	"action-action-readinglist-private": "অন্য সদস্যৰ পঠন তালিকা পঢ়ক",
+	"readinglists-empty-message": "আপোনাৰ কোনো তালিকা নাই। এখন তালিকা সৃষ্টি কৰিব বিছাৰিছে নেকি?",
+	"readinglists-no-title": "শিৰোনামবিহীন তালিকা",
+	"readinglists-export": "তালিকা শ্বেয়াৰ কৰক",
+	"readinglists-watchlist": "লক্ষ্য-তালিকা",
+	"readinglists-import-button-hint": "বুটাম টিপক:"
+}

@@ -63,6 +63,7 @@
 	"readinglists-import-disclaimer": "Un usuario de este sitio ha creado una lista de lectura para compartirla con otros (probablemente contigo). No está moderada y su contenido no refleja la opinión de quienes editaron la página.",
 	"readinglists-import-button-label": "Ver lista",
 	"readinglists-import-button-hint": "Pulse el botón:",
+	"readinglists-share-url-text": "[$1] $2\n$3",
 	"readinglists-share-url-notify": "La información relativa a esta lista de lectura se ha copiado en tu portapapeles.",
 	"readinglists-import-app-launch-hint": "Por favor, asegúrate de que tienes la última versión de la app instalada."
 }
