@@ -23,25 +23,24 @@ const COLLECTIONS = [
 	}
 ];
 
-const defaultProps = {
-	collections: COLLECTIONS,
-	loadingEntries: false
-};
-
 /**
  * Mount the AllCollections component with the pinia testing plugin.
  *
- * @param {Object} props
- * @param {boolean} loadingInfo To set initial state
+ * @param {Array} listItems
+ * @param {boolean} loadingInfo
+ * @param {boolean} listItemsAreLoading
  * @return {Object}
  */
-function mountAllCollections( props = defaultProps, loadingInfo = false ) {
+function mountAllCollections(
+	listItems = COLLECTIONS,
+	loadingInfo = false,
+	listItemsAreLoading = false
+) {
 	return mount( AllCollections, {
-		props,
 		global: {
 			plugins: [
 				createTestingPinia( {
-					initialState: { readingLists: { loadingInfo } }
+					initialState: { readingLists: { listItems, loadingInfo, listItemsAreLoading } }
 				} )
 			]
 		}
@@ -59,11 +58,11 @@ describe( 'AllCollections', () => {
 
 	it.each( [
 		[ 'loading info', [], true, false ],
-		[ 'loading entries', [], false, true ],
+		[ 'loading listItems', [], false, true ],
 		[ 'finished loading with no collections', [], false, false ],
 		[ 'finished loading with collections', COLLECTIONS, false, false ]
-	] )( 'renders %s', ( _, collections, loadingInfo, loadingEntries ) => {
-		const wrapper = mountAllCollections( { collections, loadingEntries }, loadingInfo );
+	] )( 'renders %s', ( _, collections, loadingInfo, listItemsAreLoading ) => {
+		const wrapper = mountAllCollections( collections, loadingInfo, listItemsAreLoading );
 		expect( wrapper.element ).toMatchSnapshot();
 	} );
 
@@ -116,7 +115,7 @@ describe( 'AllCollections', () => {
 	} );
 
 	it( 'emits create-collection when the empty-state create button is clicked', async () => {
-		const wrapper = mountAllCollections( { collections: [], loadingEntries: false } );
+		const wrapper = mountAllCollections( [] );
 		await wrapper.find( '.reading-lists-all-collections__empty-state__create-button' ).trigger( 'click' );
 		expect( wrapper.emitted( 'create-collection' ) ).toHaveLength( 1 );
 	} );

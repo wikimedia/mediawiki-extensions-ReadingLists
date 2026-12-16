@@ -55,6 +55,20 @@ function setupAllItemsApiStub() {
 }
 
 /**
+ * Create a promise that the test resolves or rejects later.
+ *
+ * @return {{promise: Promise, resolve: Function, reject: Function}}
+ */
+function createDeferred() {
+	const deferred = {};
+	deferred.promise = new Promise( ( resolve, reject ) => {
+		deferred.resolve = resolve;
+		deferred.reject = reject;
+	} );
+	return deferred;
+}
+
+/**
  * Mount the Entries component with the pinia testing plugin.
  *
  * @param {Object} props
@@ -210,10 +224,11 @@ describe( 'Entries', () => {
 			setupAllItemsApiStub();
 
 			const wrapper = await mountEntries( {} );
+			const store = useReadingListsStore();
 
 			await flushPromises();
 
-			expect( wrapper.vm.entries.length ).toBeGreaterThan( 0 );
+			expect( store.listItems.length ).toBeGreaterThan( 0 );
 			expect( wrapper.find( 'ul.reading-lists-items' ).attributes( 'aria-label' ) )
 				.toBe( 'All items' );
 			expect( wrapper.element ).toMatchSnapshot();
@@ -242,11 +257,12 @@ describe( 'Entries', () => {
 			setupAllItemsApiStub();
 
 			const wrapper = await mountEntries( { isCustomListsEnabled: true } );
+			const store = useReadingListsStore();
 
 			await flushPromises();
 
-			expect( wrapper.vm.loadingEntries ).toBe( false );
-			expect( wrapper.vm.entries.length ).toBeGreaterThan( 0 );
+			expect( store.listItemsAreLoading ).toBe( false );
+			expect( store.listItems.length ).toBeGreaterThan( 0 );
 			expect( wrapper.vm.showNavBar ).toBe( true );
 			expect( wrapper.element ).toMatchSnapshot();
 		} );
@@ -281,9 +297,10 @@ describe( 'Entries', () => {
 			// Keep the requests pending, so that the content stays in the loading state.
 			api.stubApi( { get: vi.fn( () => new Promise( () => {} ) ) } );
 			const wrapper = await mountEntries( { isCustomListsEnabled: true } );
+			const store = useReadingListsStore();
 
-			expect( wrapper.vm.loadingEntries ).toBe( true );
-			expect( wrapper.vm.entries.length ).toBe( 0 );
+			expect( store.listItemsAreLoading ).toBe( true );
+			expect( store.listItems.length ).toBe( 0 );
 			expect( wrapper.vm.showNavBar ).toBe( false );
 			expect( wrapper.element ).toMatchSnapshot();
 		} );
@@ -322,10 +339,14 @@ describe( 'Entries', () => {
 						title: 'Previous Collection',
 						description: 'Old description',
 						isDefaultList: false,
-						isAllListItems: false
+						isAllListItems: false,
+						listItems: [ { id: 1, title: 'Stale entry' } ],
+						listItemsNext: 'stale-continue',
+						listItemsAreLoading: false
 					}
 				}
 			} );
+			const store = useReadingListsStore( pinia );
 
 			setupAllItemsApiStub();
 
@@ -333,10 +354,14 @@ describe( 'Entries', () => {
 			const wrapper = await mountEntriesWithPinia( pinia );
 
 			// resetState() is called synchronously in setup() so the stale title
-			// is gone before the first render — it must never appear in the DOM.
-			// (loadingEntries stays true because the entries fetch is still in flight.)
+			// and entries are gone before the first render — they must never
+			// appear in the DOM.
+			// (listItemsAreLoading stays true because the entries fetch is still in flight.)
 			expect( wrapper.vm.title ).toBe( '' );
-			expect( wrapper.vm.loadingEntries ).toBe( true );
+			expect( store.listItems ).toEqual( [] );
+			expect( store.listItemsNext ).toBe( null );
+			expect( store.listItemsAreLoading ).toBe( true );
+			expect( wrapper.find( '.reading-lists-item' ).exists() ).toBe( false );
 			expect( wrapper.find( '.reading-lists-title' ).exists() ).toBe( false );
 
 			wrapper.unmount();
@@ -363,9 +388,9 @@ describe( 'Entries', () => {
 			// resetState() has run synchronously in setup() — the stale title is
 			// cleared before any async fetch starts, so it can never flicker in.
 			// (For the all-items path fetchListInfo has no await so loadingInfo is
-			// already false; loadingEntries confirms the entries fetch is in flight.)
+			// already false; listItemsAreLoading confirms the entries fetch is in flight.)
 			expect( allItemsWrapper.vm.title ).toBe( '' );
-			expect( allItemsWrapper.vm.loadingEntries ).toBe( true );
+			expect( store.listItemsAreLoading ).toBe( true );
 			expect( allItemsWrapper.find( '.reading-lists-title' ).exists() ).toBe( false );
 
 			await flushPromises();
@@ -404,6 +429,77 @@ describe( 'Entries', () => {
 			expect( store.isDefaultList ).toBe( false );
 			expect( store.isAllListItems ).toBe( false );
 			collectionWrapper.unmount();
+		} );
+
+		test( 'ignores responses for a previous view that arrive after navigation', async () => {
+			const pinia = createTestingPinia( { stubActions: false } );
+			const store = useReadingListsStore( pinia );
+			const staleList = createDeferred();
+			const staleEntries = createDeferred();
+			const currentEntries = createDeferred();
+			vi.spyOn( api, 'getList' ).mockReturnValueOnce( staleList.promise );
+			vi.spyOn( api, 'getEntries' )
+				.mockReturnValueOnce( staleEntries.promise )
+				.mockReturnValueOnce( currentEntries.promise );
+
+			// First view: a collection. Leave its requests pending and navigate away.
+			const collectionWrapper = await mountEntriesWithPinia( pinia, { listId: 12345 } );
+			collectionWrapper.unmount();
+
+			// Second view: all items. Its entries request is also pending.
+			const allItemsWrapper = await mountEntriesWithPinia( pinia );
+			await flushPromises();
+
+			// The responses for the first view arrive while the second view loads.
+			staleList.resolve( { id: 12345, name: 'Stale list', description: 'Stale', default: false } );
+			staleEntries.resolve( {
+				entries: [ { id: 999, title: 'Stale entry', url: '/wiki/Stale_entry' } ],
+				next: 'stale-continue'
+			} );
+			await flushPromises();
+
+			expect( store.title ).toBe( '' );
+			expect( store.description ).toBe( '' );
+			expect( store.isAllListItems ).toBe( true );
+			expect( store.listItems ).toEqual( [] );
+			expect( store.listItemsNext ).toBe( null );
+			// The second view is still loading, so the progress bar stays visible.
+			expect( store.listItemsAreLoading ).toBe( true );
+			expect( allItemsWrapper.find( '.cdx-progress-bar' ).exists() ).toBe( true );
+
+			const currentEntry = { id: 1, title: 'Current entry', url: '/wiki/Current_entry' };
+			currentEntries.resolve( { entries: [ currentEntry ], next: null } );
+			await flushPromises();
+
+			expect( store.listItems ).toEqual( [ currentEntry ] );
+			expect( store.listItemsAreLoading ).toBe( false );
+			allItemsWrapper.unmount();
+		} );
+
+		test( 'ignores errors for a previous view that arrive after navigation', async () => {
+			mw.errorLogger = { logError: vi.fn() };
+			const pinia = createTestingPinia( { stubActions: false } );
+			const store = useReadingListsStore( pinia );
+			const staleList = createDeferred();
+			const staleEntries = createDeferred();
+			vi.spyOn( api, 'getList' ).mockReturnValueOnce( staleList.promise );
+			vi.spyOn( api, 'getEntries' ).mockReturnValueOnce( staleEntries.promise );
+
+			const collectionWrapper = await mountEntriesWithPinia( pinia, { listId: 12345 } );
+			collectionWrapper.unmount();
+
+			setupAllItemsApiStub();
+			const allItemsWrapper = await mountEntriesWithPinia( pinia );
+			await flushPromises();
+
+			staleList.reject( 'readinglists-db-error-no-such-list' );
+			staleEntries.reject( new Error( 'Stale request failed' ) );
+			await flushPromises();
+
+			expect( store.error ).toBe( '' );
+			expect( mw.errorLogger.logError ).not.toHaveBeenCalled();
+			expect( allItemsWrapper.find( '.reading-lists-error-message' ).exists() ).toBe( false );
+			allItemsWrapper.unmount();
 		} );
 	} );
 

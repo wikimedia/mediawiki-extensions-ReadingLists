@@ -50,23 +50,18 @@
 		<survey v-if="showSurvey" @survey-completed="onSurveyCompleted"></survey>
 		<all-collections
 			v-if="isCollections"
-			:collections="entries"
-			:loading-entries="loadingEntries"
 			@create-collection="openCollectionNameDialog"
 		></all-collections>
 
 		<collection
 			v-else
 			ref="collectionRef"
-			:collection-items="entries"
-			:loading-entries="loadingEntries"
 			:is-custom-list="isCustomList"
-			:has-more-entries="next !== null"
 			@show-more="onShowMore"
 		></collection>
 
 		<cdx-progress-bar
-			v-if="loadingInfo || loadingEntries"
+			v-if="loadingInfo || listItemsAreLoading"
 			:aria-label="msgLoading">
 		</cdx-progress-bar>
 	</template>
@@ -134,23 +129,20 @@ module.exports = exports = {
 			loadingInfo,
 			isDefaultList,
 			isAllListItems,
+			listItems,
+			listItemsAreLoading,
 			isListView,
 			error
 		} = storeToRefs( store );
 		const {
 			resetState,
-			handleError,
-			fetchListInfo
+			fetchListInfo,
+			fetchListItems
 		} = store;
 
 		resetState( props.isCollections, props.listId );
 
-		const loadingEntries = ref( true );
 		const ready = ref( false );
-		const sort = ref( 'updated' );
-		const direction = ref( 'descending' );
-		const entries = ref( [] );
-		const next = ref( null );
 		const msgLoading = mw.msg( 'readinglists-loading' );
 		const showSurvey = ref( false );
 		const collectionRef = ref();
@@ -185,9 +177,9 @@ module.exports = exports = {
 				return false;
 			}
 
-			// we only want to show the nav bar once the interface (incl. entries) have loaded, but
-			// don't want it to disappear if we load more entries
-			if ( loadingEntries.value && entries.value.length === 0 ) {
+			// we only want to show the nav bar once the interface (incl. list items) have loaded,
+			// but don't want it to disappear if we load more list items
+			if ( listItemsAreLoading.value && listItems.value.length === 0 ) {
 				return false;
 			}
 
@@ -209,67 +201,15 @@ module.exports = exports = {
 		}
 
 		function getPageSize() {
-			// Load at least MIN_PAGE_SIZE entries, plus enough to fill the last row.
+			// Load at least MIN_PAGE_SIZE listItems, plus enough to fill the last row.
 			const columns = getColumnCount();
-			const total = entries.value.length + MIN_PAGE_SIZE;
+			const total = listItems.value.length + MIN_PAGE_SIZE;
 
-			return Math.ceil( total / columns ) * columns - entries.value.length;
-		}
-
-		async function getEntries() {
-			loadingEntries.value = true;
-
-			try {
-				let newEntries;
-				let newNext = null;
-
-				if ( props.isCollections ) {
-					// Avoid stale collection item counts from session cache.
-					const lists = await api.getListsAll( { skipCache: true } );
-					newEntries = lists.map( ( { name, id, size } ) => (
-						{
-							id,
-							title: name,
-							description: mw.msg( 'readinglists-total-articles', mw.language.convertNumber( size ) ),
-							url: mw.util.getUrl( getCollectionUrl( id, name ) )
-						}
-					) );
-				} else if ( props.imported === null ) {
-					const query = await api.getEntries(
-						listId.value,
-						sort.value,
-						direction.value,
-						getPageSize(),
-						next.value,
-						[ '@local' ]
-					);
-					newEntries = query.entries;
-					newNext = query.next;
-				} else if ( props.imported.error !== undefined ) {
-					return;
-				} else {
-					newEntries = props.imported.list.slice();
-
-					if ( sort.value === 'name' ) {
-						newEntries.sort( ( a, b ) => a.title.localeCompare( b.title ) );
-					}
-
-					if ( direction.value === 'descending' ) {
-						newEntries.reverse();
-					}
-				}
-
-				entries.value.push( ...newEntries );
-				next.value = newNext;
-			} catch ( err ) {
-				handleError( err );
-			} finally {
-				loadingEntries.value = false;
-			}
+			return Math.ceil( total / columns ) * columns - listItems.value.length;
 		}
 
 		async function initializePage() {
-			await getEntries();
+			await fetchListItems( props.imported, getPageSize() );
 			ready.value = true;
 			maybeShowSurvey();
 		}
@@ -279,7 +219,7 @@ module.exports = exports = {
 			const list = collectionRef.value?.listRef;
 			// eslint-disable-next-line es-x/no-optional-chaining
 			const lastEntry = list?.lastElementChild;
-			await getEntries();
+			await fetchListItems( props.imported, getPageSize() );
 			await nextTick();
 			// eslint-disable-next-line es-x/no-optional-chaining
 			const nextEntry = lastEntry?.nextElementSibling?.firstElementChild;
@@ -291,7 +231,7 @@ module.exports = exports = {
 		function maybeShowSurvey() {
 			// Don't show if the survey is not enabled or there are no saved pages.
 			const enabled = mw.config.get( 'wgReadingListsEnableBetaQuickSurvey' );
-			if ( !enabled || entries.value.length < 2 ) {
+			if ( !enabled || listItems.value.length < 2 ) {
 				return;
 			}
 
@@ -372,10 +312,10 @@ module.exports = exports = {
 		}
 
 		onMounted( async () => {
-			// The list metadata (getList) and the entries request (initializePage → getEntries)
-			// do not depend on each other, so fetch them in parallel instead of waiting for the
-			// metadata round-trip before the entries request starts. Both methods handle their
-			// own errors, so Promise.all does not reject.
+			// The list metadata (fetchListInfo) and the listItems request (initializePage →
+			// fetchListItems) do not depend on each other, so fetch them in parallel instead of
+			// waiting for the metadata round-trip before the listItems request starts. Both methods
+			// handle their own errors, so Promise.all does not reject.
 			await Promise.all( [
 				fetchListInfo( props.imported ),
 				initializePage()
@@ -384,12 +324,10 @@ module.exports = exports = {
 
 		return {
 			loadingInfo,
-			loadingEntries,
 			title,
 			description,
 			error,
-			entries,
-			next,
+			listItemsAreLoading,
 			msgLoading,
 			showSurvey,
 			collectionRef,

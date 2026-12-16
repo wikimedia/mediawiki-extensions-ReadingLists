@@ -280,6 +280,6 @@ exports[`AllCollections > renders finished loading with no collections 1`] = `
 </div>
 `;
 
-exports[`AllCollections > renders loading entries 1`] = `<!--v-if-->`;
-
 exports[`AllCollections > renders loading info 1`] = `<!--v-if-->`;
+
+exports[`AllCollections > renders loading listItems 1`] = `<!--v-if-->`;

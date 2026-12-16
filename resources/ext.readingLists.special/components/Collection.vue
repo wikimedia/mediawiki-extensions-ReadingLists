@@ -1,6 +1,6 @@
 <template>
 	<div class="reading-lists-collection">
-		<p v-if="collectionItems.length" class="reading-lists-sorting">
+		<p v-if="listItems.length" class="reading-lists-sorting">
 			{{ $i18n( 'readinglists-sorted-by-recent' ) }}
 		</p>
 
@@ -11,30 +11,30 @@
 		>
 			<!-- role="list" needed for Safari support, refer to T435864. -->
 			<ul
-				v-if="!loadingInfo && collectionItems.length !== 0"
+				v-if="!loadingInfo && listItems.length !== 0"
 				ref="listRef"
 				role="list"
 				class="reading-lists-items"
 				:class="listClasses"
 				:aria-label="title || allItemsAriaLabel">
 				<collection-item
-					v-for="item in collectionItems"
+					v-for="item in listItems"
 					:key="item.id"
 					:collection-data="item"
 				></collection-item>
 			</ul>
 		</div>
 
-		<template v-if="!loadingInfo && !loadingEntries">
+		<template v-if="!loadingInfo && !listItemsAreLoading">
 			<empty-list
-				v-if="collectionItems.length === 0"
+				v-if="listItems.length === 0"
 				:heading="msgEmptyListHeading"
 				:call-to-action="msgEmptyListCTA"
 				:image-url="emptyStateImageUrl"
 			>
 			</empty-list>
 
-			<cdx-button v-else-if="hasMoreEntries" @click="$emit( 'show-more' )">
+			<cdx-button v-else-if="listItemsNext !== null" @click="$emit( 'show-more' )">
 				{{ msgShowMore }}
 			</cdx-button>
 		</template>
@@ -61,19 +61,7 @@ module.exports = exports = {
 		EmptyList
 	},
 	props: {
-		collectionItems: {
-			type: Array,
-			required: true
-		},
-		loadingEntries: {
-			type: Boolean,
-			required: true
-		},
 		isCustomList: {
-			type: Boolean,
-			default: false
-		},
-		hasMoreEntries: {
 			type: Boolean,
 			default: false
 		}
@@ -81,7 +69,14 @@ module.exports = exports = {
 	emits: [ 'show-more' ],
 	setup( props ) {
 		const store = useReadingListsStore();
-		const { title, loadingInfo, isListView } = storeToRefs( store );
+		const {
+			title,
+			loadingInfo,
+			listItems,
+			listItemsNext,
+			listItemsAreLoading,
+			isListView
+		} = storeToRefs( store );
 
 		const listWrapperRef = ref();
 		const listWrapperClasses = computed( () => (
@@ -114,6 +109,9 @@ module.exports = exports = {
 		return {
 			title,
 			loadingInfo,
+			listItems,
+			listItemsNext,
+			listItemsAreLoading,
 			listWrapperRef,
 			listWrapperClasses,
 			listRef,

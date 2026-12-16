@@ -1,6 +1,6 @@
 <template>
-	<div v-if="!loadingInfo && !loadingEntries" class="reading-lists-all-collections">
-		<template v-if="collections.length !== 0">
+	<div v-if="!loadingInfo && !listItemsAreLoading" class="reading-lists-all-collections">
+		<template v-if="listItems.length !== 0">
 			<p class="reading-lists-sorting">
 				{{ $i18n( 'readinglists-sorted-by-recent' ) }}
 			</p>
@@ -19,7 +19,7 @@
 				:aria-label="ariaLabel"
 			>
 				<li
-					v-for="collection in collections"
+					v-for="collection in listItems"
 					:key="collection.id"
 					class="reading-lists-all-collections__list-item"
 				>
@@ -84,23 +84,19 @@ module.exports = exports = {
 		CreateCollectionButton,
 		EmptyList
 	},
-	props: {
-		collections: {
-			type: Array,
-			required: true
-		},
-		loadingEntries: {
-			type: Boolean,
-			required: true
-		}
-	},
 	emits: [
 		'create-collection'
 	],
 	setup( props, { emit } ) {
 		const router = useRouter();
 		const store = useReadingListsStore();
-		const { title, loadingInfo, isListView } = storeToRefs( store );
+		const {
+			title,
+			loadingInfo,
+			listItems,
+			listItemsAreLoading,
+			isListView
+		} = storeToRefs( store );
 
 		const listClasses = computed( () => ( {
 			[ `reading-lists-all-collections__list--${ isListView.value ? 'list' : 'grid' }-view` ]: true
@@ -142,6 +138,8 @@ module.exports = exports = {
 		}
 
 		return {
+			listItems,
+			listItemsAreLoading,
 			loadingInfo,
 			isListView,
 			listClasses,

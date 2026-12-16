@@ -17,7 +17,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 
 	// State. ------------------------------------------------------------------
 
-	// Current-list metadata.
+	// Current list metadata.
 	const listId = ref( null );
 	const title = ref( '' );
 	const description = ref( '' );
@@ -26,12 +26,23 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	const isAllListItems = ref( false );
 	const isCollections = ref( false );
 
+	// Current list.
+	const listItems = ref( [] );
+	const listItemsNext = ref( null );
+	const listItemsSort = ref( 'updated' );
+	const listItemsDirection = ref( 'descending' );
+	const listItemsAreLoading = ref( true );
+
 	// Page-wide state.
 	// Whether items are shown in a list view (as opposed to a grid view).
 	const isListView = useIsMobileResolution();
 
 	// Page-wide error message.
 	const error = ref( '' );
+
+	// Unique ID for each iteration of ListItems.vue. This gets checked when list info and listItems are
+	// fetched to ensure that the response is for the current view.
+	let currentViewId = 0;
 
 	// Actions. ----------------------------------------------------------------
 
@@ -42,6 +53,8 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	 * @param {number|null} listIdParam The ID of the list being viewed
 	 */
 	function resetState( isCollectionsParam, listIdParam ) {
+		currentViewId++;
+
 		listId.value = listIdParam || null;
 		title.value = '';
 		description.value = '';
@@ -49,6 +62,13 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 		isDefaultList.value = true;
 		isAllListItems.value = false;
 		isCollections.value = isCollectionsParam || false;
+
+		listItems.value = [];
+		listItemsNext.value = null;
+		listItemsSort.value = 'updated';
+		listItemsDirection.value = 'descending';
+		listItemsAreLoading.value = true;
+
 		error.value = '';
 	}
 
@@ -75,11 +95,16 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	 * @param {Object|null} imported Imported list data, if any
 	 */
 	async function fetchListInfo( imported ) {
+		const requestViewId = currentViewId;
 		loadingInfo.value = true;
 
 		try {
 			if ( imported || listId.value ) {
 				const list = imported || await api.getList( listId.value );
+
+				if ( requestViewId !== currentViewId ) {
+					return;
+				}
 
 				if ( list.error !== undefined ) {
 					throw list.error;
@@ -96,9 +121,80 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 				isAllListItems.value = true;
 			}
 		} catch ( err ) {
-			handleError( err );
+			if ( requestViewId === currentViewId ) {
+				handleError( err );
+			}
 		} finally {
-			loadingInfo.value = false;
+			if ( requestViewId === currentViewId ) {
+				loadingInfo.value = false;
+			}
+		}
+	}
+
+	/**
+	 * Fetch the next page of listItems for the current view and add them to the list.
+	 *
+	 * @param {Object|null} imported Imported list data, if any
+	 * @param {number} limit The number of listItems to fetch from the API
+	 */
+	async function fetchListItems( imported, limit ) {
+		const requestViewId = currentViewId;
+		listItemsAreLoading.value = true;
+
+		try {
+			let newListItems;
+			let newNext = null;
+
+			if ( isCollections.value ) {
+				// Avoid stale collection item counts from session cache.
+				const lists = await api.getListsAll( { skipCache: true } );
+				newListItems = lists.map( ( { name, id, size } ) => (
+					{
+						id,
+						title: name,
+						description: mw.msg( 'readinglists-total-articles', mw.language.convertNumber( size ) ),
+						url: mw.util.getUrl( api.getCollectionUrl( id, name ) )
+					}
+				) );
+			} else if ( imported === null ) {
+				const query = await api.getEntries(
+					listId.value,
+					listItemsSort.value,
+					listItemsDirection.value,
+					limit,
+					listItemsNext.value,
+					[ '@local' ]
+				);
+				newListItems = query.entries;
+				newNext = query.next;
+			} else if ( imported.error !== undefined ) {
+				return;
+			} else {
+				newListItems = imported.list.slice();
+
+				if ( listItemsSort.value === 'name' ) {
+					newListItems.sort( ( a, b ) => a.title.localeCompare( b.title ) );
+				}
+
+				if ( listItemsDirection.value === 'descending' ) {
+					newListItems.reverse();
+				}
+			}
+
+			if ( requestViewId !== currentViewId ) {
+				return;
+			}
+
+			listItems.value.push( ...newListItems );
+			listItemsNext.value = newNext;
+		} catch ( err ) {
+			if ( requestViewId === currentViewId ) {
+				handleError( err );
+			}
+		} finally {
+			if ( requestViewId === currentViewId ) {
+				listItemsAreLoading.value = false;
+			}
 		}
 	}
 
@@ -111,13 +207,18 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 		isDefaultList,
 		isAllListItems,
 		isCollections,
+		listItems,
+		listItemsNext,
+		listItemsSort,
+		listItemsDirection,
+		listItemsAreLoading,
 		isListView,
 		error,
 
 		// Actions.
 		resetState,
-		handleError,
-		fetchListInfo
+		fetchListInfo,
+		fetchListItems
 	};
 } );
 
