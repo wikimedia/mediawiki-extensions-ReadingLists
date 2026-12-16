@@ -11,7 +11,6 @@
 
 	<delete-collection-dialog
 		v-if="showDeleteCollection"
-		:list-name="title"
 		:is-deleting="isDeletingCollection"
 		@close="closeDeleteDialog"
 		@confirm="deleteCollection"

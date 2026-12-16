@@ -1,4 +1,5 @@
 import { mount } from '@vue/test-utils';
+import { createTestingPinia } from '@pinia/testing';
 import i18n from '../../../i18n/en.json';
 
 const DIALOG_PATH = '../../../resources/ext.readingLists.special/components/DeleteCollectionDialog.vue';
@@ -6,7 +7,14 @@ const DIALOG_PATH = '../../../resources/ext.readingLists.special/components/Dele
 async function mountDialog( props = {} ) {
 	const DeleteCollectionDialog = ( await import( DIALOG_PATH ) ).default;
 	return mount( DeleteCollectionDialog, {
-		props: { listName: 'Biographies', ...props }
+		props,
+		global: {
+			plugins: [
+				createTestingPinia( {
+					initialState: { readingLists: { title: 'Biographies' } }
+				} )
+			]
+		}
 	} );
 }
 

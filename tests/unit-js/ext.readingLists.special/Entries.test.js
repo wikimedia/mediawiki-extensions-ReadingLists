@@ -437,7 +437,7 @@ describe( 'Entries', () => {
 
 			const dialog = wrapper.findComponent( DeleteCollectionDialog );
 			expect( dialog.exists() ).toBe( true );
-			expect( dialog.props( 'listName' ) ).toBe( 'Example list' );
+			expect( dialog.get( '.cdx-dialog__header__title' ).text() ).toBe( 'Delete "Example list"?' );
 			expect( dialog.props( 'isDeleting' ) ).toBe( false );
 		} );
 
