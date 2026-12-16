@@ -25,6 +25,7 @@ module.exports = exports = {
 			return;
 		}
 
+		const privacyIndicator = document.querySelector( '.reading-lists-privacy-indicator' );
 		const { title, listInfoIsLoading } = storeToRefs( useReadingListsStore() );
 
 		// Keep the page heading and document title in sync with the current list.
@@ -40,6 +41,10 @@ module.exports = exports = {
 				mw.msg( 'readinglists-special-custom-list-title', newTitle ) :
 				mw.msg( 'readinglists-special-subpage-title' );
 			titleElement.textContent = titleMsg;
+			if ( privacyIndicator ) {
+				// Hide the lock icon on collection pages (T443818).
+				privacyIndicator.classList.toggle( 'reading-lists-privacy-indicator--hidden', !!newTitle );
+			}
 			document.title = mw.msg( 'pagetitle', titleMsg );
 		} );
 	}

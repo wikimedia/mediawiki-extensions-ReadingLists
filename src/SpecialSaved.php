@@ -94,10 +94,12 @@ class SpecialSaved extends UnlistedSpecialPage {
 		// Special:Saved shows all items from all lists for the user.
 		$parts = $subPage !== '' && $subPage !== null ? explode( '/', $subPage ) : [];
 		$titleMsg = $this->msg( 'readinglists-special-subpage-title' );
+		$isCollectionView = false;
 
 		if ( $customListsEnabled && isset( $parts[0] ) && ctype_digit( $parts[0] ) ) {
 			$listName = $this->getCustomListName( (int)$parts[0] );
 			if ( $listName !== null ) {
+				$isCollectionView = true;
 				$titleMsg = $this->msg( 'readinglists-special-custom-list-title' )
 					->plaintextParams( $listName );
 			}
@@ -106,12 +108,15 @@ class SpecialSaved extends UnlistedSpecialPage {
 		if ( $exportFeature ) {
 			$output->setPageTitle( $titleMsg->escaped() );
 		} else {
+			// Hide the lock on a collection page (T443818).
+			// Use a class: setPageTitle() strips the `hidden` attribute.
+			// App.vue toggles the class on client-side navigation.
 			$output->setPageTitle(
 				Html::rawElement(
 					'span',
 					[ 'class' => 'reading-lists-title-text' ],
 					$titleMsg->escaped()
-				) . $this->getPrivacyIndicatorHtml()
+				) . $this->getPrivacyIndicatorHtml( $isCollectionView )
 			);
 			$output->setHTMLTitle(
 				$this->msg( 'pagetitle' )
@@ -146,14 +151,18 @@ class SpecialSaved extends UnlistedSpecialPage {
 	}
 
 	/**
+	 * @param bool $hidden
 	 * @return string
 	 */
-	private function getPrivacyIndicatorHtml(): string {
+	private function getPrivacyIndicatorHtml( bool $hidden ): string {
 		$tooltipId = 'reading-lists-privacy-tooltip';
 
 		return Html::rawElement(
 			'span',
-			[ 'class' => 'reading-lists-privacy-indicator' ],
+			[ 'class' => [
+				'reading-lists-privacy-indicator',
+				'reading-lists-privacy-indicator--hidden' => $hidden,
+			] ],
 			Html::element( 'span', [
 				'class' => 'reading-lists-privacy-indicator__trigger',
 				'tabindex' => 0,

@@ -146,7 +146,7 @@ class SpecialSavedTest extends SpecialPageTestBase {
 
 		$title = $page->getOutput()->getPageTitle();
 		$this->assertStringContainsString( 'Saved / Favorite Dogs', $title );
-		$this->assertStringContainsString( 'reading-lists-privacy-indicator', $title );
+		$this->assertStringContainsString( 'reading-lists-privacy-indicator--hidden', $title );
 	}
 
 	public function testPageTitleForDefaultListWithFlagOn() {
@@ -155,7 +155,7 @@ class SpecialSavedTest extends SpecialPageTestBase {
 		$title = $this->getSpecialPageTitle( (string)$this->defaultListId );
 		$this->assertStringContainsString( 'Saved', $title );
 		$this->assertStringNotContainsString( 'Saved /', $title );
-		$this->assertStringContainsString( 'reading-lists-privacy-indicator', $title );
+		$this->assertStringContainsString( '<span class="reading-lists-privacy-indicator">', $title );
 	}
 
 	public function testPageTitleForUserSubpageWithFlagOn() {
