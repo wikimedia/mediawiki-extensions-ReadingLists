@@ -2,7 +2,9 @@
 
 exports[`BookmarkCta > matches the snapshot 1`] = `
 <div
+  aria-label="Save articles"
   class="cdx-popover readinglists-bookmark-cta"
+  role="dialog"
   style="position: absolute; left: 0px; top: 0px;"
 >
   <div

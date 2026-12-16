@@ -2,6 +2,8 @@
 	<cdx-popover
 		ref="popover"
 		v-model:open="isOpen"
+		role="dialog"
+		:aria-label="title"
 		class="readinglists-bookmark-cta"
 		:anchor="anchor"
 		:title="title"
@@ -48,6 +50,13 @@ const { useIsMobileResolution } = require( './composables.js' );
 // this needs to match AUTOSAVE_STORAGE_KEY in bookmark.js
 const AUTOSAVE_STORAGE_KEY = 'readinglists-cta-autosave';
 const AUTOSAVE_EXPIRY_SECONDS = 3600;
+// Delay before focus moves into the popover, in milliseconds.
+// VoiceOver in Chrome needs this delay. When the popover shows, VoiceOver moves its
+// cursor to the web content of the page. If focus moves into the popover at the same
+// time, VoiceOver does not follow the focus and stays on the web content.
+// Screen reader users then do not know that the popover is open.
+// After the delay, VoiceOver follows the focus into the popover.
+const FOCUS_DELAY_MS = 20;
 
 /**
  * Bookmark call to action shown to anonymous users when they click the bookmark button,
@@ -118,9 +127,13 @@ module.exports = exports = {
 			// Codex keeps focus on the anchor when the popover opens.
 			// Keyboard users cannot get to the popover, so move focus into it.
 			await nextTick();
-			if ( popover.value ) {
-				popover.value.focusFirst();
-			}
+			// Support Chrome/VoiceOver: Wait before you move focus. If focus moves at the same time as the
+ 			// dialog shows, VO in Chrome does not follow the focus.
+			setTimeout( () => {
+				if ( popover.value ) {
+					popover.value.focusFirst();
+				}
+			}, FOCUS_DELAY_MS );
 		} );
 
 		function onUpdateOpen( newOpenState ) {
