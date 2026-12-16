@@ -61,7 +61,7 @@
 		></collection>
 
 		<cdx-progress-bar
-			v-if="loadingInfo || listItemsAreLoading"
+			v-if="listInfoIsLoading || listItemsAreLoading"
 			:aria-label="msgLoading">
 		</cdx-progress-bar>
 	</template>
@@ -126,7 +126,7 @@ module.exports = exports = {
 			listId,
 			title,
 			description,
-			loadingInfo,
+			listInfoIsLoading,
 			isDefaultList,
 			isAllListItems,
 			listItems,
@@ -323,7 +323,7 @@ module.exports = exports = {
 		} );
 
 		return {
-			loadingInfo,
+			listInfoIsLoading,
 			title,
 			description,
 			error,

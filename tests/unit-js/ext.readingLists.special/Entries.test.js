@@ -139,7 +139,7 @@ describe( 'Entries', () => {
 			const wrapper = await mountEntries();
 			const grid = wrapper.get( '.reading-lists-items-wrapper' );
 
-			expect( wrapper.vm.loadingInfo ).toBe( true );
+			expect( wrapper.vm.listInfoIsLoading ).toBe( true );
 			expect( grid.element.children ).toHaveLength( 0 );
 			expect( wrapper.find( '.reading-lists-items' ).exists() ).toBe( false );
 			expect( getComputedStyle ).toHaveBeenCalledWith( grid.element );
@@ -387,7 +387,7 @@ describe( 'Entries', () => {
 
 			// resetState() has run synchronously in setup() — the stale title is
 			// cleared before any async fetch starts, so it can never flicker in.
-			// (For the all-items path fetchListInfo has no await so loadingInfo is
+			// (For the all-items path fetchListInfo has no await so listInfoIsLoading is
 			// already false; listItemsAreLoading confirms the entries fetch is in flight.)
 			expect( allItemsWrapper.vm.title ).toBe( '' );
 			expect( store.listItemsAreLoading ).toBe( true );
@@ -420,7 +420,7 @@ describe( 'Entries', () => {
 			// resetState() has run — isAllListItems is cleared before any fetch.
 			expect( store.isAllListItems ).toBe( false );
 			expect( store.isDefaultList ).toBe( true );
-			expect( collectionWrapper.vm.loadingInfo ).toBe( true );
+			expect( collectionWrapper.vm.listInfoIsLoading ).toBe( true );
 
 			await flushPromises();
 

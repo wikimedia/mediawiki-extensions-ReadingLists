@@ -11,7 +11,7 @@
 		>
 			<!-- role="list" needed for Safari support, refer to T435864. -->
 			<ul
-				v-if="!loadingInfo && listItems.length !== 0"
+				v-if="!listInfoIsLoading && listItems.length !== 0"
 				ref="listRef"
 				role="list"
 				class="reading-lists-items"
@@ -25,7 +25,7 @@
 			</ul>
 		</div>
 
-		<template v-if="!loadingInfo && !listItemsAreLoading">
+		<template v-if="!listInfoIsLoading && !listItemsAreLoading">
 			<empty-list
 				v-if="listItems.length === 0"
 				:heading="msgEmptyListHeading"
@@ -71,7 +71,7 @@ module.exports = exports = {
 		const store = useReadingListsStore();
 		const {
 			title,
-			loadingInfo,
+			listInfoIsLoading,
 			listItems,
 			listItemsNext,
 			listItemsAreLoading,
@@ -108,7 +108,7 @@ module.exports = exports = {
 
 		return {
 			title,
-			loadingInfo,
+			listInfoIsLoading,
 			listItems,
 			listItemsNext,
 			listItemsAreLoading,

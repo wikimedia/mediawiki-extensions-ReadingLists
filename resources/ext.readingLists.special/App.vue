@@ -25,15 +25,15 @@ module.exports = exports = {
 			return;
 		}
 
-		const { title, loadingInfo } = storeToRefs( useReadingListsStore() );
+		const { title, listInfoIsLoading } = storeToRefs( useReadingListsStore() );
 
 		// Keep the page heading and document title in sync with the current list.
 		// Watching the store covers both in-app navigation and browser back/forward,
 		// where the new list's title is only known once Entries has fetched it.
-		watch( [ title, loadingInfo ], ( [ newTitle, loading ] ) => {
+		watch( [ title, listInfoIsLoading ], ( [ newTitle, isLoading ] ) => {
 			// Entries clears the title on mount before fetching it again; skip that
 			// empty value so the heading doesn't flash back to the default.
-			if ( !newTitle && loading ) {
+			if ( !newTitle && isLoading ) {
 				return;
 			}
 			const titleMsg = newTitle ?

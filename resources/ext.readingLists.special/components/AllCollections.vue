@@ -1,5 +1,5 @@
 <template>
-	<div v-if="!loadingInfo && !listItemsAreLoading" class="reading-lists-all-collections">
+	<div v-if="!listInfoIsLoading && !listItemsAreLoading" class="reading-lists-all-collections">
 		<template v-if="listItems.length !== 0">
 			<p class="reading-lists-sorting">
 				{{ $i18n( 'readinglists-sorted-by-recent' ) }}
@@ -92,7 +92,7 @@ module.exports = exports = {
 		const store = useReadingListsStore();
 		const {
 			title,
-			loadingInfo,
+			listInfoIsLoading,
 			listItems,
 			listItemsAreLoading,
 			isListView
@@ -140,7 +140,7 @@ module.exports = exports = {
 		return {
 			listItems,
 			listItemsAreLoading,
-			loadingInfo,
+			listInfoIsLoading,
 			isListView,
 			listClasses,
 			ariaLabel,

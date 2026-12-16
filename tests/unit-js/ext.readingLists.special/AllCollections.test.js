@@ -27,20 +27,20 @@ const COLLECTIONS = [
  * Mount the AllCollections component with the pinia testing plugin.
  *
  * @param {Array} listItems
- * @param {boolean} loadingInfo
+ * @param {boolean} listInfoIsLoading
  * @param {boolean} listItemsAreLoading
  * @return {Object}
  */
 function mountAllCollections(
 	listItems = COLLECTIONS,
-	loadingInfo = false,
+	listInfoIsLoading = false,
 	listItemsAreLoading = false
 ) {
 	return mount( AllCollections, {
 		global: {
 			plugins: [
 				createTestingPinia( {
-					initialState: { readingLists: { listItems, loadingInfo, listItemsAreLoading } }
+					initialState: { readingLists: { listItems, listInfoIsLoading, listItemsAreLoading } }
 				} )
 			]
 		}
@@ -61,8 +61,8 @@ describe( 'AllCollections', () => {
 		[ 'loading listItems', [], false, true ],
 		[ 'finished loading with no collections', [], false, false ],
 		[ 'finished loading with collections', COLLECTIONS, false, false ]
-	] )( 'renders %s', ( _, collections, loadingInfo, listItemsAreLoading ) => {
-		const wrapper = mountAllCollections( collections, loadingInfo, listItemsAreLoading );
+	] )( 'renders %s', ( _, collections, listInfoIsLoading, listItemsAreLoading ) => {
+		const wrapper = mountAllCollections( collections, listInfoIsLoading, listItemsAreLoading );
 		expect( wrapper.element ).toMatchSnapshot();
 	} );
 

@@ -21,10 +21,10 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	const listId = ref( null );
 	const title = ref( '' );
 	const description = ref( '' );
-	const loadingInfo = ref( true );
 	const isDefaultList = ref( true );
 	const isAllListItems = ref( false );
 	const isCollections = ref( false );
+	const listInfoIsLoading = ref( true );
 
 	// Current list.
 	const listItems = ref( [] );
@@ -58,7 +58,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 		listId.value = listIdParam || null;
 		title.value = '';
 		description.value = '';
-		loadingInfo.value = true;
+		listInfoIsLoading.value = true;
 		isDefaultList.value = true;
 		isAllListItems.value = false;
 		isCollections.value = isCollectionsParam || false;
@@ -96,7 +96,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	 */
 	async function fetchListInfo( imported ) {
 		const requestViewId = currentViewId;
-		loadingInfo.value = true;
+		listInfoIsLoading.value = true;
 
 		try {
 			if ( imported || listId.value ) {
@@ -126,7 +126,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 			}
 		} finally {
 			if ( requestViewId === currentViewId ) {
-				loadingInfo.value = false;
+				listInfoIsLoading.value = false;
 			}
 		}
 	}
@@ -203,7 +203,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 		listId,
 		title,
 		description,
-		loadingInfo,
+		listInfoIsLoading,
 		isDefaultList,
 		isAllListItems,
 		isCollections,
