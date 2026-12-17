@@ -75,17 +75,17 @@ module.exports = exports = {
 			listItems,
 			listItemsNext,
 			listItemsAreLoading,
-			isListView
+			isMobileResolution
 		} = storeToRefs( store );
 
 		const listWrapperRef = ref();
 		const listWrapperClasses = computed( () => (
-			{ 'reading-lists-items-wrapper--grid-view': !isListView.value }
+			{ 'reading-lists-items-wrapper--grid-view': !isMobileResolution.value }
 		) );
 
 		const listRef = ref();
 		const listClasses = computed( () => (
-			{ 'reading-lists-items--grid-view': !isListView.value }
+			{ 'reading-lists-items--grid-view': !isMobileResolution.value }
 		) );
 
 		const msgShowMore = computed( () => mw.msg( 'readinglists-show-more' ) );

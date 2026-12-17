@@ -5,9 +5,9 @@
 			:url="collectionData.url"
 			:thumbnail="collectionData.thumbnail ? { url: collectionData.thumbnail } : undefined"
 			thumbnail-size="large"
-			:thumbnail-position="isListView ? 'inline-start' : 'block-start'"
-			:force-thumbnail="isListView"
-			:separation="isListView ? 'divider' : 'outline'"
+			:thumbnail-position="isMobileResolution ? 'inline-start' : 'block-start'"
+			:force-thumbnail="isMobileResolution"
+			:separation="isMobileResolution ? 'divider' : 'outline'"
 		>
 			<template #title>
 				{{ collectionData.title }}
@@ -54,14 +54,14 @@ module.exports = exports = {
 	},
 	setup( props ) {
 		const store = useReadingListsStore();
-		const { isListView } = storeToRefs( store );
+		const { isMobileResolution } = storeToRefs( store );
 
 		const rootClasses = computed( () => ( {
 			'reading-lists-item--has-thumbnail': !!props.collectionData.thumbnail
 		} ) );
 
 		return {
-			isListView,
+			isMobileResolution,
 			rootClasses,
 			cdxIconInfo
 		};

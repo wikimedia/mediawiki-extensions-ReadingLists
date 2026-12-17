@@ -6,7 +6,7 @@
 			</p>
 
 			<create-collection-button
-				v-if="isListView"
+				v-if="isMobileResolution"
 				class="reading-lists-all-collections__create-button"
 				@create-collection="onCreateButtonClick"
 			></create-collection-button>
@@ -26,7 +26,7 @@
 					<cdx-card
 						class="reading-lists-all-collections__list-item__card"
 						:url="collection.url"
-						:separation="isListView ? 'divider' : 'outline'"
+						:separation="isMobileResolution ? 'divider' : 'outline'"
 						@click="( e ) => onNavigate( e, collection )"
 					>
 						<template #title>
@@ -95,11 +95,11 @@ module.exports = exports = {
 			listInfoIsLoading,
 			listItems,
 			listItemsAreLoading,
-			isListView
+			isMobileResolution
 		} = storeToRefs( store );
 
 		const listClasses = computed( () => ( {
-			[ `reading-lists-all-collections__list--${ isListView.value ? 'list' : 'grid' }-view` ]: true
+			[ `reading-lists-all-collections__list--${ isMobileResolution.value ? 'list' : 'grid' }-view` ]: true
 		} ) );
 
 		const ariaLabel = computed( () => mw.msg( 'readinglists-customlists-collections' ) );
@@ -141,7 +141,7 @@ module.exports = exports = {
 			listItems,
 			listItemsAreLoading,
 			listInfoIsLoading,
-			isListView,
+			isMobileResolution,
 			listClasses,
 			ariaLabel,
 			msgEmptyListHeading,

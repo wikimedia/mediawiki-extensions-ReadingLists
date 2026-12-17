@@ -32,7 +32,7 @@
 		</div>
 
 		<cdx-button
-			v-if="isCollections && !isListView"
+			v-if="isCollections && !isMobileResolution"
 			class="reading-lists-nav-create-button"
 			action="progressive"
 			weight="quiet"
@@ -85,7 +85,7 @@ module.exports = exports = {
 	],
 	setup: ( props, { emit } ) => {
 		const store = useReadingListsStore();
-		const { isCollections, isListView } = storeToRefs( store );
+		const { isCollections, isMobileResolution } = storeToRefs( store );
 
 		// Router target (relative to the special page base) for the all-items view.
 		const allItemsTo = '/';
@@ -123,7 +123,7 @@ module.exports = exports = {
 
 		return {
 			isCollections,
-			isListView,
+			isMobileResolution,
 			cdxIconAdd,
 			allItemsTo,
 			allItemsText,

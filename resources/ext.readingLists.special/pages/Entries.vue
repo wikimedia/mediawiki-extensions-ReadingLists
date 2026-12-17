@@ -131,7 +131,7 @@ module.exports = exports = {
 			isAllListItems,
 			listItems,
 			listItemsAreLoading,
-			isListView,
+			isMobileResolution,
 			error
 		} = storeToRefs( store );
 		const {
@@ -188,7 +188,7 @@ module.exports = exports = {
 
 		function getColumnCount() {
 			// eslint-disable-next-line es-x/no-optional-chaining
-			if ( isListView.value || !collectionRef.value?.listWrapperRef ) {
+			if ( isMobileResolution.value || !collectionRef.value?.listWrapperRef ) {
 				return 1;
 			}
 
@@ -284,7 +284,7 @@ module.exports = exports = {
 			const allItemsUrl = getCollectionUrl( undefined, undefined, true );
 
 			// if mobile resolution, redirect to all collections or otherwise all items
-			await router.push( isListView.value ? allItemsUrl + 'collections' : allItemsUrl );
+			await router.push( isMobileResolution.value ? allItemsUrl + 'collections' : allItemsUrl );
 			mw.notify(
 				mw.msg( 'readinglists-customlists-delete-collection-success', collectionName ),
 				{ type: 'notice' }

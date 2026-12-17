@@ -34,8 +34,8 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	const listItemsAreLoading = ref( true );
 
 	// Page-wide state.
-	// Whether items are shown in a list view (as opposed to a grid view).
-	const isListView = useIsMobileResolution();
+	// Used to determine if items are shown in a list view (as opposed to a grid view).
+	const isMobileResolution = useIsMobileResolution();
 
 	// Page-wide error message.
 	const error = ref( '' );
@@ -212,9 +212,8 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 		listItemsSort,
 		listItemsDirection,
 		listItemsAreLoading,
-		isListView,
+		isMobileResolution,
 		error,
-
 		// Actions.
 		resetState,
 		fetchListInfo,
