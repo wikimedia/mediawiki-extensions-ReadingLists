@@ -20,7 +20,7 @@
 		"@vue/test-utils": "2.5.1",
 		"@wikimedia/codex": "2.9.0",
 		"@wikimedia/codex-icons": "2.9.0",
-		"@wikimedia/types-wikimedia": "0.7.0",
+		"@wikimedia/types-wikimedia": "0.8.1",
 		"api-testing": "1.8.1",
 		"eslint-config-wikimedia": "0.33.1",
 		"grunt-banana-checker": "0.13.0",
