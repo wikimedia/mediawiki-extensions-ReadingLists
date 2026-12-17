@@ -18,8 +18,8 @@
 		"@vitejs/plugin-vue": "6.0.10",
 		"@vitest/coverage-istanbul": "5.0.5",
 		"@vue/test-utils": "2.5.1",
-		"@wikimedia/codex": "2.7.0",
-		"@wikimedia/codex-icons": "2.7.0",
+		"@wikimedia/codex": "2.9.0",
+		"@wikimedia/codex-icons": "2.9.0",
 		"@wikimedia/types-wikimedia": "0.7.0",
 		"api-testing": "1.8.1",
 		"eslint-config-wikimedia": "0.33.1",
@@ -31,6 +31,6 @@
 		"svgo": "4.1.0",
 		"typescript": "5.9.3",
 		"vitest": "5.0.5",
-		"vue": "3.5.43"
+		"vue": "3.5.45"
 	}
 }

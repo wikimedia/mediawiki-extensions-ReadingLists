@@ -86,7 +86,8 @@ exports[`NavigationBar > create collection button > does not show on a custom co
               aria-disabled="false"
               class="cdx-menu-item cdx-menu-item--enabled"
               id="v-2-1"
-              role="option"
+              role="menuitem"
+              tabindex="-1"
             >
               
               <span
@@ -117,7 +118,8 @@ exports[`NavigationBar > create collection button > does not show on a custom co
               aria-disabled="false"
               class="cdx-menu-item cdx-menu-item--destructive cdx-menu-item--enabled"
               id="v-2-2"
-              role="option"
+              role="menuitem"
+              tabindex="-1"
             >
               
               <span
@@ -420,7 +422,8 @@ exports[`NavigationBar > renders Collection view on desktop 1`] = `
               aria-disabled="false"
               class="cdx-menu-item cdx-menu-item--enabled"
               id="v-2-1"
-              role="option"
+              role="menuitem"
+              tabindex="-1"
             >
               
               <span
@@ -451,7 +454,8 @@ exports[`NavigationBar > renders Collection view on desktop 1`] = `
               aria-disabled="false"
               class="cdx-menu-item cdx-menu-item--destructive cdx-menu-item--enabled"
               id="v-2-2"
-              role="option"
+              role="menuitem"
+              tabindex="-1"
             >
               
               <span
@@ -575,7 +579,8 @@ exports[`NavigationBar > renders Collection view on mobile 1`] = `
               aria-disabled="false"
               class="cdx-menu-item cdx-menu-item--enabled"
               id="v-2-1"
-              role="option"
+              role="menuitem"
+              tabindex="-1"
             >
               
               <span
@@ -606,7 +611,8 @@ exports[`NavigationBar > renders Collection view on mobile 1`] = `
               aria-disabled="false"
               class="cdx-menu-item cdx-menu-item--destructive cdx-menu-item--enabled"
               id="v-2-2"
-              role="option"
+              role="menuitem"
+              tabindex="-1"
             >
               
               <span
@@ -730,7 +736,8 @@ exports[`NavigationBar > renders Collections view on desktop 1`] = `
               aria-disabled="false"
               class="cdx-menu-item cdx-menu-item--enabled"
               id="v-2-1"
-              role="option"
+              role="menuitem"
+              tabindex="-1"
             >
               
               <span
@@ -761,7 +768,8 @@ exports[`NavigationBar > renders Collections view on desktop 1`] = `
               aria-disabled="false"
               class="cdx-menu-item cdx-menu-item--destructive cdx-menu-item--enabled"
               id="v-2-2"
-              role="option"
+              role="menuitem"
+              tabindex="-1"
             >
               
               <span
@@ -885,7 +893,8 @@ exports[`NavigationBar > renders Collections view on mobile 1`] = `
               aria-disabled="false"
               class="cdx-menu-item cdx-menu-item--enabled"
               id="v-2-1"
-              role="option"
+              role="menuitem"
+              tabindex="-1"
             >
               
               <span
@@ -916,7 +925,8 @@ exports[`NavigationBar > renders Collections view on mobile 1`] = `
               aria-disabled="false"
               class="cdx-menu-item cdx-menu-item--destructive cdx-menu-item--enabled"
               id="v-2-2"
-              role="option"
+              role="menuitem"
+              tabindex="-1"
             >
               
               <span

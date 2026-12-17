@@ -43,7 +43,7 @@ exports[`Entries > with custom lists > nav bar does not disappear when show more
           aria-expanded="true"
           aria-haspopup="menu"
           aria-label="Collection settings"
-          class="cdx-button cdx-button--action-default cdx-button--weight-quiet cdx-button--size-medium cdx-button--icon-only"
+          class="cdx-button cdx-button--action-default cdx-button--weight-quiet cdx-button--size-medium cdx-button--icon-only cdx-button--is-active"
           id="v-1"
         >
           
@@ -92,7 +92,8 @@ exports[`Entries > with custom lists > nav bar does not disappear when show more
                 aria-disabled="false"
                 class="cdx-menu-item cdx-menu-item--enabled"
                 id="v-3-1"
-                role="option"
+                role="menuitem"
+                tabindex="-1"
               >
                 
                 <span
@@ -123,7 +124,8 @@ exports[`Entries > with custom lists > nav bar does not disappear when show more
                 aria-disabled="false"
                 class="cdx-menu-item cdx-menu-item--destructive cdx-menu-item--enabled"
                 id="v-3-2"
-                role="option"
+                role="menuitem"
+                tabindex="-1"
               >
                 
                 <span
@@ -192,13 +194,17 @@ exports[`Entries > with custom lists > nav bar does not disappear when show more
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 Citation needed example
                 
               </span>
+              <!--v-if-->
+              <!--v-if-->
               <!--v-if-->
               <!--v-if-->
             </span>
@@ -248,13 +254,16 @@ exports[`Entries > with custom lists > nav bar does not disappear when show more
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 New York Yankees
                 
               </span>
+              <!--v-if-->
               <span
                 class="cdx-card__text__description"
               >
@@ -262,6 +271,7 @@ exports[`Entries > with custom lists > nav bar does not disappear when show more
                 Major League Baseball franchise in New York City
                 
               </span>
+              <!--v-if-->
               <!--v-if-->
             </span>
           </a>
@@ -310,13 +320,16 @@ exports[`Entries > with custom lists > nav bar does not disappear when show more
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 Main Page
                 
               </span>
+              <!--v-if-->
               <span
                 class="cdx-card__text__description"
               >
@@ -324,6 +337,7 @@ exports[`Entries > with custom lists > nav bar does not disappear when show more
                 Main page of the English Wikipedia
                 
               </span>
+              <!--v-if-->
               <!--v-if-->
             </span>
           </a>
@@ -339,13 +353,16 @@ exports[`Entries > with custom lists > nav bar does not disappear when show more
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 New York
                 
               </span>
+              <!--v-if-->
               <span
                 class="cdx-card__text__description"
               >
@@ -353,6 +370,7 @@ exports[`Entries > with custom lists > nav bar does not disappear when show more
                 Topics referred to by the same term
                 
               </span>
+              <!--v-if-->
               <!--v-if-->
             </span>
           </a>
@@ -486,13 +504,17 @@ exports[`Entries > with custom lists > renders the nav bar when custom lists are
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 Sleep
                 
               </span>
+              <!--v-if-->
+              <!--v-if-->
               <!--v-if-->
               <!--v-if-->
             </span>
@@ -509,13 +531,17 @@ exports[`Entries > with custom lists > renders the nav bar when custom lists are
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 Birthday
                 
               </span>
+              <!--v-if-->
+              <!--v-if-->
               <!--v-if-->
               <!--v-if-->
             </span>
@@ -532,13 +558,17 @@ exports[`Entries > with custom lists > renders the nav bar when custom lists are
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 Nap
                 
               </span>
+              <!--v-if-->
+              <!--v-if-->
               <!--v-if-->
               <!--v-if-->
             </span>
@@ -555,13 +585,17 @@ exports[`Entries > with custom lists > renders the nav bar when custom lists are
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 TestPage
                 
               </span>
+              <!--v-if-->
+              <!--v-if-->
               <!--v-if-->
               <!--v-if-->
             </span>
@@ -578,13 +612,17 @@ exports[`Entries > with custom lists > renders the nav bar when custom lists are
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 Germany
                 
               </span>
+              <!--v-if-->
+              <!--v-if-->
               <!--v-if-->
               <!--v-if-->
             </span>
@@ -644,13 +682,17 @@ exports[`Entries > without custom lists > renders all items from all lists on sp
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 Sleep
                 
               </span>
+              <!--v-if-->
+              <!--v-if-->
               <!--v-if-->
               <!--v-if-->
             </span>
@@ -667,13 +709,17 @@ exports[`Entries > without custom lists > renders all items from all lists on sp
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 Birthday
                 
               </span>
+              <!--v-if-->
+              <!--v-if-->
               <!--v-if-->
               <!--v-if-->
             </span>
@@ -690,13 +736,17 @@ exports[`Entries > without custom lists > renders all items from all lists on sp
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 Nap
                 
               </span>
+              <!--v-if-->
+              <!--v-if-->
               <!--v-if-->
               <!--v-if-->
             </span>
@@ -713,13 +763,17 @@ exports[`Entries > without custom lists > renders all items from all lists on sp
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 TestPage
                 
               </span>
+              <!--v-if-->
+              <!--v-if-->
               <!--v-if-->
               <!--v-if-->
             </span>
@@ -736,13 +790,17 @@ exports[`Entries > without custom lists > renders all items from all lists on sp
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 Germany
                 
               </span>
+              <!--v-if-->
+              <!--v-if-->
               <!--v-if-->
               <!--v-if-->
             </span>
@@ -813,13 +871,17 @@ exports[`Entries > without custom lists > renders with toolbar disabled 1`] = `
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 Citation needed example
                 
               </span>
+              <!--v-if-->
+              <!--v-if-->
               <!--v-if-->
               <!--v-if-->
             </span>
@@ -869,13 +931,16 @@ exports[`Entries > without custom lists > renders with toolbar disabled 1`] = `
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 New York Yankees
                 
               </span>
+              <!--v-if-->
               <span
                 class="cdx-card__text__description"
               >
@@ -883,6 +948,7 @@ exports[`Entries > without custom lists > renders with toolbar disabled 1`] = `
                 Major League Baseball franchise in New York City
                 
               </span>
+              <!--v-if-->
               <!--v-if-->
             </span>
           </a>
@@ -931,13 +997,16 @@ exports[`Entries > without custom lists > renders with toolbar disabled 1`] = `
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 Main Page
                 
               </span>
+              <!--v-if-->
               <span
                 class="cdx-card__text__description"
               >
@@ -945,6 +1014,7 @@ exports[`Entries > without custom lists > renders with toolbar disabled 1`] = `
                 Main page of the English Wikipedia
                 
               </span>
+              <!--v-if-->
               <!--v-if-->
             </span>
           </a>
@@ -960,13 +1030,16 @@ exports[`Entries > without custom lists > renders with toolbar disabled 1`] = `
             <span
               class="cdx-card__text"
             >
+              <!--v-if-->
               <span
                 class="cdx-card__text__title"
               >
+                <!--v-if-->
                 
                 New York
                 
               </span>
+              <!--v-if-->
               <span
                 class="cdx-card__text__description"
               >
@@ -974,6 +1047,7 @@ exports[`Entries > without custom lists > renders with toolbar disabled 1`] = `
                 Topics referred to by the same term
                 
               </span>
+              <!--v-if-->
               <!--v-if-->
             </span>
           </a>

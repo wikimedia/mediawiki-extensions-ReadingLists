@@ -9,6 +9,10 @@ exports[`BookmarkCta > matches the snapshot 1`] = `
 >
   <div
     class="cdx-popover-focus-trap"
+    tabindex="0"
+  />
+  <div
+    class="cdx-popover-focus-trap"
     tabindex="-1"
   />
   <header
@@ -88,6 +92,10 @@ exports[`BookmarkCta > matches the snapshot 1`] = `
   <div
     class="cdx-popover__arrow"
     style="left: 0px; top: 0px; right: 0px; bottom: 0px; transform: none;"
+  />
+  <div
+    class="cdx-popover-focus-trap"
+    tabindex="0"
   />
 </div>
 `;
