@@ -138,10 +138,6 @@
 		"ReadingListsVector2022CTA": {
 			"value": true,
 			"description": "Enable reading list CTA for logged out users in Vector 2022."
-		},
-		"ReadingListsMinervaCTAShowDot": {
-			"value": true,
-			"description": "Whether to show a pulsating blue dot on the anonymous bookmark button. Works for both MinervaNeue and Vector 2022."
 		}
 	},
 	"Hooks": {
@@ -366,21 +362,8 @@
 			]
 		},
 		"ext.readingLists.bookmark.anonymous": {
-			"dependencies": [
-				"mediawiki.storage"
-			],
-			"styles": [
-				"resources/ext.readingLists.bookmark.anonymous/pulsatingDot.less"
-			],
 			"packageFiles": [
-				"resources/ext.readingLists.bookmark.anonymous/index.js",
-				"resources/ext.readingLists.bookmark.anonymous/pulsatingDot.js",
-				{
-					"name": "resources/ext.readingLists.bookmark.anonymous/config.json",
-					"config": [
-						"ReadingListsMinervaCTAShowDot"
-					]
-				}
+				"resources/ext.readingLists.bookmark.anonymous/index.js"
 			]
 		},
 		"ext.readingLists.bookmark.bookmarkPopover": {

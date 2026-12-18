@@ -5,7 +5,6 @@
  * The popover is in ext.readingLists.common, which loads when the user clicks the button.
  */
 
-const { initializePulsatingDot } = require( './pulsatingDot.js' );
 const BOOKMARK_SELECTOR = '#ca-bookmark, #ca-bookmark-more';
 
 let isCtaActive = false;
@@ -64,8 +63,6 @@ function init() {
 	if ( !bookmark ) {
 		return;
 	}
-
-	initializePulsatingDot();
 	document.documentElement.addEventListener( 'click', onBookmarkClick );
 }
 
