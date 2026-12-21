@@ -90,7 +90,6 @@ class HookHandler implements
 		}
 
 		$isSaved = false;
-		$hasCustomListEntry = false;
 
 		if ( $readingListsEnabledForUser ) {
 			$centralId = $this->centralIdLookupFactory->getLookup()
@@ -106,7 +105,6 @@ class HookHandler implements
 					/** @var BookmarkEntryLookupResult $lookupResult */
 					$lookupResult = $status->getValue();
 					$isSaved = $lookupResult->isSaved();
-					$hasCustomListEntry = $lookupResult->hasCustomListEntry();
 				}
 			}
 		}
@@ -115,10 +113,7 @@ class HookHandler implements
 		if ( !$isSaved && $title->isMainPage() ) {
 			return;
 		}
-		$bookmarkAction = $isSaved ? 'remove' : 'add';
-		if ( $isSaved && $this->config->get( 'ReadingListsCustomLists' ) ) {
-			$bookmarkAction = 'manage';
-		}
+		$bookmarkAction = $isSaved ? 'manage' : 'add';
 
 		$links['views']['bookmark'] = [
 			'text' => $sktemplate->msg(
@@ -127,7 +122,6 @@ class HookHandler implements
 			'icon' => $isSaved ? 'bookmark' : 'bookmarkOutline',
 			'href' => '#',
 			'data-mw-saved' => $isSaved ? 1 : null,
-			'data-mw-in-custom-list' => $hasCustomListEntry ? 1 : null,
 			'link-class' => 'reading-lists-bookmark',
 			'single-id' => 'ca-bookmark-' . $bookmarkAction,
 			'tooltiponly' => true,

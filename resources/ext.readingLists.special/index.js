@@ -5,8 +5,6 @@ const Entries = require( './pages/Entries.vue' );
 const App = require( './App.vue' );
 const router = require( './router.js' );
 
-const { ReadingListsCustomLists } = require( './config.json' );
-
 /**
  * Mounts the import/export view. This is only reachable on initial load: it
  * async-loads a separate module and decodes the shared list, so it is kept out
@@ -27,10 +25,10 @@ async function mountImportApp( imported ) {
 			ImportDialog
 		},
 		data() {
-			return { importedList, ReadingListsCustomLists };
+			return { importedList };
 		},
 		template: `
-			<entries :imported="importedList" :isCustomListsEnabled="ReadingListsCustomLists">
+			<entries :imported="importedList">
 				<template #import-dialog>
 					<import-dialog></import-dialog>
 				</template>
@@ -40,8 +38,7 @@ async function mountImportApp( imported ) {
 
 	app.use( createPinia() );
 	// The import view does not navigate, but Entries still renders NavigationBar
-	// (whose links are router-links) when custom lists are enabled, so the router
-	// must be installed for those to resolve.
+	// (whose links are router-links), so the router must be installed for those to resolve.
 	app.use( router );
 	app.mount( '.reading-lists-container' );
 }

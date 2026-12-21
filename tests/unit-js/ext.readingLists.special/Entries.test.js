@@ -69,6 +69,18 @@ function createDeferred() {
 }
 
 /**
+ * Find the "Show more items" button. The navigation bar also renders Codex
+ * buttons, so a plain `.cdx-button` selector is ambiguous.
+ *
+ * @param {Object} wrapper
+ * @return {Object|undefined}
+ */
+function findShowMoreButton( wrapper ) {
+	return wrapper.findAll( '.cdx-button' )
+		.find( ( button ) => button.text() === 'Show more items' );
+}
+
+/**
  * Mount the Entries component with the pinia testing plugin.
  *
  * @param {Object} props
@@ -105,7 +117,7 @@ describe( 'Entries', () => {
 		vi.restoreAllMocks();
 	} );
 
-	describe( 'without custom lists', () => {
+	describe( 'rendering', () => {
 		test( 'renders with toolbar disabled', async () => {
 			setupEntriesApiStub();
 
@@ -123,8 +135,8 @@ describe( 'Entries', () => {
 
 			await flushPromises();
 
-			const showMoreButton = wrapper.find( '.cdx-button' );
-			expect( showMoreButton.exists() ).toBe( true );
+			const showMoreButton = findShowMoreButton( wrapper );
+			expect( showMoreButton ).toBeDefined();
 			expect( showMoreButton.text() ).toBe( 'Show more items' );
 		} );
 
@@ -207,7 +219,7 @@ describe( 'Entries', () => {
 			getComputedStyle.mockClear().mockReturnValue( {
 				gridTemplateColumns: '250px 250px 250px 250px'
 			} );
-			await wrapper.get( '.cdx-button' ).trigger( 'click' );
+			await findShowMoreButton( wrapper ).trigger( 'click' );
 			await flushPromises();
 
 			expect( getComputedStyle ).toHaveBeenCalledWith(
@@ -252,11 +264,11 @@ describe( 'Entries', () => {
 		} );
 	} );
 
-	describe( 'with custom lists', () => {
-		test( 'renders the nav bar when custom lists are enabled', async () => {
+	describe( 'navigation bar', () => {
+		test( 'renders the nav bar', async () => {
 			setupAllItemsApiStub();
 
-			const wrapper = await mountEntries( { isCustomListsEnabled: true } );
+			const wrapper = await mountEntries( {} );
 			const store = useReadingListsStore();
 
 			await flushPromises();
@@ -281,8 +293,7 @@ describe( 'Entries', () => {
 			mw.msg.mockClear();
 
 			const wrapper = await mountEntries( {
-				isCollections: true,
-				isCustomListsEnabled: true
+				isCollections: true
 			} );
 
 			await flushPromises();
@@ -296,7 +307,7 @@ describe( 'Entries', () => {
 		test( 'nav bar only renders after content has finished loading', async () => {
 			// Keep the requests pending, so that the content stays in the loading state.
 			api.stubApi( { get: vi.fn( () => new Promise( () => {} ) ) } );
-			const wrapper = await mountEntries( { isCustomListsEnabled: true } );
+			const wrapper = await mountEntries( {} );
 			const store = useReadingListsStore();
 
 			expect( store.listItemsAreLoading ).toBe( true );
@@ -308,12 +319,11 @@ describe( 'Entries', () => {
 		test( 'nav bar does not disappear when show more is clicked', async () => {
 			setupEntriesApiStub();
 
-			const wrapper = await mountEntries( { listId: 12345, isCustomListsEnabled: true } );
+			const wrapper = await mountEntries( { listId: 12345 } );
 
 			await flushPromises();
 
-			const showMoreButton = wrapper.find( '.cdx-button' );
-			await showMoreButton.trigger( 'click' );
+			await findShowMoreButton( wrapper ).trigger( 'click' );
 
 			expect( wrapper.element ).toMatchSnapshot();
 		} );
@@ -520,7 +530,7 @@ describe( 'Entries', () => {
 		// and opens the delete dialog the way the nav bar does.
 		async function mountWithDialogOpen() {
 			setupEntriesApiStub();
-			const wrapper = await mountEntries( { listId: 12345, isCustomListsEnabled: true } );
+			const wrapper = await mountEntries( { listId: 12345 } );
 			await flushPromises();
 
 			wrapper.findComponent( NavigationBar ).vm.$emit( 'delete-collection' );
@@ -673,7 +683,7 @@ describe( 'Entries', () => {
 			api.stubApi( { get: vi.fn( () => Promise.reject( 'http' ) ) } );
 			const NavigationBar = ( await import( NAVIGATION_BAR_PATH ) ).default;
 
-			const wrapper = await mountEntries( { listId: 12345, isCustomListsEnabled: true } );
+			const wrapper = await mountEntries( { listId: 12345 } );
 			await flushPromises();
 
 			const navigationBar = wrapper.findComponent( NavigationBar );
@@ -692,7 +702,7 @@ describe( 'Entries', () => {
 		] )( 'shows the friendly message and logs %s', async ( _, rejection, logged ) => {
 			api.stubApi( { get: vi.fn( () => Promise.reject( rejection ) ) } );
 
-			const wrapper = await mountEntries( { listId: 12345, isCustomListsEnabled: true } );
+			const wrapper = await mountEntries( { listId: 12345 } );
 			await flushPromises();
 
 			expect( wrapper.get( '.cdx-message--error' ).text() )
@@ -705,7 +715,7 @@ describe( 'Entries', () => {
 				get: vi.fn( () => Promise.reject( 'readinglists-db-error-not-own-list' ) )
 			} );
 
-			const wrapper = await mountEntries( { listId: 12345, isCustomListsEnabled: true } );
+			const wrapper = await mountEntries( { listId: 12345 } );
 			await flushPromises();
 
 			expect( wrapper.get( '.cdx-message--error' ).text() )

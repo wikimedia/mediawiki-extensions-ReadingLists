@@ -3,8 +3,6 @@ const ONBOARDING_STORAGE_KEY = 'readinglists-saved-pages-dialog-seen';
 
 // this needs to match AUTOSAVE_STORAGE_KEY in BookmarkCta.vue
 const AUTOSAVE_STORAGE_KEY = 'readinglists-cta-autosave';
-
-const { ReadingListsCustomLists } = require( './config.json' );
 const { getCollectionUrl } = api;
 
 /**
@@ -67,17 +65,15 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 
 		// The following messages are used here:
 		// * readinglists-add-bookmark
-		// * readinglists-remove-bookmark
 		// * readinglists-manage-bookmark
 		// * tooltip-ca-bookmark-add
-		// * tooltip-ca-bookmark-remove
 		// * tooltip-ca-bookmark-manage
-		if ( ReadingListsCustomLists && isSaved ) {
+		if ( isSaved ) {
 			label.textContent = mw.msg( 'readinglists-manage-bookmark' );
 			bookmark.title = mw.msg( 'tooltip-ca-bookmark-manage' );
 		} else {
-			label.textContent = mw.msg( `readinglists-${ ( !isSaved ? 'add' : 'remove' ) }-bookmark` );
-			bookmark.title = mw.msg( `tooltip-ca-bookmark-${ ( !isSaved ? 'add' : 'remove' ) }` );
+			label.textContent = mw.msg( 'readinglists-add-bookmark' );
+			bookmark.title = mw.msg( 'tooltip-ca-bookmark-add' );
 		}
 	}
 
@@ -233,18 +229,14 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 		await api.saveToDefaultList( pageName );
 		updateBookmarkStatus( true );
 
-		if ( ReadingListsCustomLists ) {
-			const popoverResult = await launchBookmarkPopover( true );
+		const popoverResult = await launchBookmarkPopover( true );
 
-			// Handle case where user immediately unsaves page.
-			if ( !popoverResult.isSaved ) {
-				updateBookmarkStatus( popoverResult.isSaved );
-			}
-
-			showPostChangeMessaging( popoverResult );
-		} else {
-			showPostChangeMessaging( { isSaved: true, showNotification: true } );
+		// Handle case where user immediately unsaves page.
+		if ( !popoverResult.isSaved ) {
+			updateBookmarkStatus( popoverResult.isSaved );
 		}
+
+		showPostChangeMessaging( popoverResult );
 	}
 
 	/**
@@ -266,33 +258,6 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 		} catch ( err ) {
 			mw.log.error( 'Failed to save page after log in or account creation:', err );
 		}
-	}
-
-	/**
-	 * Handles frontend logic for removing a page from a reading list
-	 *
-	 * @return {Promise<void>}
-	 */
-	async function removePageFromReadingList() {
-		const inCustomList = bookmark.dataset.mwInCustomList === '1';
-
-		if ( inCustomList ) {
-			const confirmed = await confirmUnsaveFromCustomList( bookmark );
-			if ( !confirmed ) {
-				return;
-			}
-		}
-
-		try {
-			await api.deleteEntryByPageTitle( pageName );
-		} catch ( err ) {
-			if ( err !== 'readinglists-db-error-list-entry-deleted' ) {
-				throw err;
-			}
-		}
-
-		updateBookmarkStatus( false );
-		showPostChangeMessaging( { isSaved: false, showNotification: true } );
 	}
 
 	/**
@@ -356,30 +321,6 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 	}
 
 	/**
-	 * Shows the confirmation popover for unsaving a page from a custom reading list
-	 *
-	 * @param {Element} anchorElement
-	 * @return {Promise<boolean>}
-	 */
-	async function confirmUnsaveFromCustomList( anchorElement ) {
-		await mw.loader.using( 'ext.readingLists.bookmark.confirmPopover' );
-		const confirmPopoverModule = require( 'ext.readingLists.bookmark.confirmPopover' );
-
-		return confirmPopoverModule.confirmUnsaveFromCustomList( anchorElement, isMinerva );
-	}
-
-	/**
-	 * Preloads the confirmation popover for unsaving a page
-	 * that is in at least one custom reading list, to avoid
-	 * delay loading the popover when the user clicks the unsave button.
-	 */
-	function preloadConfirmDialog() {
-		mw.requestIdleCallback( () => {
-			mw.loader.using( 'ext.readingLists.bookmark.confirmPopover' );
-		}, { timeout: 1000 } );
-	}
-
-	/**
 	 * Binds a click listener to the bookmark element
 	 */
 	async function bindClickListener() {
@@ -395,10 +336,8 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 			try {
 				if ( bookmark.dataset.mwSaved !== '1' ) {
 					await addPageToReadingList();
-				} else if ( ReadingListsCustomLists ) {
-					await configurePageInReadingList();
 				} else {
-					await removePageFromReadingList();
+					await configurePageInReadingList();
 				}
 			} catch ( err ) {
 				// The following messages are used here:
@@ -417,11 +356,6 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 	}
 
 	function init() {
-		if ( bookmark.dataset.mwInCustomList === '1' ) {
-			const anchorElement = document.querySelector( '#ca-bookmark' );
-			preloadConfirmDialog( anchorElement );
-		}
-
 		bindClickListener();
 
 		mw.hook( 'readingLists.bookmark.edit' ).add( ( newSaved ) => {

@@ -37,7 +37,7 @@
 	<template v-else>
 		<slot v-if="$slots[ 'import-dialog' ]" name="import-dialog"></slot>
 
-		<template v-if="showInPageTitle">
+		<template v-if="imported">
 			<h2 v-if="title" class="reading-lists-title">
 				{{ title }}
 			</h2>
@@ -112,10 +112,6 @@ module.exports = exports = {
 		imported: {
 			type: Object,
 			default: null
-		},
-		isCustomListsEnabled: {
-			type: Boolean,
-			default: false
 		}
 	},
 	setup( props ) {
@@ -152,31 +148,16 @@ module.exports = exports = {
 		const isDeletingCollection = ref( false );
 		const deleteError = ref( '' );
 
-		const showInPageTitle = computed( () => {
-			if ( props.imported ) {
-				return true;
-			}
-			return !props.isCustomListsEnabled &&
-				!isDefaultList.value &&
-				!isAllListItems.value;
-		} );
-
 		// A custom list (collection): the custom lists experience is enabled and
 		// we are viewing a specific, non-default list rather than the aggregate
 		// all-items view or an imported list.
-		const isCustomList = computed( () => props.isCustomListsEnabled &&
-				!props.imported &&
-				!isDefaultList.value &&
-				!isAllListItems.value &&
-				!props.isCollections
+		const isCustomList = computed( () => !props.imported &&
+			!isDefaultList.value &&
+			!isAllListItems.value &&
+			!props.isCollections
 		);
 
 		const showNavBar = computed( () => {
-			// if custom lists are enabled, display the nav bar for traversing them
-			if ( !props.isCustomListsEnabled ) {
-				return false;
-			}
-
 			// we only want to show the nav bar once the interface (incl. list items) have loaded,
 			// but don't want it to disappear if we load more list items
 			if ( listItemsAreLoading.value && listItems.value.length === 0 ) {
@@ -331,7 +312,6 @@ module.exports = exports = {
 			msgLoading,
 			showSurvey,
 			collectionRef,
-			showInPageTitle,
 			isCustomList,
 			showNavBar,
 			onShowMore,

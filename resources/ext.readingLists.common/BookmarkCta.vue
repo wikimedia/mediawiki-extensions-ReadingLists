@@ -127,8 +127,8 @@ module.exports = exports = {
 			// Codex keeps focus on the anchor when the popover opens.
 			// Keyboard users cannot get to the popover, so move focus into it.
 			await nextTick();
-			// Support Chrome/VoiceOver: Wait before you move focus. If focus moves at the same time as the
- 			// dialog shows, VO in Chrome does not follow the focus.
+			// Support Chrome/VoiceOver: Wait before you move focus. If focus moves at the
+			// same time as the dialog shows, VO in Chrome does not follow the focus.
 			setTimeout( () => {
 				if ( popover.value ) {
 					popover.value.focusFirst();

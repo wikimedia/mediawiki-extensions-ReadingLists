@@ -104,37 +104,7 @@ class SpecialSavedTest extends SpecialPageTestBase {
 		}
 	}
 
-	public function testPageTitleForUserSubpageWithoutCustomLists() {
-		$this->overrideConfigValue( 'ReadingListsCustomLists', false );
-
-		$output = $this->getSpecialPageOutput( '' );
-		$title = $output->getPageTitle();
-		$this->assertStringContainsString( 'Saved', $title );
-		$this->assertStringNotContainsString( 'Favorite Dogs', $title );
-		$this->assertStringContainsString( 'reading-lists-privacy-indicator__trigger', $title );
-		$this->assertStringContainsString( 'cdx-tooltip', $title );
-		$this->assertStringContainsString(
-			'Your saved items and collections are private and visible only to you',
-			$title
-		);
-		$this->assertStringNotContainsString(
-			'Your saved items and collections are private and visible only to you',
-			$output->getHTMLTitle()
-		);
-	}
-
-	public function testPageTitleForCustomListWithFlagOff() {
-		$this->overrideConfigValue( 'ReadingListsCustomLists', false );
-
-		$title = $this->getSpecialPageTitle( (string)$this->customListId );
-		$this->assertStringContainsString( 'Saved', $title );
-		$this->assertStringNotContainsString( 'Favorite Dogs', $title );
-		$this->assertStringContainsString( 'reading-lists-privacy-indicator', $title );
-	}
-
-	public function testPageTitleForCustomListWithFlagOn() {
-		$this->overrideConfigValue( 'ReadingListsCustomLists', true );
-
+	public function testPageTitleForCustomList() {
 		$page = $this->newSpecialPage();
 		( new SpecialPageExecutor() )->executeSpecialPage(
 			$page,
@@ -149,18 +119,14 @@ class SpecialSavedTest extends SpecialPageTestBase {
 		$this->assertStringContainsString( 'reading-lists-privacy-indicator--hidden', $title );
 	}
 
-	public function testPageTitleForDefaultListWithFlagOn() {
-		$this->overrideConfigValue( 'ReadingListsCustomLists', true );
-
+	public function testPageTitleForDefaultList() {
 		$title = $this->getSpecialPageTitle( (string)$this->defaultListId );
 		$this->assertStringContainsString( 'Saved', $title );
 		$this->assertStringNotContainsString( 'Saved /', $title );
 		$this->assertStringContainsString( '<span class="reading-lists-privacy-indicator">', $title );
 	}
 
-	public function testPageTitleForUserSubpageWithFlagOn() {
-		$this->overrideConfigValue( 'ReadingListsCustomLists', true );
-
+	public function testPageTitleForUserSubpage() {
 		$title = $this->getSpecialPageTitle( '' );
 		$this->assertStringContainsString( 'Saved', $title );
 		$this->assertStringNotContainsString( 'Favorite Dogs', $title );

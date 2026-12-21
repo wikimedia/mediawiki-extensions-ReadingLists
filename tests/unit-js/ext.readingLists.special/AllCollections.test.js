@@ -40,7 +40,9 @@ function mountAllCollections(
 		global: {
 			plugins: [
 				createTestingPinia( {
-					initialState: { readingLists: { listItems, listInfoIsLoading, listItemsAreLoading } }
+					initialState: { readingLists: {
+						listItems, listInfoIsLoading, listItemsAreLoading
+					} }
 				} )
 			]
 		}

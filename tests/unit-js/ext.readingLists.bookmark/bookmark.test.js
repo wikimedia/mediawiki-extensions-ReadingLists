@@ -1,8 +1,6 @@
 const CREATEENTRY = require( '../fixtures/createentry.json' );
-const DELETEENTRY = require( '../fixtures/deleteentry.json' );
 
 let api;
-let confirmUnsaveFromCustomList;
 let initBookmarkPopover;
 let initBookmark;
 let initOnboardingPopover;
@@ -76,13 +74,11 @@ function catchAsyncClicks( element ) {
  * @param {Object} options
  * @param {string} [options.iconClass]
  * @param {string} [options.saved]
- * @param {string} [options.inCustomList]
  * @return {HTMLAnchorElement}
  */
 function createBookmarkElement( {
 	iconClass = 'vector-icon',
-	saved,
-	inCustomList
+	saved
 } = {} ) {
 	const bookmark = document.createElement( 'a' );
 	const icon = document.createElement( 'span' );
@@ -107,9 +103,6 @@ function createBookmarkElement( {
 
 	if ( saved !== undefined ) {
 		bookmark.dataset.mwSaved = saved;
-	}
-	if ( inCustomList !== undefined ) {
-		bookmark.dataset.mwInCustomList = inCustomList;
 	}
 
 	catchAsyncClicks( bookmark );
@@ -196,19 +189,25 @@ beforeEach( async () => {
 	unhandledRejections = [];
 	expectedUnhandledRejections = [];
 	applyMwOverrides( { hookFn: createHookRegistry() } );
-	confirmUnsaveFromCustomList = vi.fn();
-	// The transform hoists bookmark.js's `require( 'ext.readingLists.bookmark.confirmPopover' )`
-	// into a default import, mirroring the real module's `module.exports = { … }`
-	// (CJS default interop), so the mock exposes the same shape under `default`.
-	vi.doMock(
-		'ext.readingLists.bookmark.confirmPopover',
-		() => ( { default: { confirmUnsaveFromCustomList } } )
-	);
 	mountOnboarding = vi.fn( () => Promise.resolve() );
 	vi.doMock( 'ext.readingLists.onboarding', () => ( { default: mountOnboarding } ) );
+	initBookmarkPopover = vi.fn( () => ( { isSaved: true, showNotification: false } ) );
+	// The transform hoists bookmark.js's lazy require() to a top-level default
+	// import, mirroring the real module's `module.exports = { … }` (CJS default
+	// interop), so the mock exposes that shape under `default`. It delegates to
+	// the current `initBookmarkPopover`, which tests may reassign.
+	vi.doMock(
+		'ext.readingLists.bookmark.bookmarkPopover',
+		() => ( { default: {
+			initBookmarkPopover: ( ...args ) => initBookmarkPopover( ...args )
+		} } )
+	);
 
 	api = ( await import( '../../../resources/ext.readingLists.api/index.js' ) ).default;
+	// launchBookmarkPopover calls api.getListsWithTitle and api.getListsAll
+	// before showing the popover.
 	vi.spyOn( api, 'getListsAll' ).mockResolvedValue( [] );
+	vi.spyOn( api, 'getListsWithTitle' ).mockResolvedValue( [] );
 	( { initBookmark, initOnboardingPopover } =
 		await import( '../../../resources/ext.readingLists.bookmark/bookmark.js' ) );
 } );
@@ -224,9 +223,9 @@ describe( 'initBookmark', () => {
 	describe( 'initialization', () => {
 		test.each( [
 			[ 'Vector', IS_NOT_MINERVA, undefined, 'Save', 'Add this page to your saved items' ],
-			[ 'Vector', IS_NOT_MINERVA, '1', 'Unsave', 'Remove this page from your saved items' ],
+			[ 'Vector', IS_NOT_MINERVA, '1', 'Saved', 'Manage saved page' ],
 			[ 'Minerva', IS_MINERVA, undefined, 'Save', 'Add this page to your saved items' ],
-			[ 'Minerva', IS_MINERVA, '1', 'Unsave', 'Remove this page from your saved items' ]
+			[ 'Minerva', IS_MINERVA, '1', 'Saved', 'Manage saved page' ]
 		] )( 'preserves server-rendered markup for %s (isMinerva=%s, saved=%s)',
 			( skin, isMinerva, saved, label, tooltip ) => {
 				const bookmark = createBookmarkElement( {
@@ -270,8 +269,8 @@ describe( 'initBookmark', () => {
 				expectIconClasses( icon, VECTOR_SOLID_BOOKMARK_CLASSES );
 				expectIconClassesAbsent( icon, VECTOR_OUTLINE_BOOKMARK_CLASSES );
 				expect( bookmark.dataset.mwSaved ).toBe( '1' );
-				expect( bookmark.lastElementChild.textContent ).toBe( 'readinglists-remove-bookmark' );
-				expect( bookmark.title ).toBe( 'tooltip-ca-bookmark-remove' );
+				expect( bookmark.lastElementChild.textContent ).toBe( 'readinglists-manage-bookmark' );
+				expect( bookmark.title ).toBe( 'tooltip-ca-bookmark-manage' );
 				expect( hookCallback ).toHaveBeenCalledWith( true, null, null, 'toolbar' );
 				expect( changeHookCallback ).toHaveBeenCalledWith( true, 'toolbar' );
 				expect( postWithEditToken ).toHaveBeenCalledWith( expect.not.objectContaining( {
@@ -279,88 +278,6 @@ describe( 'initBookmark', () => {
 				} ) );
 			} );
 
-			describe( 'when onboarding popover has not been seen', () => {
-				describe( 'and homepage discovery tour is active', () => {
-					test( 'shows notify success', async () => {
-						mw.user.options.get.mockRestore();
-						vi.useFakeTimers();
-
-						const anchor = document.createElement( 'div' );
-						anchor.id = 'pt-readinglists-2';
-						document.body.appendChild( anchor );
-
-						const bookmark = createBookmarkElement();
-						api.stubApi( {
-							postWithEditToken: vi.fn( () => CREATEENTRY )
-						} );
-
-						mw.storage.get.mockReturnValue( null );
-						mw.requestIdleCallback.mockImplementation( ( fn ) => fn() );
-
-						initBookmark( bookmark, IS_NOT_MINERVA, VECTOR_EVENT_SOURCE );
-						bookmark.click();
-						await flushPromises();
-
-						vi.advanceTimersByTime( 1000 );
-
-						expect( mw.loader.using ).not.toHaveBeenCalledWith( 'ext.readingLists.onboarding' );
-
-						expect( mw.notify ).toHaveBeenCalledWith(
-							expect.anything(),
-							expect.objectContaining( { tag: 'saved', type: 'success' } )
-						);
-					} );
-				} );
-
-				describe( 'and homepage discovery tour is not active', () => {
-					test( 'triggers onboarding popover', async () => {
-						mw.user.options.get.mockImplementation( ( name ) => (
-							name === 'growthexperiments-tour-homepage-discovery' ? 1 : 0
-						) );
-
-						vi.useFakeTimers();
-
-						const anchor = document.createElement( 'div' );
-						anchor.id = 'pt-readinglists-2';
-						document.body.appendChild( anchor );
-
-						const bookmark = createBookmarkElement();
-						api.stubApi( {
-							postWithEditToken: vi.fn( () => CREATEENTRY )
-						} );
-
-						mw.storage.get.mockReturnValue( null );
-						mw.requestIdleCallback.mockImplementation( ( fn ) => fn() );
-
-						initBookmark( bookmark, IS_NOT_MINERVA, VECTOR_EVENT_SOURCE );
-						bookmark.click();
-						await flushPromises();
-
-						vi.advanceTimersByTime( 1000 );
-
-						await expectOnboardingVariant( 'desktop' );
-					} );
-				} );
-			} );
-
-			describe( 'when onboarding popover has been seen', () => {
-				test( 'shows notify success', async () => {
-					const bookmark = createBookmarkElement();
-					api.stubApi( {
-						postWithEditToken: vi.fn( () => CREATEENTRY )
-					} );
-					mw.storage.get.mockReturnValue( ONBOARDING_ALREADY_SEEN );
-
-					initBookmark( bookmark, IS_NOT_MINERVA, VECTOR_EVENT_SOURCE );
-					bookmark.click();
-					await flushPromises();
-
-					expect( mw.notify ).toHaveBeenCalledWith(
-						expect.anything(),
-						expect.objectContaining( { tag: 'saved', type: 'success' } )
-					);
-				} );
-			} );
 		} );
 
 		describe( 'Minerva skin bookmark button click to save', () => {
@@ -387,8 +304,8 @@ describe( 'initBookmark', () => {
 				expectIconClasses( icon, MINERVA_SOLID_BOOKMARK_CLASSES );
 				expectIconClassesAbsent( icon, MINERVA_OUTLINE_BOOKMARK_CLASSES );
 				expect( bookmark.dataset.mwSaved ).toBe( '1' );
-				expect( bookmark.lastElementChild.textContent ).toBe( 'readinglists-remove-bookmark' );
-				expect( bookmark.title ).toBe( 'tooltip-ca-bookmark-remove' );
+				expect( bookmark.lastElementChild.textContent ).toBe( 'readinglists-manage-bookmark' );
+				expect( bookmark.title ).toBe( 'tooltip-ca-bookmark-manage' );
 				expect( hookCallback ).toHaveBeenCalledWith(
 					true, null, null, MINERVA_EVENT_SOURCE
 				);
@@ -425,26 +342,11 @@ describe( 'initBookmark', () => {
 
 				vi.advanceTimersByTime( 1000 );
 
-				await expectOnboardingVariant( 'mobile' );
-			} );
-
-			test( 'shows notify success when onboarding already seen', async () => {
-				const bookmark = createBookmarkElement( {
-					iconClass: 'minerva-icon'
-				} );
-				api.stubApi( {
-					postWithEditToken: vi.fn( () => CREATEENTRY )
-				} );
-				mw.storage.get.mockReturnValue( ONBOARDING_ALREADY_SEEN );
-
-				initBookmark( bookmark, IS_MINERVA, MINERVA_EVENT_SOURCE );
-				bookmark.click();
+				// Extra flushes for the bookmark popover (getLists*, mw.loader.using()).
 				await flushPromises();
-
-				expect( mw.notify ).toHaveBeenCalledWith(
-					expect.anything(),
-					expect.objectContaining( { tag: 'saved', type: 'success' } )
-				);
+				await flushPromises();
+				await flushPromises();
+				await expectOnboardingVariant( 'mobile' );
 			} );
 		} );
 	} );
@@ -498,6 +400,10 @@ describe( 'initBookmark', () => {
 				title: 'Test_Page'
 			} ) );
 			expect( bookmark.dataset.mwSaved ).toBe( '1' );
+			// Extra flushes for the bookmark popover (getLists*, mw.loader.using()).
+			await flushPromises();
+			await flushPromises();
+			await flushPromises();
 			await expectOnboardingVariant( 'mobile' );
 			expect( mw.notify ).not.toHaveBeenCalled();
 		} );
@@ -511,6 +417,10 @@ describe( 'initBookmark', () => {
 			initBookmark( bookmark, IS_MINERVA, MINERVA_EVENT_SOURCE );
 			await flushPromises();
 
+			// Extra flushes for the bookmark popover (getLists*, mw.loader.using()).
+			await flushPromises();
+			await flushPromises();
+			await flushPromises();
 			await expectOnboardingVariant( 'mobile' );
 			expect( mw.notify ).not.toHaveBeenCalled();
 		} );
@@ -572,146 +482,6 @@ describe( 'initBookmark', () => {
 
 	} );
 
-	describe( 'click bookmark button to unsave page', () => {
-		test( 'calls deleteEntryByPageTitle, updates icon, fires hook on Vector skin', async () => {
-			const hookCallback = vi.fn();
-			const changeHookCallback = vi.fn();
-			mw.hook( 'readingLists.bookmark.edit' ).add( hookCallback );
-			mw.hook( 'readingLists.bookmark.change' ).add( changeHookCallback );
-			const postWithEditToken = vi.fn( () => Promise.resolve( DELETEENTRY ) );
-
-			const bookmark = createBookmarkElement( {
-				saved: '1'
-			} );
-			api.stubApi( {
-				postWithEditToken
-			} );
-			mw.storage.get.mockReturnValue( ONBOARDING_ALREADY_SEEN );
-
-			initBookmark( bookmark, IS_NOT_MINERVA, 'toolbar' );
-			bookmark.click();
-			// Extra flushes: deleteEntryByPageTitle now awaits shouldClearAllListCache
-			// (an extra getListsAll() hop) before calling the API.
-			await flushPromises();
-			await flushPromises();
-			await flushPromises();
-
-			const icon = bookmark.querySelector( '.vector-icon' );
-
-			expectIconClasses( icon, VECTOR_OUTLINE_BOOKMARK_CLASSES );
-			expectIconClassesAbsent( icon, VECTOR_SOLID_BOOKMARK_CLASSES );
-
-			expect( bookmark.dataset.mwSaved ).toBeUndefined();
-			expect( bookmark.lastElementChild.textContent ).toBe( 'readinglists-add-bookmark' );
-			expect( bookmark.title ).toBe( 'tooltip-ca-bookmark-add' );
-			expect( hookCallback ).toHaveBeenCalledWith( false, null, null, 'toolbar' );
-			expect( changeHookCallback ).toHaveBeenCalledWith( false, 'toolbar' );
-			expect( postWithEditToken ).toHaveBeenCalledWith( expect.objectContaining( {
-				action: 'readinglists',
-				command: 'deleteentry',
-				project: '@local',
-				title: 'Test_Page'
-			} ) );
-			expect( mw.notify ).toHaveBeenCalledWith(
-				expect.anything(),
-				expect.objectContaining( { tag: 'saved', type: 'notice' } )
-			);
-		} );
-
-		test( 'calls deleteEntryByPageTitle, updates icon, fires hook on Minerva skin', async () => {
-			const hookCallback = vi.fn();
-			const changeHookCallback = vi.fn();
-			mw.hook( 'readingLists.bookmark.edit' ).add( hookCallback );
-			mw.hook( 'readingLists.bookmark.change' ).add( changeHookCallback );
-			const postWithEditToken = vi.fn( () => Promise.resolve( DELETEENTRY ) );
-
-			const bookmark = createBookmarkElement( {
-				iconClass: 'minerva-icon',
-				saved: '1'
-			} );
-			api.stubApi( {
-				postWithEditToken
-			} );
-			mw.storage.get.mockReturnValue( ONBOARDING_ALREADY_SEEN );
-
-			initBookmark( bookmark, IS_MINERVA, MINERVA_EVENT_SOURCE );
-			bookmark.click();
-			// Extra flushes: deleteEntryByPageTitle now awaits shouldClearAllListCache
-			// (an extra getListsAll() hop) before calling the API.
-			await flushPromises();
-			await flushPromises();
-			await flushPromises();
-
-			const icon = bookmark.querySelector( '.minerva-icon' );
-
-			expectIconClasses( icon, MINERVA_OUTLINE_BOOKMARK_CLASSES );
-			expectIconClassesAbsent( icon, MINERVA_SOLID_BOOKMARK_CLASSES );
-
-			expect( bookmark.dataset.mwSaved ).toBeUndefined();
-			expect( bookmark.lastElementChild.textContent ).toBe( 'readinglists-add-bookmark' );
-			expect( bookmark.title ).toBe( 'tooltip-ca-bookmark-add' );
-			expect( hookCallback ).toHaveBeenCalledWith( false, null, null, MINERVA_EVENT_SOURCE );
-			expect( changeHookCallback ).toHaveBeenCalledWith( false, MINERVA_EVENT_SOURCE );
-			expect( postWithEditToken ).toHaveBeenCalledWith( expect.objectContaining( {
-				action: 'readinglists',
-				command: 'deleteentry',
-				project: '@local',
-				title: 'Test_Page'
-			} ) );
-			expect( mw.notify ).toHaveBeenCalledWith(
-				expect.anything(),
-				expect.objectContaining( { tag: 'saved', type: 'notice' } )
-			);
-		} );
-
-		test( 'loads confirm popover before removing page from a custom list', async () => {
-			const postWithEditToken = vi.fn( () => Promise.resolve( DELETEENTRY ) );
-			const bookmark = createBookmarkElement( {
-				saved: '1',
-				inCustomList: '1'
-			} );
-			api.stubApi( {
-				postWithEditToken
-			} );
-			confirmUnsaveFromCustomList.mockResolvedValue( true );
-
-			initBookmark( bookmark, IS_NOT_MINERVA, VECTOR_EVENT_SOURCE );
-			bookmark.click();
-
-			// Flushes needed:
-			// - one for the confirm popover promise,
-			// - two for the deleteEntryByPageTitle call that follows confirmation
-			//   (shouldClearAllListCache's getListsAll() hop, then the API call).
-			await flushPromises();
-			await flushPromises();
-			await flushPromises();
-
-			expect( confirmUnsaveFromCustomList ).toHaveBeenCalled();
-			expect( postWithEditToken ).toHaveBeenCalledWith( expect.objectContaining( {
-				command: 'deleteentry'
-			} ) );
-		} );
-
-		test( 'does not remove page when custom list confirmation is cancelled', async () => {
-			const postWithEditToken = vi.fn( () => Promise.resolve( DELETEENTRY ) );
-			const bookmark = createBookmarkElement( {
-				saved: '1',
-				inCustomList: '1'
-			} );
-			api.stubApi( {
-				postWithEditToken
-			} );
-			confirmUnsaveFromCustomList.mockResolvedValue( false );
-
-			initBookmark( bookmark, IS_NOT_MINERVA, VECTOR_EVENT_SOURCE );
-			bookmark.click();
-			await flushPromises();
-
-			expect( confirmUnsaveFromCustomList ).toHaveBeenCalled();
-			expect( postWithEditToken ).not.toHaveBeenCalled();
-		} );
-	} );
-
 	describe( 'ReadingLists list setup flow', () => {
 		test( 'saves to default list without calling setup on Vector skin', async () => {
 			const postWithEditToken = vi.fn( ( { command } ) => {
@@ -740,56 +510,7 @@ describe( 'initBookmark', () => {
 		} );
 	} );
 
-	describe( 'when ReadingListsCustomLists is enabled', () => {
-		beforeEach( async () => {
-			vi.resetModules();
-			vi.doMock( '../../../resources/config.json', () => ( {
-				ReadingListsCustomLists: true,
-				default: { ReadingListsCustomLists: true }
-			} ) );
-			initBookmarkPopover = vi.fn( () => ( { isSaved: true, showNotification: false } ) );
-			// Default-export shape, as for the confirmPopover mock above. The transform
-			// hoists bookmark.js's lazy require() to a top-level import, so the mock
-			// delegates to the current `initBookmarkPopover`, which tests may reassign.
-			vi.doMock(
-				'ext.readingLists.bookmark.bookmarkPopover',
-				() => ( { default: {
-					initBookmarkPopover: ( ...args ) => initBookmarkPopover( ...args )
-				} } )
-			);
-			api = ( await import( '../../../resources/ext.readingLists.api/index.js' ) ).default;
-			( { initBookmark } =
-				await import( '../../../resources/ext.readingLists.bookmark/bookmark.js' ) );
-			// launchBookmarkPopover now calls api.getListsWithTitle and api.getListsAll
-			// before showing the popover.
-			vi.spyOn( api, 'getListsWithTitle' ).mockResolvedValue( [] );
-			vi.spyOn( api, 'getListsAll' ).mockResolvedValue( [] );
-		} );
-
-		afterEach( () => {
-			vi.doUnmock( '../../../resources/config.json' );
-			vi.doUnmock( 'ext.readingLists.bookmark.bookmarkPopover' );
-		} );
-
-		test.each( [ IS_MINERVA, IS_NOT_MINERVA ] )(
-			'preserves the server-rendered Saved label and tooltip (isMinerva=%s)',
-			( isMinerva ) => {
-				const bookmark = createBookmarkElement( {
-					iconClass: isMinerva ? 'minerva-icon' : 'vector-icon',
-					saved: '1'
-				} );
-				bookmark.lastElementChild.textContent = 'Saved';
-				bookmark.title = 'Manage saved page';
-				const serverMarkup = bookmark.outerHTML;
-				mw.msg.mockClear();
-
-				initBookmark( bookmark, isMinerva, 'toolbar' );
-
-				expect( bookmark.outerHTML ).toBe( serverMarkup );
-				expect( mw.msg ).not.toHaveBeenCalled();
-			}
-		);
-
+	describe( 'bookmark popover', () => {
 		test( 'launches bookmark popover on save instead of mw.notify', async () => {
 			const bookmark = createBookmarkElement();
 			api.stubApi( {
@@ -1396,38 +1117,6 @@ describe( 'initBookmark', () => {
 
 			expect( postWithEditToken ).toHaveBeenCalledWith( expect.objectContaining( {
 				command: 'createentry'
-			} ) );
-			expect( mw.notify ).toHaveBeenCalledWith(
-				expect.anything(),
-				expect.objectContaining( { tag: 'saved', type: 'error' } )
-			);
-		} );
-
-		test( 'shows error notification when deleteEntryByPageTitle rejects with unexpected error on Vector skin', async () => {
-			const bookmark = createBookmarkElement( {
-				saved: '1'
-			} );
-			expectedUnhandledRejections = [ 'unexpected-error' ];
-			const postWithEditToken = vi.fn( ( { command } ) => {
-				if ( command === 'deleteentry' ) {
-					// eslint-disable-next-line no-throw-literal
-					throw 'unexpected-error';
-				}
-			} );
-			api.stubApi( {
-				postWithEditToken
-			} );
-
-			initBookmark( bookmark, IS_NOT_MINERVA, VECTOR_EVENT_SOURCE );
-			bookmark.click();
-			// Extra flushes: deleteEntryByPageTitle now awaits shouldClearAllListCache
-			// (an extra getListsAll() hop) before calling the API.
-			await flushPromises();
-			await flushPromises();
-			await flushPromises();
-
-			expect( postWithEditToken ).toHaveBeenCalledWith( expect.objectContaining( {
-				command: 'deleteentry'
 			} ) );
 			expect( mw.notify ).toHaveBeenCalledWith(
 				expect.anything(),

@@ -219,47 +219,16 @@ class HookHandlerIntegrationTest extends MediaWikiIntegrationTestCase {
 		$this->assertArrayHasKey( 'bookmark', $links['views'] );
 	}
 
-	public function testBookmarkIncludesInCustomListDataAttribute() {
-		$this->hookHandler = $this->createHookHandler(
-			$this->createMockRepository(
-				[
-					(object)[
-						'rl_id' => 1,
-						'rl_is_default' => 1,
-					],
-					(object)[
-						'rl_id' => 2,
-						'rl_is_default' => 0,
-					],
-				],
-				true
-			)
-		);
-		$this->setupWebEnabled();
-
-		$title = Title::makeTitle( NS_MAIN, 'TestPage' );
-		$skin = $this->createSkinTemplate( $title );
-
-		$links = $this->getLinks();
-
-		$this->hookHandler->onSkinTemplateNavigation__Universal( $skin, $links );
-
-		$this->assertSame( 1, $links['views']['bookmark']['data-mw-saved'] );
-		$this->assertSame( 1, $links['views']['bookmark']['data-mw-in-custom-list'] );
-	}
-
 	/**
 	 * @dataProvider provideBookmarkLabelAndTooltip
 	 */
 	public function testBookmarkLabelAndTooltip(
 		string $skinName,
-		bool $customListsEnabled,
 		bool $isSaved,
 		string $expectedLabel,
 		string $expectedTooltipId
 	): void {
 		$this->setupWebEnabled();
-		$this->overrideConfigValue( 'ReadingListsCustomLists', $customListsEnabled );
 		$this->hookHandler = $this->createHookHandler(
 			$this->createMockRepository( $isSaved ? [ (object)[ 'rl_id' => 1, 'rl_is_default' => 1 ] ] : [] )
 		);
@@ -278,17 +247,11 @@ class HookHandlerIntegrationTest extends MediaWikiIntegrationTestCase {
 
 	public static function provideBookmarkLabelAndTooltip(): iterable {
 		foreach ( [ 'minerva', 'vector-2022' ] as $skinName ) {
-			yield "$skinName, custom lists enabled, saved" => [
-				$skinName, true, true, 'Saved', 'ca-bookmark-manage',
+			yield "$skinName, saved" => [
+				$skinName, true, 'Saved', 'ca-bookmark-manage',
 			];
-			yield "$skinName, custom lists disabled, saved" => [
-				$skinName, false, true, 'Unsave', 'ca-bookmark-remove',
-			];
-			yield "$skinName, custom lists enabled, unsaved" => [
-				$skinName, true, false, 'Save', 'ca-bookmark-add',
-			];
-			yield "$skinName, custom lists disabled, unsaved" => [
-				$skinName, false, false, 'Save', 'ca-bookmark-add',
+			yield "$skinName, unsaved" => [
+				$skinName, false, 'Save', 'ca-bookmark-add',
 			];
 		}
 	}

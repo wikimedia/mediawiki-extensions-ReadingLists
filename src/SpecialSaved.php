@@ -84,7 +84,6 @@ class SpecialSaved extends UnlistedSpecialPage {
 
 		$exportFeature = $req->getText( 'limport' ) !== '' || $req->getText( 'lexport' ) !== '';
 		$anonymizedPreviews = $this->config->get( 'ReadingListsAnonymizedPreviews' );
-		$customListsEnabled = $this->config->get( 'ReadingListsCustomLists' );
 
 		if ( $exportFeature && $anonymizedPreviews ) {
 			$output->addHtmlClasses( 'reading-lists-anonymized-previews' );
@@ -96,8 +95,8 @@ class SpecialSaved extends UnlistedSpecialPage {
 		$titleMsg = $this->msg( 'readinglists-special-subpage-title' );
 		$isCollectionView = false;
 
-		if ( $customListsEnabled && isset( $parts[0] ) && ctype_digit( $parts[0] ) ) {
-			$listName = $this->getCustomListName( (int)$parts[0] );
+		if ( isset( $parts[0] ) && ctype_digit( $parts[0] ) ) {
+			$listName = $this->getListName( (int)$parts[0] );
 			if ( $listName !== null ) {
 				$isCollectionView = true;
 				$titleMsg = $this->msg( 'readinglists-special-custom-list-title' )
@@ -188,7 +187,7 @@ class SpecialSaved extends UnlistedSpecialPage {
 	 * @return string|null List name, or null if the list is missing, deleted,
 	 *  the default list, or not owned
 	 */
-	private function getCustomListName( int $listId ): ?string {
+	private function getListName( int $listId ): ?string {
 		try {
 			$list = $this->readingListRepositoryFactory
 				->getInstanceForUser( $this->getUser() )

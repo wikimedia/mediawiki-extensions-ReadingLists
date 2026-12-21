@@ -361,7 +361,6 @@
 			"messages": [
 				"readinglists-browser-error",
 				"readinglists-add-bookmark",
-				"readinglists-remove-bookmark",
 				"readinglists-manage-bookmark",
 				"readinglists-browser-add-entry-success",
 				"readinglists-browser-remove-entry-success",
@@ -370,7 +369,6 @@
 				"readinglists-default-title",
 				"readinglists-browser-error-intro",
 				"tooltip-ca-bookmark-add",
-				"tooltip-ca-bookmark-remove",
 				"tooltip-ca-bookmark-manage",
 				"notloggedin"
 			],
@@ -440,25 +438,6 @@
 						"cdxIconSuccess"
 					]
 				}
-			]
-		},
-		"ext.readingLists.bookmark.confirmPopover": {
-			"class": "MediaWiki\\ResourceLoader\\CodexModule",
-			"codexComponents": [
-				"CdxPopover"
-			],
-			"dependencies": [
-				"vue"
-			],
-			"messages": [
-				"readinglists-unsave-from-custom-list-body",
-				"readinglists-unsave-from-custom-list-cancel",
-				"readinglists-unsave-from-custom-list-confirm",
-				"readinglists-unsave-from-custom-list-title"
-			],
-			"packageFiles": [
-				"resources/ext.readingLists.bookmark.confirmPopover/index.js",
-				"resources/ext.readingLists.bookmark.confirmPopover/ConfirmUnsavePopover.vue"
 			]
 		},
 		"ext.readingLists.bookmark.icons": {

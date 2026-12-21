@@ -40,8 +40,8 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	// Page-wide error message.
 	const error = ref( '' );
 
-	// Unique ID for each iteration of ListItems.vue. This gets checked when list info and listItems are
-	// fetched to ensure that the response is for the current view.
+	// Unique ID for each iteration of ListItems.vue. Gets checked when list info
+	// and listItems are fetched to ensure that the response is for the current view.
 	let currentViewId = 0;
 
 	// Actions. ----------------------------------------------------------------

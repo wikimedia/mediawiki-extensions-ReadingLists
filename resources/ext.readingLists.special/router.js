@@ -2,8 +2,6 @@ const { createRouter, createWebHistory } = require( 'vue-router' );
 const Entries = require( './pages/Entries.vue' );
 const { actions } = require( 'ext.readingLists.common' );
 const { collectionsBaseUrl } = require( 'ext.readingLists.api' );
-const { ReadingListsCustomLists } = require( './config.json' );
-const isCustomListsEnabled = ReadingListsCustomLists;
 const { actionLoadPage } = actions;
 
 const routes = [
@@ -13,8 +11,7 @@ const routes = [
 		name: 'list',
 		component: Entries,
 		props: ( route ) => ( {
-			listId: Number( route.params.listId ),
-			isCustomListsEnabled
+			listId: Number( route.params.listId )
 		} ) },
 	// The collections view: /collections.
 	{
@@ -22,16 +19,14 @@ const routes = [
 		name: 'collections',
 		component: Entries,
 		props: () => ( {
-			isCollections: true,
-			isCustomListsEnabled
+			isCollections: true
 		} )
 	},
 	// The all-items view and fallback (base URL or unrecognized path).
 	{
 		path: '/:pathMatch(.*)*',
 		name: 'all',
-		component: Entries,
-		props: { isCustomListsEnabled }
+		component: Entries
 	}
 ];
 
