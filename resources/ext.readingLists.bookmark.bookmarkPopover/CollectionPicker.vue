@@ -164,7 +164,6 @@ module.exports = exports = {
 
 <style lang="less">
 @import 'mediawiki.skin.variables.less';
-@import '../ext.readingLists.common/button-link.less';
 
 // Each collection's height is min button height + list item padding + top border width.
 @height-popover-collection: @min-size-interactive-pointer + ( @spacing-25 * 2 ) +

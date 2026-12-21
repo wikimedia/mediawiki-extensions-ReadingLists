@@ -38,7 +38,3 @@ module.exports = exports = {
 	}
 };
 </script>
-
-<style lang="less">
-@import './button-link.less';
-</style>
