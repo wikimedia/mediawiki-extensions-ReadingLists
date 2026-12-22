@@ -1,13 +1,16 @@
 const vue = require( 'vue' );
 
 /**
- * @param {Object} config Configuration object for the onboarding popover.
- * @param {Object} config.component Vue component to create and render in showPopover.
- * @param {Element} config.target DOM element to anchor the popover to.
- * @param {string} config.storageKey Local storage key for popover display status.
- * @param {string} config.titleMsgKey i18n message key for popover title.
- * @param {string} config.bodyMsgKey i18n message key for popover body text.
- * @param {string|null} [config.bannerImagePath] Path to banner image (desktop only).
+ * @typedef {Object} AppConfig
+ * @property {Object} component Vue component to create and render in showPopover.
+ * @property {HTMLElement} target DOM element to anchor the popover to.
+ * @property {string} storageKey Local storage key for popover display status.
+ * @property {string} titleMsgKey i18n message key for popover title.
+ * @property {string} bodyMsgKey i18n message key for popover body text.
+ * @property {string} [bannerImagePath] Path to banner image (desktop only).
+ */
+/**
+ * @param {AppConfig} config Configuration object for the onboarding popover.
  * @return {Promise<void>}
  */
 async function mountApp( config ) {
@@ -33,11 +36,11 @@ async function mountApp( config ) {
 	showPopover( component, target, titleMsgKey, bodyMsgKey, bannerImagePath );
 
 	// approximately 6 months expiration time
-	mw.storage.set( storageKey, true, 60 * 60 * 24 * 180 );
+	mw.storage.set( storageKey, 'true', 60 * 60 * 24 * 180 );
 }
 
 /**
- * @param {Object} config
+ * @param {AppConfig} config
  * @throws {Error}
  */
 function validateConfig( config ) {
@@ -76,10 +79,10 @@ function validateConfig( config ) {
 
 /**
  * @param {Object} component Vue component to render
- * @param {Element} anchorElement
+ * @param {HTMLElement} anchorElement
  * @param {string} titleMsgKey
  * @param {string} bodyMsgKey
- * @param {string} bannerImagePath
+ * @param {string} [bannerImagePath]
  */
 function showPopover( component, anchorElement, titleMsgKey, bodyMsgKey, bannerImagePath ) {
 	const container = document.createElement( 'div' );
@@ -90,12 +93,12 @@ function showPopover( component, anchorElement, titleMsgKey, bodyMsgKey, bannerI
 		bookmarkElement: anchorElement,
 		titleMsgKey,
 		bodyMsgKey,
-		onDismiss: removePopover
+		onDismiss: removePopover,
+		bannerImagePath
 	};
 	if ( bannerImagePath ) {
 		const img = new Image();
 		img.src = bannerImagePath;
-		props.bannerImagePath = bannerImagePath;
 	}
 
 	const app = vue.createMwApp( component, props );

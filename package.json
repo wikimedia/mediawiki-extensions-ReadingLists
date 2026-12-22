@@ -4,10 +4,11 @@
 	"scripts": {
 		"api-testing": "mocha --timeout 0 --recursive tests/api-testing",
 		"coverage": "npm run test:unit -- --coverage",
-		"lint": "npm run lint:i18n && npm run lint:scripts && npm run lint:styles",
+		"lint": "npm run lint:i18n && npm run lint:scripts && npm run lint:styles && npm run lint:types",
 		"lint:i18n": "banana-checker i18n/ i18n/api/",
 		"lint:scripts": "eslint --cache .",
 		"lint:styles": "stylelint --cache -f verbose \"resources/**/*.{css,less,vue}\"",
+		"lint:types": "tsc",
 		"minify:svg": "svgo --config=.svgo.config.js --quiet --recursive --folder ./resources/assets",
 		"test": "npm run lint && npm run coverage",
 		"test:unit": "vitest run",
@@ -31,6 +32,7 @@
 		"svgo": "4.1.0",
 		"typescript": "5.9.3",
 		"vitest": "5.1.2",
-		"vue": "3.5.45"
+		"vue": "3.5.45",
+		"vue-router": "4.5.1"
 	}
 }

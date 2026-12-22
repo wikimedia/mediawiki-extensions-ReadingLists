@@ -9,6 +9,10 @@ const { getCollectionUrl } = api;
  * @typedef {import('../types.js').BookmarkPopoverResult} BookmarkPopoverResult
  */
 
+/**
+ * @param {any} err
+ * @return {string}
+ */
 function getErrorMessage( err ) {
 	if ( typeof err === 'string' ) {
 		return mw.msg( err );
@@ -21,10 +25,15 @@ function getErrorMessage( err ) {
 	return String( err );
 }
 
+/**
+ * @param {HTMLElement} bookmark
+ * @param {boolean} isMinerva
+ * @param {string} eventSource
+ */
 function initBookmark( bookmark, isMinerva, eventSource ) {
 	// Assumes last <span> element is the label.
 	// Even if there is no label defined, the <span> must exist.
-	const label = bookmark.lastElementChild;
+	const label = bookmark.lastElementChild || bookmark;
 	const icon = bookmark.querySelector( isMinerva ? '.minerva-icon' : '.vector-icon' );
 	const pageName = mw.config.get( 'wgPageName' );
 
@@ -109,6 +118,7 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 		mw.hook( 'readingLists.bookmark.change' ).fire( isSaved, eventSource );
 	}
 
+	/** @type {MwNotification} */
 	let activeNotification;
 	/**
 	 * Maybe show an mw.notification or the onboarding dialog after a user has saved or unsaved
@@ -134,7 +144,7 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 		if ( isError ) {
 			mw.notify( mw.msg( 'readinglists-browser-error' ), {
 				type: 'error'
-			} ).then( ( notification ) => {
+			} ).then( ( /** @type {MwNotification} */notification ) => {
 				activeNotification = notification;
 			} );
 			return;
@@ -151,7 +161,7 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 		) {
 			initSavedPagesOnboardingPopover();
 		} else if ( showNotification ) {
-			const route = getCollectionUrl( listId, listName );
+			const route = getCollectionUrl( listId ? `${ listId }` : '', listName || '' );
 			const listNameParam = listName || mw.msg( 'readinglists-default-title' );
 
 			// The following messages are used here:
@@ -173,7 +183,7 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 			mw.notify( msg, {
 				tag: 'saved',
 				type: isRemoved ? 'notice' : 'success'
-			} ).then( ( notification ) => {
+			} ).then( ( /** @type {MwNotification} */notification ) => {
 				activeNotification = notification;
 			} );
 		}
@@ -199,6 +209,7 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 		};
 
 		const skinName = mw.config.get( 'skin' );
+		// @ts-ignore
 		const config = skinConfig[ skinName ];
 		if ( !config ) {
 			return;
@@ -313,7 +324,7 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 					isInDefaultList
 				);
 			} )
-			.catch( ( error ) => {
+			.catch( ( /** @type {string} */error ) => {
 				mw.log.error( 'Error loading ext.readingLists.bookmark.bookmarkPopover module:', error );
 				// Fall back to the mw.notification. The page remains saved regardless of the flow.
 				return { isSaved: true, showNotification: true };
@@ -325,7 +336,7 @@ function initBookmark( bookmark, isMinerva, eventSource ) {
 	 */
 	async function bindClickListener() {
 		let isProcessing = false;
-		bookmark.addEventListener( 'click', async ( event ) => {
+		bookmark.addEventListener( 'click', async ( /** @type {Event} */event ) => {
 			event.preventDefault();
 
 			if ( isProcessing ) {
@@ -407,7 +418,7 @@ function initOnboardingPopover(
 				bodyMsgKey,
 				bannerImagePath,
 				variant
-			} ).catch( ( error ) => {
+			} ).catch( ( /** @type {string} */error ) => {
 				mw.log.error( 'Failed to mount onboarding popover:', error );
 			} );
 		} catch ( error ) {

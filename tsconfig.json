@@ -1,0 +1,33 @@
+{
+	"include": [
+		"resources"
+	],
+	"compilerOptions": {
+		"paths": {
+			"ext.readingLists.onboarding": [
+				"./resources/ext.readingLists.onboarding/index.js"
+			],
+			"ext.readingLists.bookmark.bookmarkPopover": [
+				"./resources/ext.readingLists.bookmark.bookmarkPopover/index.js"
+			],
+			"ext.readingLists.common": [
+				"./resources/ext.readingLists.common/index.js"
+			],
+			"ext.readingLists.api": [
+				"./resources/ext.readingLists.api/index.js"
+			]
+		},
+		"target": "ES2019",
+		"module": "commonjs",
+		"lib": [ "ES2019", "DOM" ],
+		"strict": true,
+		"allowJs": true,
+		"checkJs": true,
+		"noEmit": true,
+		"skipLibCheck": true,
+		"resolveJsonModule": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noImplicitReturns": true
+	}
+}

@@ -23,5 +23,6 @@ module.exports = function ( config ) {
 			`config.variant must be 'desktop' or 'mobile', got "${ config && config.variant }"`
 		) );
 	}
+	// @ts-ignore
 	return mountApp( Object.assign( { component: components[ config.variant ] }, config ) );
 };

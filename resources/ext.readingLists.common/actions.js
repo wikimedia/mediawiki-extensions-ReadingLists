@@ -31,6 +31,9 @@ const actionRemoveFromCustomList = () => {
 	);
 };
 
+/**
+ * @param {string} subtype A unique identifier for the page being loaded.
+ */
 const actionLoadPage = ( subtype ) => {
 	logEvent(
 		'init',

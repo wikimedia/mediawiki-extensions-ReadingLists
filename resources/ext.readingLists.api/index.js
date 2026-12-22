@@ -5,13 +5,11 @@ const origin = window.location.protocol + '//' + window.location.hostname;
 const CACHE_LIFETIME_SECONDS = 60 * 20; // 20 minutes
 
 /**
- * @typedef {Object} Collection
- * @property {number} id
- * @property {boolean} [default]
- *
- * @typedef {Object} CollectionWithTitle
- * @extends Collection
- * @property {boolean} withTitle
+ * @typedef {import('../types.js').Collection} Collection
+ * @typedef {import('../types.js').CollectionWithTitle} CollectionWithTitle
+ * @typedef {import('../types.js').CollectionItemLocal} CollectionItemLocal
+ * @typedef {import('../types.js').CollectionItem} CollectionItem
+ * @typedef {import('../types.js').CollectionCard} CollectionCard
  */
 
 /**
@@ -49,7 +47,7 @@ async function getLists( sort = 'name', direction = 'ascending', limit = 'max', 
 		} );
 
 		return {
-			lists: lists.map( ( list ) => {
+			lists: lists.map( ( /** @type {Collection} */list ) => {
 				if ( list.default ) {
 					return Object.assign( {}, list, {
 						name: mw.msg( 'readinglists-default-title' ),
@@ -124,16 +122,21 @@ const getCacheKey = ( resourceKey ) => `USER-READING-LISTS-${ mw.user.getName() 
  * @param {Object} [options]
  * @param {boolean} [options.skipCache=false] Fetch from the API
  * rather than the session cache.
- * @return {Promise<any>}
+ * @return {Promise<Collection[]>}
  */
 async function getListsAll( { skipCache = false } = {} ) {
 	const cacheKey = getCacheKey( 'all' );
 	const all = skipCache ? null : session.get( cacheKey );
 
 	if ( all ) {
-		return JSON.parse( all ).filter( ( list ) => !list.default );
+		return JSON.parse( all )
+			.filter( ( /** @type {Collection} */list ) => !list.default );
 	}
 	const LIMIT_PER_QUERY = 'max';
+	/**
+	 * @param {string|null} next
+	 * @return {Promise<Collection[]>}
+	 */
 	const getListsFromApi = async ( next = null ) => {
 		const result = await getLists( 'updated', 'descending', LIMIT_PER_QUERY, next );
 		if ( result.next ) {
@@ -158,7 +161,7 @@ async function getListsAll( { skipCache = false } = {} ) {
 async function getListsWithTitle( title ) {
 	/**
 	 * @param {string|null} next
-	 * @return {CollectionWithTitle[]}
+	 * @return {Promise<CollectionWithTitle[]>}
 	 */
 	const getListsWithTitleFromApi = async ( next = null ) => {
 		const response = await api.get( {
@@ -195,7 +198,7 @@ function invalidateSessionCache( cacheKey ) {
  * Get the entries saved in a specific reading list
  * or from all reading lists if listId is not provided.
  *
- * @param {number} listId
+ * @param {number|null} listId
  * @param {string} sort
  * @param {string} direction
  * @param {number} limit
@@ -216,10 +219,12 @@ async function getEntries( listId = null, sort = 'name', direction = 'asc', limi
 		};
 
 		if ( listId ) {
+			// @ts-ignore
 			apiParams.rlelists = listId;
 		}
 
 		if ( projects.length ) {
+			// @ts-ignore
 			apiParams.rleprojects = projects;
 		}
 
@@ -228,9 +233,12 @@ async function getEntries( listId = null, sort = 'name', direction = 'asc', limi
 			continue: rlecontinue
 		} = await api.get( apiParams );
 
+		/**
+		 * @type {Record<string,CollectionItemLocal[]>}
+		 */
 		const manifest = {};
 
-		for ( const entry of entries ) {
+		for ( const /** @type {CollectionItem} */entry of entries ) {
 			if ( !Object.prototype.hasOwnProperty.call( manifest, entry.project ) ) {
 				manifest[ entry.project ] = [];
 			}
@@ -250,7 +258,7 @@ async function getEntries( listId = null, sort = 'name', direction = 'asc', limi
 		const pages = Array.prototype.concat.apply( [], await Promise.all( promises ) );
 
 		return {
-			entries: entries.map( ( entry ) => pages.find( ( page ) => page.id === entry.id ) ),
+			entries: entries.map( ( /** @type {CollectionItem} */entry ) => pages.find( ( page ) => page.id === entry.id ) ),
 			next: rlecontinue && rlecontinue.rlecontinue || null
 		};
 	} catch ( err ) {
@@ -269,8 +277,8 @@ const languageCodePattern = /^[A-Za-z-]+$/;
  * Get the page info associated with the project and entries.
  *
  * @param {string} project
- * @param {Object[]} entries
- * @return {Promise<any>}
+ * @param {CollectionItemLocal[]} entries
+ * @return {Promise<CollectionCard[]>}
  */
 async function getPagesFromManifest( project, entries ) {
 	if ( languageCodePattern.test( project ) ) {
@@ -286,7 +294,7 @@ async function getPagesFromManifest( project, entries ) {
 	const isPageIds = Object.prototype.hasOwnProperty.call( entries[ 0 ], 'pageid' );
 
 	try {
-		const { query: { normalized, redirects, pages } } = await api.get( {
+		const /** @type {MwApiQueryResponse} */{ query: { normalized, redirects, pages } } = await api.get( {
 			action: 'query',
 			origin: '*',
 			prop: 'info|description|pageimages',
@@ -302,6 +310,7 @@ async function getPagesFromManifest( project, entries ) {
 		}, options );
 
 		return entries.map( ( entry, i ) => {
+			let title = '';
 			let meta;
 			let redirectUrl;
 			let redirectTitle;
@@ -310,7 +319,7 @@ async function getPagesFromManifest( project, entries ) {
 			if ( isPageIds ) {
 				meta = pages.find( ( page ) => page.pageid === entry.pageid );
 			} else {
-				let title = entry.title;
+				title = entry.title;
 				if ( normalized !== undefined ) {
 					const match = normalized.find( ( normal ) => normal.from === title );
 
@@ -359,11 +368,14 @@ async function getPagesFromManifest( project, entries ) {
 				};
 			}
 
+			title = (
+				redirectTitle ? displayTitle : meta.title
+			) || title;
 			return {
 				id: entry.id || -1 - i,
 				project,
 				redirectTitle,
-				title: redirectTitle ? displayTitle : meta.title,
+				title,
 				description: meta.description || null,
 				thumbnail: meta.thumbnail && meta.thumbnail.source || null,
 				url: redirectUrl || meta.canonicalurl || null,
@@ -394,7 +406,7 @@ async function getPagesFromManifest( project, entries ) {
  * only use it after any transactions you are making have completed.
  *
  * @param {number} listId
- * @return {boolean}
+ * @return {Promise<boolean>}
  */
 const shouldClearAllListCache = async ( listId ) => {
 	// NOTE: This will load from cache if already cached, if not it will load from API.
@@ -421,7 +433,7 @@ async function createEntry( listId, title ) {
 		project: '@local',
 		title,
 		formatversion: 2
-	} ).then( async ( r ) => {
+	} ).then( async ( /** @type {any} */r ) => {
 		const clearCache = await shouldClearAllListCache( listId );
 		// creating an entry changes modified date.
 		if ( clearCache ) {
@@ -479,9 +491,12 @@ async function deleteEntryByPageTitle( title, listId ) {
 		formatversion: 2
 	};
 	if ( listId ) {
+		// @ts-ignore
 		args.list = listId;
 	}
-	return api.postWithEditToken( args ).then( async ( r ) => {
+	return api.postWithEditToken( args ).then( async ( /** @type {any} */r ) => {
+		// FIXME: Define proper behaviour for a deletion with no list. (T441904)
+		// @ts-ignore shouldClearAllListCache requires a listId.
 		const clearCache = await shouldClearAllListCache( listId );
 		// creating an entry changes modified date.
 		if ( clearCache ) {
@@ -492,8 +507,13 @@ async function deleteEntryByPageTitle( title, listId ) {
 }
 
 /**
+ * @typedef {Object} ErrorObject
+ * @property {string|unknown} error
+ */
+
+/**
  * @param {string} data
- * @return {Object}
+ * @return {Promise<MwApiPageObject[]|ErrorObject>}
  */
 async function fromBase64( data ) {
 	let output;
@@ -511,7 +531,7 @@ async function fromBase64( data ) {
 	const projectGroups = Object.entries( output.list );
 
 	// Shared-list imports currently support Wikipedia language codes, not project URLs.
-	if ( projectGroups.some( ( [ project ] ) => !languageCodePattern.test( project ) ) ) {
+	if ( projectGroups.some( ( [ /** @type {string} */project ] ) => !languageCodePattern.test( project ) ) ) {
 		return { error: 'readinglists-import-error' };
 	}
 
@@ -520,7 +540,7 @@ async function fromBase64( data ) {
 	for ( const [ project, entries ] of projectGroups ) {
 		promises.push( getPagesFromManifest(
 			project,
-			entries.map( ( entry ) => ( { pageid: entry } ) )
+			entries.map( ( /** @type {CollectionItemLocal[]} */entry ) => ( { pageid: entry } ) )
 		) );
 	}
 
@@ -548,7 +568,7 @@ function toBase64( name, description, list ) {
  * Override the shared mw.Api with a stub class.
  * This should not be used outside test environment.
  *
- * @param {mw.Api} stub
+ * @param {MwApi} stub
  */
 function stubApi( stub ) {
 	api = stub;

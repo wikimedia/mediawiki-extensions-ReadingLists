@@ -31,11 +31,11 @@ function isResolution( predicate, debounceMs = 100 ) {
 }
 
 const useIsMobileResolution = () => isResolution(
-	( width ) => width <= MAX_WIDTH_MOBILE
+	( /** @type {number} */width ) => width <= MAX_WIDTH_MOBILE
 );
 
 const useIsAboveMobileResolution = () => isResolution(
-	( width ) => width > MAX_WIDTH_MOBILE
+	( /** @type {number} */width ) => width > MAX_WIDTH_MOBILE
 );
 
 module.exports = {

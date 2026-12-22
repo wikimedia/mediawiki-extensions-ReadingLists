@@ -18,5 +18,5 @@ bookmarks.forEach( ( bookmarkElement ) => {
 		eventSource = 'tool_menu';
 	}
 
-	initBookmark( bookmarkElement, isMinerva, eventSource );
+	initBookmark( /** @type {HTMLElement} */( bookmarkElement ), isMinerva, eventSource );
 } );

@@ -8,9 +8,13 @@
 const { initializePulsatingDot } = require( './pulsatingDot.js' );
 const BOOKMARK_SELECTOR = '#ca-bookmark, #ca-bookmark-more';
 
-// True while ext.readingLists.common loads or while the popover is open.
 let isCtaActive = false;
 
+/**
+ * @param {Element} bookmark
+ * @param {Function} createMwApp
+ * @param {import('vue').Component} BookmarkCta
+ */
 function launchBookmarkCta( bookmark, createMwApp, BookmarkCta ) {
 	const container = document.createElement( 'div' );
 	document.body.appendChild( container );
@@ -28,8 +32,12 @@ function launchBookmarkCta( bookmark, createMwApp, BookmarkCta ) {
 	}
 }
 
+/**
+ * @param {Event} event
+ */
 function onBookmarkClick( event ) {
-	const bookmark = event.target.closest( BOOKMARK_SELECTOR );
+	const target = event.target instanceof HTMLElement ? event.target : null;
+	const bookmark = target && target.closest( BOOKMARK_SELECTOR );
 	if ( !bookmark ) {
 		return;
 	}
@@ -41,11 +49,11 @@ function onBookmarkClick( event ) {
 	}
 	isCtaActive = true;
 
-	mw.loader.using( 'ext.readingLists.common' ).then( ( req ) => {
+	mw.loader.using( 'ext.readingLists.common' ).then( ( /** @type {Function} */req ) => {
 		const { createMwApp } = req( 'vue' );
 		const { BookmarkCta } = req( 'ext.readingLists.common' );
 		launchBookmarkCta( bookmark, createMwApp, BookmarkCta );
-	} ).catch( ( error ) => {
+	} ).catch( ( /** @type {string} */error ) => {
 		isCtaActive = false;
 		mw.log.error( 'Error loading ext.readingLists.common module:', error );
 	} );
@@ -61,6 +69,7 @@ function init() {
 	document.documentElement.addEventListener( 'click', onBookmarkClick );
 }
 
+// @ts-ignore
 if ( typeof vitest === 'undefined' ) {
 	init();
 }

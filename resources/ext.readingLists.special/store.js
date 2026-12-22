@@ -18,7 +18,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	// State. ------------------------------------------------------------------
 
 	// Current list metadata.
-	const listId = ref( null );
+	const listId = ref( /** @type {number|null} */ ( null ) );
 	const title = ref( '' );
 	const description = ref( '' );
 	const isDefaultList = ref( true );
@@ -28,7 +28,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	const listInfoIsLoading = ref( true );
 
 	// Current list.
-	const listItems = ref( [] );
+	const listItems = ref( /** @type {import('../types.js').RenderedCollection[]} */ ( [] ) );
 	const listItemsNext = ref( null );
 	const listItemsSort = ref( 'updated' );
 	const listItemsDirection = ref( 'descending' );
@@ -109,7 +109,9 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 
 		try {
 			if ( imported || listId.value ) {
-				const list = imported || await api.getList( listId.value );
+				// listId.value is only read here when `imported` is falsy, and the
+				// outer `if` guarantees it is non-null in that case.
+				const list = imported || await api.getList( /** @type {number} */ ( listId.value ) );
 
 				if ( requestViewId !== currentViewId ) {
 					return;
@@ -127,6 +129,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 			}
 		} catch ( err ) {
 			if ( requestViewId === currentViewId ) {
+				// @ts-ignore
 				handleError( err );
 			}
 		} finally {
@@ -139,7 +142,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	/**
 	 * Fetch the next page of listItems for the current view and add them to the list.
 	 *
-	 * @param {Object|null} imported Imported list data, if any
+	 * @param {import('../types.js').ImportedLists|null} imported Imported list data, if any
 	 * @param {number} limit The number of listItems to fetch from the API
 	 */
 	async function fetchListItems( imported, limit ) {
@@ -147,7 +150,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 		listItemsAreLoading.value = true;
 
 		try {
-			let newListItems;
+			/** @type {import('../types.js').RenderedCollection[]} */let newListItems;
 			let newNext = null;
 
 			if ( isAllCollectionsView.value ) {
@@ -157,8 +160,9 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 					{
 						id,
 						title: name,
+						// @ts-ignore https://github.com/wikimedia/typescript-types/pull/72
 						description: mw.msg( 'readinglists-total-articles', mw.language.convertNumber( size ) ),
-						url: mw.util.getUrl( api.getCollectionUrl( id, name ) )
+						url: mw.util.getUrl( api.getCollectionUrl( `${ id }`, name ) )
 					}
 				) );
 			} else if ( imported === null ) {
@@ -194,6 +198,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 			listItemsNext.value = newNext;
 		} catch ( err ) {
 			if ( requestViewId === currentViewId ) {
+				// @ts-ignore
 				handleError( err );
 			}
 		} finally {

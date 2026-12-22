@@ -72,7 +72,7 @@ describe( 'mountApp', () => {
 			expect( mockApp.mount ).toHaveBeenCalled();
 
 			expect( mw.storage.set ).toHaveBeenCalledWith(
-				'test-storage-key', true, expect.any( Number )
+				'test-storage-key', 'true', expect.any( Number )
 			);
 		} );
 

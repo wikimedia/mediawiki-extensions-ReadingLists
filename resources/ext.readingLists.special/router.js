@@ -4,13 +4,16 @@ const { actions } = require( 'ext.readingLists.common' );
 const { collectionsBaseUrl } = require( 'ext.readingLists.api' );
 const { actionLoadPage } = actions;
 
+/**
+ * @typedef {import('vue-router').RouteLocationNormalizedGeneric} RouteLocationNormalizedGeneric
+ */
 const routes = [
 	// A specific list: /{listId}/{title?}
 	{
 		path: '/:listId(\\d+)/:title?',
 		name: 'list',
 		component: Entries,
-		props: ( route ) => ( {
+		props: ( /** @type RouteLocationNormalizedGeneric */route ) => ( {
 			view: 'collection',
 			listId: Number( route.params.listId )
 		} ) },

@@ -29,8 +29,11 @@ function initializePulsatingDot() {
 			.then( () => {
 				setUpPulsatingDot( bookmarkWrapper );
 			} )
-			.catch( ( error ) => {
-				mw.log( 'Error loading mediawiki.pulsatingdot module:', error );
+			.catch( ( /** @type {string} */error ) => {
+				mw.errorLogger.logError(
+					new Error( 'Error loading mediawiki.pulsatingdot module:' + error ),
+					'error.readinglists'
+				);
 			} );
 	}
 
