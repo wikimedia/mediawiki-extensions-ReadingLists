@@ -4,6 +4,7 @@
 		:open="open"
 		use-bottom-sheet="always"
 		:title="title"
+		:use-close-button="useCloseButton"
 		:primary-action="primaryAction"
 		:default-action="defaultAction"
 		@primary="$emit( 'primary', $event )"
@@ -16,7 +17,7 @@
 		v-else
 		:open="open"
 		:title="title"
-		:use-close-button="false"
+		:use-close-button="useCloseButton"
 		:render-in-place="true"
 		:primary-action="primaryAction"
 		:default-action="defaultAction"
@@ -46,7 +47,7 @@ module.exports = exports = {
 	props: {
 		defaultAction: {
 			type: Object,
-			required: true
+			default: null
 		},
 		primaryAction: {
 			type: Object,
@@ -59,6 +60,10 @@ module.exports = exports = {
 		title: {
 			type: String,
 			required: true
+		},
+		useCloseButton: {
+			type: Boolean,
+			default: false
 		}
 	},
 	emits: [ 'primary', 'default', 'update:open' ],

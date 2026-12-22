@@ -6,7 +6,6 @@
 		:primary-action="primaryAction"
 		:use-close-button="true"
 		@primary="saveCollection"
-		@default="handleClose"
 		@update:open="onUpdateOpen"
 	>
 		<cdx-field
@@ -123,9 +122,6 @@ module.exports = exports = {
 		} ) );
 
 		const placeholder = mw.msg( 'readinglists-customlists-collection-name-dialog-placeholder' );
-		const handleClose = () => {
-			onUpdateOpen( false );
-		};
 
 		return {
 			primaryAction,
@@ -134,7 +130,6 @@ module.exports = exports = {
 			isSaving,
 			status,
 			messages,
-			handleClose,
 			collectionName,
 			saveCollection,
 			onUpdateOpen

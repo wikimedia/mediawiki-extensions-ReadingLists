@@ -301,3 +301,33 @@ describe.each( [
 		expect( wrapper.emitted( 'success' ) ).toEqual( [ [ expectedId, 'Dogs' ] ] );
 	} );
 } );
+
+describe( 'CollectionNameDialog with the real DialogPopover', () => {
+	let wrapper;
+	let warnSpy;
+
+	beforeEach( () => {
+		Object.defineProperty( window, 'innerWidth', {
+			configurable: true,
+			writable: true,
+			value: 1024
+		} );
+		warnSpy = vi.spyOn( console, 'warn' ).mockImplementation( () => {} );
+		wrapper = mount( CollectionNameDialog );
+	} );
+
+	afterEach( () => {
+		wrapper.unmount();
+		warnSpy.mockRestore();
+	} );
+
+	it( 'renders without a Vue warning', () => {
+		expect( warnSpy ).not.toHaveBeenCalled();
+	} );
+
+	it( 'closes through the close button', async () => {
+		await wrapper.get( '.cdx-dialog__header__close-button' ).trigger( 'click' );
+
+		expect( wrapper.emitted( 'update:open' ) ).toEqual( [ [ false ] ] );
+	} );
+} );
