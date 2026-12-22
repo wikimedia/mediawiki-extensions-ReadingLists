@@ -60,14 +60,8 @@ module.exports = exports = {
 		CollectionItem,
 		EmptyList
 	},
-	props: {
-		isCustomList: {
-			type: Boolean,
-			default: false
-		}
-	},
 	emits: [ 'show-more' ],
-	setup( props ) {
+	setup() {
 		const store = useReadingListsStore();
 		const {
 			title,
@@ -75,6 +69,7 @@ module.exports = exports = {
 			listItems,
 			listItemsNext,
 			listItemsAreLoading,
+			isCollectionView,
 			isMobileResolution
 		} = storeToRefs( store );
 
@@ -92,13 +87,13 @@ module.exports = exports = {
 		const allItemsAriaLabel = computed( () => mw.msg( 'readinglists-customlists-allitems' ) );
 
 		const msgEmptyListHeading = computed( () => mw.msg(
-			props.isCustomList ?
+			isCollectionView.value ?
 				'readinglists-empty-collection-title' :
 				'readinglists-empty-title'
 		) );
 
 		const msgEmptyListCTA = computed( () => mw.msg(
-			props.isCustomList ?
+			isCollectionView.value ?
 				'readinglists-empty-collection-cta' :
 				'readinglists-empty-cta'
 		) );

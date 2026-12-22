@@ -22,8 +22,9 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	const title = ref( '' );
 	const description = ref( '' );
 	const isDefaultList = ref( true );
-	const isAllListItems = ref( false );
-	const isCollections = ref( false );
+	const isAllItemsView = ref( false );
+	const isAllCollectionsView = ref( false );
+	const isCollectionView = ref( false );
 	const listInfoIsLoading = ref( true );
 
 	// Current list.
@@ -49,10 +50,10 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 	/**
 	 * Reset all view-specific state before loading a new route.
 	 *
-	 * @param {boolean} isCollectionsParam Whether this is the list of all collections
+	 * @param {string} view The current view: 'all_items', 'all_collections' or 'collection'
 	 * @param {number|null} listIdParam The ID of the list being viewed
 	 */
-	function resetState( isCollectionsParam, listIdParam ) {
+	function resetState( view, listIdParam ) {
 		currentViewId++;
 
 		listId.value = listIdParam || null;
@@ -60,8 +61,10 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 		description.value = '';
 		listInfoIsLoading.value = true;
 		isDefaultList.value = true;
-		isAllListItems.value = false;
-		isCollections.value = isCollectionsParam || false;
+
+		isAllItemsView.value = view === 'all_items';
+		isAllCollectionsView.value = view === 'all_collections';
+		isCollectionView.value = view === 'collection';
 
 		listItems.value = [];
 		listItemsNext.value = null;
@@ -113,12 +116,8 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 				title.value = list.name;
 				description.value = list.description;
 				isDefaultList.value = !!list.default;
-			} else if ( isCollections.value ) {
-				isDefaultList.value = false;
-				isAllListItems.value = false;
 			} else {
 				isDefaultList.value = false;
-				isAllListItems.value = true;
 			}
 		} catch ( err ) {
 			if ( requestViewId === currentViewId ) {
@@ -145,7 +144,7 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 			let newListItems;
 			let newNext = null;
 
-			if ( isCollections.value ) {
+			if ( isAllCollectionsView.value ) {
 				// Avoid stale collection item counts from session cache.
 				const lists = await api.getListsAll( { skipCache: true } );
 				newListItems = lists.map( ( { name, id, size } ) => (
@@ -205,8 +204,9 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 		description,
 		listInfoIsLoading,
 		isDefaultList,
-		isAllListItems,
-		isCollections,
+		isAllItemsView,
+		isAllCollectionsView,
+		isCollectionView,
 		listItems,
 		listItemsNext,
 		listItemsSort,

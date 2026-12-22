@@ -19,7 +19,6 @@
 
 	<navigation-bar
 		v-if="showNavBar"
-		:is-custom-list="isCustomList"
 		@create-collection="openCollectionNameDialog"
 		@rename-collection="openCollectionNameDialog( true )"
 		@delete-collection="showDeleteCollection = true"
@@ -49,14 +48,13 @@
 
 		<survey v-if="showSurvey" @survey-completed="onSurveyCompleted"></survey>
 		<all-collections
-			v-if="isCollections"
+			v-if="isAllCollectionsView"
 			@create-collection="openCollectionNameDialog"
 		></all-collections>
 
 		<collection
 			v-else
 			ref="collectionRef"
-			:is-custom-list="isCustomList"
 			@show-more="onShowMore"
 		></collection>
 
@@ -101,9 +99,13 @@ module.exports = exports = {
 		Survey
 	},
 	props: {
-		isCollections: {
-			type: Boolean,
-			default: false
+		/**
+		 * Which view to render
+		 */
+		view: {
+			type: String,
+			required: true,
+			validator: ( value ) => [ 'all_items', 'all_collections', 'collection' ].includes( value )
 		},
 		listId: {
 			type: Number,
@@ -123,8 +125,8 @@ module.exports = exports = {
 			title,
 			description,
 			listInfoIsLoading,
-			isDefaultList,
-			isAllListItems,
+			isAllCollectionsView,
+			isCollectionView,
 			listItems,
 			listItemsAreLoading,
 			isMobileResolution,
@@ -136,7 +138,7 @@ module.exports = exports = {
 			fetchListItems
 		} = store;
 
-		resetState( props.isCollections, props.listId );
+		resetState( props.view, props.listId );
 
 		const ready = ref( false );
 		const msgLoading = mw.msg( 'readinglists-loading' );
@@ -147,15 +149,6 @@ module.exports = exports = {
 		const showDeleteCollection = ref( false );
 		const isDeletingCollection = ref( false );
 		const deleteError = ref( '' );
-
-		// A custom list (collection): the custom lists experience is enabled and
-		// we are viewing a specific, non-default list rather than the aggregate
-		// all-items view or an imported list.
-		const isCustomList = computed( () => !props.imported &&
-			!isDefaultList.value &&
-			!isAllListItems.value &&
-			!props.isCollections
-		);
 
 		const showNavBar = computed( () => {
 			// we only want to show the nav bar once the interface (incl. list items) have loaded,
@@ -230,7 +223,7 @@ module.exports = exports = {
 			}
 
 			// For this iteration, only show the survey on custom list (collection) pages
-			if ( isCustomList.value ) {
+			if ( isCollectionView.value ) {
 				// Store key for ~8 months, slightly longer than twice how long we intend to keep it
 				mw.storage.set( surveyStorageKey, betaSurveyTokenAsNumber + 1, 60 * 60 * 24 * 240 );
 				showSurvey.value = true;
@@ -304,6 +297,7 @@ module.exports = exports = {
 		} );
 
 		return {
+			isAllCollectionsView,
 			listInfoIsLoading,
 			title,
 			description,
@@ -312,7 +306,6 @@ module.exports = exports = {
 			msgLoading,
 			showSurvey,
 			collectionRef,
-			isCustomList,
 			showNavBar,
 			onShowMore,
 			onSurveyCompleted,

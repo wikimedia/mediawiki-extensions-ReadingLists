@@ -81,6 +81,17 @@ function findShowMoreButton( wrapper ) {
 }
 
 /**
+ * Add the view prop the router would pass, unless the test sets one.
+ *
+ * @param {Object} props
+ * @return {Object}
+ */
+function withView( props ) {
+	const view = props.listId || props.imported ? 'collection' : 'all_items';
+	return { view, ...props };
+}
+
+/**
  * Mount the Entries component with the pinia testing plugin.
  *
  * @param {Object} props
@@ -90,7 +101,7 @@ function findShowMoreButton( wrapper ) {
 async function mountEntries( props = { listId: 12345 }, slots = undefined ) {
 	const Entries = ( await import( ENTRIES_PATH ) ).default;
 	const options = {
-		props,
+		props: withView( props ),
 		// By default, actions are stubbed into a no-op jest mock. We want the full, working actions
 		// from the store for these tests.
 		global: { plugins: [ createTestingPinia( { stubActions: false } ) ] }
@@ -293,7 +304,7 @@ describe( 'Entries', () => {
 			mw.msg.mockClear();
 
 			const wrapper = await mountEntries( {
-				isCollections: true
+				view: 'all_collections'
 			} );
 
 			await flushPromises();
@@ -334,7 +345,7 @@ describe( 'Entries', () => {
 		async function mountEntriesWithPinia( pinia, props = {} ) {
 			const Entries = ( await import( ENTRIES_PATH ) ).default;
 			return mount( Entries, {
-				props,
+				props: withView( props ),
 				global: { plugins: [ pinia ] }
 			} );
 		}
@@ -349,7 +360,7 @@ describe( 'Entries', () => {
 						title: 'Previous Collection',
 						description: 'Old description',
 						isDefaultList: false,
-						isAllListItems: false,
+						isAllItemsView: false,
 						listItems: [ { id: 1, title: 'Stale entry' } ],
 						listItemsNext: 'stale-continue',
 						listItemsAreLoading: false
@@ -407,11 +418,11 @@ describe( 'Entries', () => {
 
 			// After loading completes, the all-items view has no title.
 			expect( allItemsWrapper.vm.title ).toBe( '' );
-			expect( store.isAllListItems ).toBe( true );
+			expect( store.isAllItemsView ).toBe( true );
 			allItemsWrapper.unmount();
 		} );
 
-		test( 'resets isAllListItems when navigating from all items to a collection', async () => {
+		test( 'resets isAllItemsView when navigating from all items to a collection', async () => {
 			const pinia = createTestingPinia( { stubActions: false } );
 			const store = useReadingListsStore( pinia );
 
@@ -420,15 +431,15 @@ describe( 'Entries', () => {
 			const allItemsWrapper = await mountEntriesWithPinia( pinia );
 			await flushPromises();
 
-			expect( store.isAllListItems ).toBe( true );
+			expect( store.isAllItemsView ).toBe( true );
 			allItemsWrapper.unmount();
 
 			// Navigate to a specific collection.
 			setupEntriesApiStub();
 			const collectionWrapper = await mountEntriesWithPinia( pinia, { listId: 12345 } );
 
-			// resetState() has run — isAllListItems is cleared before any fetch.
-			expect( store.isAllListItems ).toBe( false );
+			// resetState() has run — isAllItemsView is cleared before any fetch.
+			expect( store.isAllItemsView ).toBe( false );
 			expect( store.isDefaultList ).toBe( true );
 			expect( collectionWrapper.vm.listInfoIsLoading ).toBe( true );
 
@@ -437,7 +448,7 @@ describe( 'Entries', () => {
 			// After loading: the collection's metadata is populated.
 			expect( collectionWrapper.vm.title ).toBe( 'Example list' );
 			expect( store.isDefaultList ).toBe( false );
-			expect( store.isAllListItems ).toBe( false );
+			expect( store.isAllItemsView ).toBe( false );
 			collectionWrapper.unmount();
 		} );
 
@@ -470,7 +481,7 @@ describe( 'Entries', () => {
 
 			expect( store.title ).toBe( '' );
 			expect( store.description ).toBe( '' );
-			expect( store.isAllListItems ).toBe( true );
+			expect( store.isAllItemsView ).toBe( true );
 			expect( store.listItems ).toEqual( [] );
 			expect( store.listItemsNext ).toBe( null );
 			// The second view is still loading, so the progress bar stays visible.

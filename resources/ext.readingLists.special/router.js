@@ -11,6 +11,7 @@ const routes = [
 		name: 'list',
 		component: Entries,
 		props: ( route ) => ( {
+			view: 'collection',
 			listId: Number( route.params.listId )
 		} ) },
 	// The collections view: /collections.
@@ -19,14 +20,17 @@ const routes = [
 		name: 'collections',
 		component: Entries,
 		props: () => ( {
-			isCollections: true
+			view: 'all_collections'
 		} )
 	},
 	// The all-items view and fallback (base URL or unrecognized path).
 	{
 		path: '/:pathMatch(.*)*',
 		name: 'all',
-		component: Entries
+		component: Entries,
+		props: () => ( {
+			view: 'all_items'
+		} )
 	}
 ];
 

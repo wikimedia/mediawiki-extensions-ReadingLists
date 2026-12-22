@@ -18,7 +18,7 @@
 		</ul>
 
 		<div
-			v-if="isCustomList"
+			v-if="isCollectionView && !isDefaultList"
 			class="reading-lists-nav-settings">
 			<cdx-menu-button
 				:selected="null"
@@ -32,7 +32,7 @@
 		</div>
 
 		<cdx-button
-			v-if="isCollections && !isMobileResolution"
+			v-if="isAllCollectionsView && !isMobileResolution"
 			class="reading-lists-nav-create-button"
 			action="progressive"
 			weight="quiet"
@@ -72,12 +72,6 @@ module.exports = exports = {
 		CdxMenuButton,
 		RouterLink
 	},
-	props: {
-		isCustomList: {
-			type: Boolean,
-			required: true
-		}
-	},
 	emits: [
 		'create-collection',
 		'rename-collection',
@@ -85,7 +79,12 @@ module.exports = exports = {
 	],
 	setup: ( props, { emit } ) => {
 		const store = useReadingListsStore();
-		const { isCollections, isMobileResolution } = storeToRefs( store );
+		const {
+			isAllCollectionsView,
+			isCollectionView,
+			isDefaultList,
+			isMobileResolution
+		} = storeToRefs( store );
 
 		// Router target (relative to the special page base) for the all-items view.
 		const allItemsTo = '/';
@@ -122,7 +121,9 @@ module.exports = exports = {
 		};
 
 		return {
-			isCollections,
+			isAllCollectionsView,
+			isCollectionView,
+			isDefaultList,
 			isMobileResolution,
 			cdxIconAdd,
 			allItemsTo,

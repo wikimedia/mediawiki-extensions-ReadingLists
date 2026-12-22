@@ -11,19 +11,22 @@ const NAVIGATION_BAR_PATH = '../../../resources/ext.readingLists.special/compone
 /**
  * Mount the NavigationBar component with the pinia testing plugin.
  *
- * @param {boolean} isCustomList
+ * @param {boolean} isCustomList Whether to show a custom (non-default) collection
  * @param {Object} [initialState] Initial state of the readingLists store
  * @return {Promise<Object>}
  */
 async function mountNavigationBar( isCustomList = true, initialState = {} ) {
 	const NavigationBar = ( await import( NAVIGATION_BAR_PATH ) ).default;
 	return mount( NavigationBar, {
-		props: { isCustomList },
 		global: {
 			plugins: [
 				createTestingPinia( {
 					stubActions: false,
-					initialState: { readingLists: initialState }
+					initialState: { readingLists: {
+						isCollectionView: isCustomList,
+						isDefaultList: false,
+						...initialState
+					} }
 				} )
 			]
 		}
@@ -61,6 +64,10 @@ describe( 'NavigationBar', () => {
 		await flushPromises();
 		expect( allItems.find( '.reading-lists-nav-settings-button' ).exists() ).toBe( false );
 
+		const defaultList = await mountNavigationBar( true, { isDefaultList: true } );
+		await flushPromises();
+		expect( defaultList.find( '.reading-lists-nav-settings-button' ).exists() ).toBe( false );
+
 		const customList = await mountNavigationBar( true );
 		await flushPromises();
 		const button = customList.find( '.reading-lists-nav-settings-button .cdx-button' );
@@ -94,15 +101,15 @@ describe( 'NavigationBar', () => {
 			[ 'does not show on the collections view in list view', false, true, 375 ],
 			[ 'does not show on all items in grid view', false, false, 1024 ],
 			[ 'does not show on a custom collection in grid view', true, false, 1024 ]
-		] )( '%s', async ( _, isCustomList, isCollections, width ) => {
+		] )( '%s', async ( _, isCustomList, isAllCollectionsView, width ) => {
 			setWindowWidth( width );
-			const wrapper = await mountNavigationBar( isCustomList, { isCollections } );
+			const wrapper = await mountNavigationBar( isCustomList, { isAllCollectionsView } );
 			expect( wrapper.element ).toMatchSnapshot();
 		} );
 
 		it( 'emits create-collection when clicked', async () => {
 			setWindowWidth( 1024 );
-			const wrapper = await mountNavigationBar( false, { isCollections: true } );
+			const wrapper = await mountNavigationBar( false, { isAllCollectionsView: true } );
 
 			await wrapper.get( CREATE_BUTTON ).trigger( 'click' );
 
@@ -111,7 +118,7 @@ describe( 'NavigationBar', () => {
 
 		it( 'shows and hides when the window is resized', async () => {
 			setWindowWidth( 375 );
-			const wrapper = await mountNavigationBar( false, { isCollections: true } );
+			const wrapper = await mountNavigationBar( false, { isAllCollectionsView: true } );
 			expect( wrapper.find( CREATE_BUTTON ).exists() ).toBe( false );
 
 			setWindowWidth( 1024 );

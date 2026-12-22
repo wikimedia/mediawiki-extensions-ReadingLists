@@ -28,7 +28,7 @@ async function mountImportApp( imported ) {
 			return { importedList };
 		},
 		template: `
-			<entries :imported="importedList">
+			<entries view="collection" :imported="importedList">
 				<template #import-dialog>
 					<import-dialog></import-dialog>
 				</template>
