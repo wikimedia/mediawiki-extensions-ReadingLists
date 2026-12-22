@@ -131,10 +131,6 @@
 			"value": 10000,
 			"description": "Maximum number of bookmarked pages to include in the bloom filter. Users exceeding this skip the filter and query the database directly."
 		},
-		"ReadingListsCustomLists": {
-			"value": true,
-			"description": "Whether to show custom lists experience for ReadingLists."
-		},
 		"ReadingListsMinervaCTA": {
 			"value": true,
 			"description": "Enable reading list CTA for logged out users in Minerva."
@@ -299,12 +295,6 @@
 				"resources/ext.readingLists.special/components/Survey.vue",
 				"resources/ext.readingLists.special/pages/Entries.vue",
 				{
-					"name": "resources/ext.readingLists.special/config.json",
-					"config": [
-						"ReadingListsCustomLists"
-					]
-				},
-				{
 					"name": "icons.json",
 					"callback": "MediaWiki\\ResourceLoader\\CodexModule::getIcons",
 					"callbackParam": [
@@ -350,13 +340,7 @@
 		"ext.readingLists.bookmark": {
 			"packageFiles": [
 				"resources/ext.readingLists.bookmark/index.js",
-				"resources/ext.readingLists.bookmark/bookmark.js",
-				{
-					"name": "resources/ext.readingLists.bookmark/config.json",
-					"config": [
-						"ReadingListsCustomLists"
-					]
-				}
+				"resources/ext.readingLists.bookmark/bookmark.js"
 			],
 			"messages": [
 				"readinglists-browser-error",
