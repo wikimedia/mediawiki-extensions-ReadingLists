@@ -101,6 +101,12 @@ const useReadingListsStore = defineStore( 'readingLists', () => {
 		const requestViewId = currentViewId;
 		listInfoIsLoading.value = true;
 
+		// An imported list is shown in the collection view but isn't one of the
+		// user's own collections, so it must not get collection-only features.
+		if ( imported ) {
+			isCollectionView.value = false;
+		}
+
 		try {
 			if ( imported || listId.value ) {
 				const list = imported || await api.getList( listId.value );
