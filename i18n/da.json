@@ -85,6 +85,8 @@
 	"readinglists-import-button-hint": "Tryk på knappen:",
 	"readinglists-share-url-notify": "Oplysninger vedrørende denne læseliste er blevet kopieret til din udklipsholder.",
 	"readinglists-import-app-launch-hint": "Sørg for, at den nyeste version af appen er installeret.",
+	"readinglists-import-play-store-label": "Hent det på Google Play",
+	"readinglists-import-app-store-label": "Download i App Store",
 	"readinglists-beta-feature-name": "Gemte sider",
 	"readinglists-beta-feature-description": "* Du kan gemme sider til senere læsning eller reference.\n* Sider gemt fra Wikipedia-appen og -webstedet vil alle blive synkroniseret på én liste.\n\nBemærk venligst:\n* Vi tilføjer muligvis ny funktionalitet, mens vi er i beta.\n* Denne betafunktion kører indtil juli 2026, hvorefter den vil blive en permanent tilgængelig funktion på Wikipedia. Vi modtager gerne din feedback på diskussionslinket ovenfor.",
 	"readinglists-menu-item": "Gemt",

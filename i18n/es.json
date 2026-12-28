@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"Danielyepezgarces",
 			"Dbrant",
 			"Eulalio",
 			"Fitoschido",
@@ -136,7 +137,7 @@
 	"readinglists-customlists-collection-name-dialog-placeholder": "Introducir nombre",
 	"readinglists-customlists-collection-name-dialog-required": "Se necesita nombre para la colección.",
 	"readinglists-customlists-collection-name-dialog-duplicate": "Ya tienes una colección con este nombre.",
-	"readinglists-customlists-add-entry-success": "Se ha añadido 1 $ a [[$2|$3]].",
+	"readinglists-customlists-add-entry-success": "Se ha añadido $1 a [[$2|$3]].",
 	"readinglists-customlists-remove-entry-success": "Se ha eliminado $1 de [[$2|$3]].",
 	"readinglists-customlists-collection-picker-create-prompt": "Organiza tus elementos guardados en una colección",
 	"readinglists-customlists-collection-picker-add-button-label": "Añade $1 a $2",
