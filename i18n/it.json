@@ -6,7 +6,8 @@
 			"Greis",
 			"Matroz",
 			"Neonsn0w",
-			"ZandDev"
+			"ZandDev",
+			"Ignazio Cannata"
 		]
 	},
 	"readinglists-desc": "Consente agli utenti di gestire elenchi privati di elementi, come segnalibri o elenchi di \"Pagine salvate\".",
@@ -25,7 +26,8 @@
 	"readinglists-browser-list-entry-limit-exceeded": "La pagina non può essere salvata. Hai raggiunto il limite di $1 elementi per elenco",
 	"readinglists-browser-page-not-supported": "$1 non supporta questa pagina",
 	"readinglists-special-title-imported": "Elenchi di lettura: importa da un altro utente",
-	"readinglists-special-subpage-title": "Salvato",
+	"readinglists-special-subpage-title": "Voci salvate",
+	"readinglists-privacy-tooltip": "Le tue voci salvate e le tue raccolte sono private e visibili soltanto a te.",
 	"readinglists-description": "Tutti i tuoi elenchi salvati in un unico posto.",
 	"readinglists-loading": "Attendi per favore...",
 	"reading-list-purpose-for-temp-user": "Crea un'utenza per creare elenchi di lettura privati.",
@@ -52,7 +54,7 @@
 	"readinglists-watchlist": "Osservati speciali",
 	"readinglists-watchlist-description": "Pagine che segui per nuove modifiche.",
 	"readinglists-import-button-label": "Apri nell'app",
-	"readinglists-menu-item": "Salvato",
+	"readinglists-menu-item": "voci salvate",
 	"readinglists-cancel-add-collection": "Annulla",
 	"readinglists-add-collection": "Salva",
 	"readinglists-add-bookmark": "Salva",
@@ -77,6 +79,8 @@
 	"readinglists-cta-dialog-create-account": "Registrati",
 	"readinglists-cta-dialog-log-in": "Entra",
 	"readinglists-cta-dialog-close": "Chiudi",
+	"readinglists-customlists-allitems": "Tutte le voci",
+	"readinglists-customlists-collections": "Raccolte",
 	"readinglists-customlists-create-collection-short": "Crea raccolta",
 	"readinglists-customlists-create-collection-dialog-name": "Nome della raccolta",
 	"readinglists-customlists-create-collection-dialog-placeholder": "Inserisci il nome",
