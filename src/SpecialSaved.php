@@ -3,6 +3,7 @@
 namespace MediaWiki\Extension\ReadingLists;
 
 use MediaWiki\Config\Config;
+use MediaWiki\Exception\MWException;
 use MediaWiki\Exception\UserNotLoggedIn;
 use MediaWiki\Html\Html;
 use MediaWiki\MainConfigNames;
@@ -47,7 +48,7 @@ class SpecialSaved extends UnlistedSpecialPage {
 		$requestPath = null;
 		try {
 			$requestPath = parse_url( $req->getRequestURL(), PHP_URL_PATH );
-		} catch ( \MWException ) {
+		} catch ( MWException ) {
 			// FauxRequest in tests does not set a request URL; skip the script-path check.
 		}
 		$url = $this->getPageTitle( $subPage ?: false )->getLocalURL();
