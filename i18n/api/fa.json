@@ -3,6 +3,7 @@
 		"authors": [
 			"Beginneruser",
 			"Jeeputer",
+			"LProfo",
 			"Ladsgroup"
 		]
 	},
@@ -19,6 +20,8 @@
 	"apihelp-query+readinglists-example-1": "گرفتن فهرست خواندن کاربر کنونی.",
 	"apihelp-query+readinglistentries-paramvalue-sort-updated": "زمان آخرین به‌روزرسانی.",
 	"apihelp-query+readinglistentries-param-limit": "تعداد آیتم‌های نتایج برای بازگردانی.",
+	"apihelp-readinglists+teardown-example-1": "غیرفعال کردن فهرست‌های مطالعه برای کاربر کنونی.",
+	"apihelp-readinglists+create-summary": "ایجاد یک فهرست نو برای کاربر کنونی.",
 	"apihelp-readinglists+create-param-description": "توضیحات فهرست.",
 	"apihelp-readinglists+create-example-1": "ایجاد یک فهرست مطالعه جدید.",
 	"apihelp-readinglists+update-param-description": "توضیحات فهرست جدید.",
